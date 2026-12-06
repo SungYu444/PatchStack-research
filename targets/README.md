@@ -1,10 +1,59 @@
 # Targets
 
 Sanitized progress index only. No findings, no attack-surface details, no hypotheses.
+One row per completed target cycle; "details local-only" rows have closing reports kept
+in the private local research tree (never published here).
 
-| Target | Phase | Status |
-|---|---|---|
-| FluentCRM (free, WordPress.org) | Phase 4 — attack-surface mapping | closed — mapping, probes, static analysis complete; no confirmed findings |
-| Events Manager | Phase 4 — attack-surface mapping | closed — no confirmed findings |
-| HivePress | Phase 4 — attack-surface mapping | on hold (target rotation) |
-| BackWPup 5.7.9 (free, WordPress.org) | Phase 4 — attack-surface mapping | in progress — approved target; interim surface-mapping notes local-only |
+As of 2026-12-06: 44 target cycles closed.
+
+| Target | Status |
+|---|---|
+| FluentCRM (free, WordPress.org) | closed — no confirmed findings |
+| Events Manager | closed — no confirmed findings |
+| HivePress | closed — reviewed finding not eligible (vendor policy) |
+| Awesome Support | closed — reviewed finding not eligible (vendor policy) |
+| WP Project Manager (wedevs-project-manager) | closed — finding(s) reviewed; not submitted (details local-only) |
+| Advanced File Manager (file-manager-advanced) | closed — finding(s) reviewed; not submitted (details local-only) |
+| ApplyOnline - Application Form Builder and Manager | closed — no eligible finding |
+| Backuply | closed — no eligible finding |
+| BackWPup (backwpup) 5.7.9 | closed — no reportable finding |
+| Coming Soon & Maintenance (CMP) | closed (details local-only) |
+| Contact Form to Email (contact-form-to-email) 1.3.79 | closed — no reportable finding |
+| Cost Calculator Builder (cost-calculator-builder) 4.0.21 | closed — no reportable finding |
+| Custom 404 Pro | closed — no eligible finding |
+| Easy WP SMTP | closed — no eligible finding |
+| EPS 301 Redirects | closed (details local-only) |
+| Export Media as ZIP | closed — no eligible finding |
+| Bit File Manager | closed — no eligible finding |
+| FileBird Document Library Lite | closed — no eligible finding |
+| FileOrganizer - WordPress File Manager | closed — no eligible finding |
+| Fluent Booking | closed (details local-only) |
+| FluentSMTP | closed — no eligible finding |
+| GoSMTP | closed — no eligible finding |
+| JobWP - Job Board Plugin for WordPress | closed — no eligible finding |
+| Majestic Support | closed (details local-only) |
+| New User Approve | closed — no eligible finding |
+| Open User Map | closed — no eligible finding |
+| PDF Embedder | closed (details local-only) |
+| Poll Maker by AYS (poll-maker) 6.5.7 | closed — finding(s) reviewed; not submitted (details local-only) |
+| Post SMTP | closed — no eligible finding |
+| Registrations for the Events Calendar | closed — no eligible finding |
+| Security, Limit Login Attempts, Firewall, Malware Scanner, Cleaner & Auto Removal (security-malware-firewall) 2.193 | closed — no reportable finding |
+| Shared Files | closed (details local-only) |
+| Simple Link Directory - AI Powered | closed — no eligible finding |
+| Super Testimonial | closed — no eligible finding |
+| Theme My Login | closed (details local-only) |
+| NP Quote Request for WooCommerce (woo-rfq-for-woocommerce) 2.4.19 | closed — no reportable finding |
+| WP Customer Reviews | closed — no eligible finding |
+| WP-DBManager | closed — no eligible finding |
+| WP Events Manager | closed — no eligible finding |
+| File Manager (wp-file-manager) | closed — no eligible finding |
+| WP REST API Authentication | closed (details local-only) |
+| WP Ultimate Exporter | closed — no eligible finding |
+| YOP Poll (yop-poll) 7.1.1 | closed — no reportable finding |
+| Youzify - BuddyPress Community and User Profile Plugin | closed — no eligible finding |
+
+Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
+"finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
+but was not submitted under the bug-bounty program's current rules (kept local); all
+finding content stays out of this repository.
