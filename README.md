@@ -14,5 +14,9 @@ material stay **local** and are never published here.
 - `targets/` — sanitized progress index only (target name + phase; no findings)
 
 ## Branch model
-- `main` — human-reviewed only
-- `research` — automated sanitized documentation writes; reviewed and merged manually
+- `research` — automated sanitized documentation writes (SAFE-class only:
+  methodology, architecture, tooling, public target-status metadata)
+- `main` — `research` is merged into `main` automatically for SAFE-class
+  updates ("nothing serious": no target-specific material, no vulnerability
+  information); anything target-specific or REVIEW-class stays on `research`
+  and waits for human review
