@@ -42,3 +42,26 @@ duplicate-execution prevention, failed-task recovery, approval-gate blocking
 of only dependent tasks), then move the research queue onto the board with
 bounded tasks, evidence saved after every task, and all existing approval
 gates preserved.
+
+## Addendum (2026-12-06): acceptance PASSED after the unblock; board adopted
+
+After the operator enabled the kanban toolset and reset the session, the full
+acceptance sequence was re-run and passed:
+
+- Check 1 (tools in schema): kanban_* tools present.
+- Doc-only task A (write probe file) was dispatched automatically and claimed
+  by a worker (status left `ready`, `current_run_id` set, probe file appeared
+  on disk inside the mounted research tree).
+- Parent-linked task B appended its verification line only after A completed
+  (dependency gating works).
+- Cross-session persistence verified by a second worker reading A's artifact.
+
+The research queue now runs on the board: bounded MAP/DIFF cards with
+`workspace_kind=dir`, host-path `workspace_path` (container sees it at
+`/root/research`), WORKSPACE TRANSLATION blocks in every card body, and
+`completion_contract=local-only` with independent orchestrator re-verification.
+Operational notes recorded since adoption: never start/stop the shared lab web
+port while a worker may hold it (a restart collided with a running reviewer
+once; recorded on the affected card); hash lines in worker output must be
+computed as the LAST step (a worker appended after hashing once — the
+orchestrator's re-hash is authoritative).
