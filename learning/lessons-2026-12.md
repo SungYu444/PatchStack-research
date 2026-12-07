@@ -112,3 +112,9 @@ no vulnerability details — these transfer to any plugin audit.
 - A block editor UI whose fields serialize into a shortcode string inherits
   every shortcode flaw by construction; audit the generated string, not just
   the render path.
+- When a refused request reports "missing headers" although the client sent
+  the header, check for a falsy header value first: PHP treats the string
+  "0" as empty, so a probe using timestamp 0 reads as header-stripping.
+  Re-send with a well-formed value before concluding the transport ate it,
+  and expect the distinct refusal codes (expired vs. invalid signature) to
+  prove the signature layer actually ran.
