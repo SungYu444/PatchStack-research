@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-07: 52 target cycles listed.
+As of 2026-12-07: 53 target cycles listed.
 
 | Target | Status |
 |---|---|
@@ -18,6 +18,7 @@ As of 2026-12-07: 52 target cycles listed.
 | ApplyOnline - Application Form Builder and Manager | closed — no eligible finding |
 | Backup Migration (backup-backup) 2.1.9 | closed — no eligible finding |
 | Backuply | closed — no eligible finding |
+| BackUpWordPress (backupwordpress) 3.15 | closed — no eligible finding |
 | BackWPup (backwpup) 5.7.9 | closed — no reportable finding |
 | Coming Soon & Maintenance (CMP) | closed (details local-only) |
 | Contact Form to Email (contact-form-to-email) 1.3.79 | closed — no reportable finding |
