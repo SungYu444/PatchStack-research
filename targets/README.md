@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-07: 54 target cycles listed.
+As of 2026-12-07: 55 target cycles listed.
 
 | Target | Status |
 |---|---|
@@ -36,6 +36,7 @@ As of 2026-12-07: 54 target cycles listed.
 | Fluent Booking | closed (details local-only) |
 | FluentSMTP | closed — no eligible finding |
 | GoSMTP | closed — no eligible finding |
+| HTML Page Sitemap (html-sitemap) 2.2.1 | closed — finding(s) reviewed; not submitted (details local-only) |
 | JobWP - Job Board Plugin for WordPress | closed — no eligible finding |
 | Majestic Support | closed (details local-only) |
 | New User Approve | closed — no eligible finding |
