@@ -13,7 +13,7 @@ As of 2026-12-07: 59 target cycles listed.
 | Events Manager | closed — no confirmed findings |
 | HivePress | closed — reviewed finding not eligible (vendor policy) |
 | Awesome Support | closed — reviewed finding not eligible (vendor policy) |
-| WP Project Manager (wedevs-project-manager) | closed — finding(s) reviewed; not submitted (details local-only) |
+| WP Project Manager (wedevs-project-manager) | reopened — second, distinct finding reproduced in the lab; review pending (details local-only) |
 | Advanced File Manager (file-manager-advanced) | closed — finding(s) reviewed; not submitted (details local-only) |
 | ApplyOnline - Application Form Builder and Manager | closed — no eligible finding |
 | Backup Migration (backup-backup) 2.1.9 | closed — no eligible finding |
@@ -23,7 +23,7 @@ As of 2026-12-07: 59 target cycles listed.
 | Coming Soon & Maintenance (CMP) | closed (details local-only) |
 | Contact Form to Email (contact-form-to-email) 1.3.79 | closed — no reportable finding |
 | Content Control (content-control) | closed — finding(s) reviewed; not submitted (details local-only) |
-| Cost Calculator Builder (cost-calculator-builder) 4.0.21 | closed — no reportable finding |
+| Cost Calculator Builder (cost-calculator-builder) 4.0.21 | closed — no eligible finding |
 | Custom 404 Pro | closed — no eligible finding |
 | Download Plugin (download-plugin) 2.4.6 | closed — no eligible finding |
 | Easy WP SMTP | closed — no eligible finding |
