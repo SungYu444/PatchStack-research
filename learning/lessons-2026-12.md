@@ -125,3 +125,5 @@ no vulnerability details — these transfer to any plugin audit.
   .htaccess, the archive's URL is fully guessable until the cleanup job runs.
   Audit the whole artifact tree by name entropy, not just the per-document
   paths; record server-dependent exposure as code-derived, never reproduced.
+- A free plugin archive can carry signature-verified remote-site handlers whose dispatcher is registered only in a paid add-on: nothing in the free build ever calls them, so they are dead weight, not attack surface. Before treating any remote-facing handler as reachable, grep the SAME archive for the dispatcher registration (nopriv or otherwise) — shared code across SKUs means presence is not reachability.
+- A request-signature scheme that binds no timestamp or counter permits indefinite replay of any captured request; when the traffic capture is itself the only barrier, record Attack Complexity honestly instead of inflating the impact tier.
