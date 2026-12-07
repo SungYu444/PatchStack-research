@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-07: 53 target cycles listed.
+As of 2026-12-07: 54 target cycles listed.
 
 | Target | Status |
 |---|---|
@@ -29,6 +29,7 @@ As of 2026-12-07: 53 target cycles listed.
 | Easy WP SMTP | closed — no eligible finding |
 | EPS 301 Redirects | closed (details local-only) |
 | Export Media as ZIP | closed — no eligible finding |
+| Export All URLs (export-all-urls) 6.0 | closed — no eligible finding |
 | Bit File Manager | closed — no eligible finding |
 | FileBird Document Library Lite | closed — no eligible finding |
 | FileOrganizer - WordPress File Manager | closed — no eligible finding |
