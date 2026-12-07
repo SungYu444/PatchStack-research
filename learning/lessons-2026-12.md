@@ -118,3 +118,10 @@ no vulnerability details — these transfer to any plugin audit.
   Re-send with a well-formed value before concluding the transport ate it,
   and expect the distinct refusal codes (expired vs. invalid signature) to
   prove the signature layer actually ran.
+- A document/bulk-export feature that writes artifacts under a random-token
+  subdirectory can still leave an aggregate archive at a CONSTANT file name
+  one level up, protected only by an .htaccess it wrote for Apache. The
+  random token then guards nothing for that file: on servers that ignore
+  .htaccess, the archive's URL is fully guessable until the cleanup job runs.
+  Audit the whole artifact tree by name entropy, not just the per-document
+  paths; record server-dependent exposure as code-derived, never reproduced.
