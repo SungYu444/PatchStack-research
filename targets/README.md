@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-07: 56 target cycles listed.
+As of 2026-12-07: 57 target cycles listed.
 
 | Target | Status |
 |---|---|
@@ -53,6 +53,7 @@ As of 2026-12-07: 56 target cycles listed.
 | Shared Files | closed (details local-only) |
 | Simple Link Directory - AI Powered | closed — no eligible finding |
 | Simple Sitemap (simple-sitemap) 3.9.2 | closed — no eligible finding |
+| Docket Cache (docket-cache) 26.04.12 | closed — no eligible finding |
 | Super Testimonial | closed — no eligible finding |
 | Theme My Login | closed (details local-only) |
 | NP Quote Request for WooCommerce (woo-rfq-for-woocommerce) 2.4.19 | closed — no reportable finding |
