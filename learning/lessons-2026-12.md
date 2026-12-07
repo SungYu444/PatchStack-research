@@ -1,4 +1,4 @@
-|# Lessons learned — December 2026 batch
+# Lessons learned — December 2026 batch
 
 Generic, sanitized lessons from the research program. No target specifics,
 no vulnerability details — these transfer to any plugin audit.
