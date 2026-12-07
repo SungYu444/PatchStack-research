@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-07: 64 target cycles listed.
+As of 2026-12-07: 65 target cycles listed.
 
 | Target | Status |
 |---|---|
@@ -41,6 +41,7 @@ As of 2026-12-07: 64 target cycles listed.
 | Koko Analytics | closed — no eligible finding |
 | Majestic Support | closed (details local-only) |
 | New User Approve | closed — no eligible finding |
+| NS Cloner - Site Cloner and Multisite Duplicator (ns-cloner-site-copier) 4.4.9.2 | closed — no eligible finding |
 | Notes | closed — no eligible finding |
 | Open User Map | closed — no eligible finding |
 | PDF Embedder | closed (details local-only) |
