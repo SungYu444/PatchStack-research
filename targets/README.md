@@ -4,10 +4,11 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-06: 44 target cycles closed.
+As of 2026-12-07: 50 target cycles listed.
 
 | Target | Status |
 |---|---|
+| 404 to 301 — Redirects, 404 Logs, MCP (404-to-301) 4.0.5 | closed — no eligible finding |
 | FluentCRM (free, WordPress.org) | closed — no confirmed findings |
 | Events Manager | closed — no confirmed findings |
 | HivePress | closed — reviewed finding not eligible (vendor policy) |
@@ -19,8 +20,10 @@ As of 2026-12-06: 44 target cycles closed.
 | BackWPup (backwpup) 5.7.9 | closed — no reportable finding |
 | Coming Soon & Maintenance (CMP) | closed (details local-only) |
 | Contact Form to Email (contact-form-to-email) 1.3.79 | closed — no reportable finding |
+| Content Control (content-control) | closed — finding(s) reviewed; not submitted (details local-only) |
 | Cost Calculator Builder (cost-calculator-builder) 4.0.21 | closed — no reportable finding |
 | Custom 404 Pro | closed — no eligible finding |
+| Download Plugin (download-plugin) 2.4.6 | closed — no eligible finding |
 | Easy WP SMTP | closed — no eligible finding |
 | EPS 301 Redirects | closed (details local-only) |
 | Export Media as ZIP | closed — no eligible finding |
@@ -35,9 +38,12 @@ As of 2026-12-06: 44 target cycles closed.
 | New User Approve | closed — no eligible finding |
 | Open User Map | closed — no eligible finding |
 | PDF Embedder | closed (details local-only) |
+| Pretty Link (pretty-link) 4.0.18 | closed — no eligible finding |
 | Poll Maker by AYS (poll-maker) 6.5.7 | closed — finding(s) reviewed; not submitted (details local-only) |
 | Post SMTP | closed — no eligible finding |
 | Registrations for the Events Calendar | closed — no eligible finding |
+| Reviews Feed (reviews-feed) | closed — no eligible finding |
+| Safe Redirect Manager (safe-redirect-manager) 2.3.0 | closed — no eligible finding |
 | Security, Limit Login Attempts, Firewall, Malware Scanner, Cleaner & Auto Removal (security-malware-firewall) 2.193 | closed — no reportable finding |
 | Shared Files | closed (details local-only) |
 | Simple Link Directory - AI Powered | closed — no eligible finding |
