@@ -88,3 +88,6 @@ no vulnerability details — these transfer to any plugin audit.
   hardening note rather than a finding.
 - A shipped default that sends every missing page somewhere else (a soft 404)
   is behaviour worth noting for the site owner, not a security defect.
+- A key derived from the current time changes on every request, and a key
+  derived only from public inputs (callback names, parameters) is predictable.
+  Before reasoning about what a key protects, check that it is secret and stable.
