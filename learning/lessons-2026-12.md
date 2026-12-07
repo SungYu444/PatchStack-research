@@ -29,6 +29,13 @@ no vulnerability details — these transfer to any plugin audit.
 - Inherited notes written by a cheaper model are hypotheses: re-read every cited
   file in the parent before building on them, and record which of their
   statements held.
+- A nonce printed for every logged-in user proves nothing either way. Ask who
+  the handler is registered for — registration order can carry the
+  authorization — before asking what the handler checks.
+- Read the whole page before declaring something absent: a truncated fetch will
+  "prove" that a footer script is missing.
+- A constant defined inside a loop is invisible to a literal define search;
+  resolve it through the file that loads it.
 
 ## Lab and harness
 - Lab harnesses can silently swallow probes: a front-controller router hands
@@ -56,6 +63,10 @@ no vulnerability details — these transfer to any plugin audit.
   Treat unexplained empty output as a failure to explain.
 - A driver script's own crash can skip its cleanup step; run cleanup as a
   separate, idempotent step and verify the end state explicitly.
+- When the sandbox cannot block network egress and a plugin ships raw-curl
+  telemetry, block the WordPress HTTP API in the site configuration before
+  activation and remove TLS trust for curl through an additional scanned ini
+  file; state plainly which egress remains unblocked.
 
 ## Plugin security patterns
 - Plugin hardening can expose the plugin's own secrets: adding a sandbox that
