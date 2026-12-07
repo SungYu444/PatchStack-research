@@ -36,6 +36,10 @@ no vulnerability details — these transfer to any plugin audit.
   "prove" that a footer script is missing.
 - A constant defined inside a loop is invisible to a literal define search;
   resolve it through the file that loads it.
+- A "control failing" verdict can be a wrong URL format, not a refusing site:
+  when the known-good control returns 404, retry the alternate documented
+  endpoint format before declaring every advisory status unverified, and correct
+  the records that were downgraded on the failed control.
 
 ## Lab and harness
 - Lab harnesses can silently swallow probes: a front-controller router hands
@@ -67,6 +71,11 @@ no vulnerability details — these transfer to any plugin audit.
   telemetry, block the WordPress HTTP API in the site configuration before
   activation and remove TLS trust for curl through an additional scanned ini
   file; state plainly which egress remains unblocked.
+- An "activation succeeded" line is not activation state, and the reliable eval
+  check is only as good as its basename: derive a plugin's main file from its
+  plugin header (or the stored active_plugins option), never from the directory
+  name — a guessed basename makes the check silently answer "inactive" for an
+  active plugin.
 
 ## Plugin security patterns
 - Plugin hardening can expose the plugin's own secrets: adding a sandbox that
