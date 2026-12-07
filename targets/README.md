@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-07: 59 target cycles listed.
+As of 2026-12-07: 64 target cycles listed.
 
 | Target | Status |
 |---|---|
@@ -38,8 +38,10 @@ As of 2026-12-07: 59 target cycles listed.
 | GoSMTP | closed — no eligible finding |
 | HTML Page Sitemap (html-sitemap) 2.2.1 | closed — finding(s) reviewed; not submitted (details local-only) |
 | JobWP - Job Board Plugin for WordPress | closed — no eligible finding |
+| Koko Analytics | closed — no eligible finding |
 | Majestic Support | closed (details local-only) |
 | New User Approve | closed — no eligible finding |
+| Notes | closed — no eligible finding |
 | Open User Map | closed — no eligible finding |
 | PDF Embedder | closed (details local-only) |
 | Pretty Link (pretty-link) 4.0.18 | closed — no eligible finding |
@@ -56,6 +58,8 @@ As of 2026-12-07: 59 target cycles listed.
 | Docket Cache (docket-cache) 26.04.12 | closed — no eligible finding |
 | Super Testimonial | closed — no eligible finding |
 | Theme My Login | closed (details local-only) |
+| UpdraftPlus | closed — no eligible finding |
+| WP Import Export Lite | closed — no eligible finding |
 | NP Quote Request for WooCommerce (woo-rfq-for-woocommerce) 2.4.19 | closed — no reportable finding |
 | WP Customer Reviews | closed — no eligible finding |
 | WP-DBManager | closed — no eligible finding |
@@ -67,6 +71,7 @@ As of 2026-12-07: 59 target cycles listed.
 | Youzify - BuddyPress Community and User Profile Plugin | closed — no eligible finding |
 | WebToffee PDF Invoices, Packing Slips and Shipping Labels (print-invoices-packing-slip-labels-for-woocommerce) 5.0.5 | closed — no eligible finding |
 | WP Migrate DB (wp-migrate-db) 2.7.12 | closed — no eligible finding |
+| Widget Importer & Exporter (widget-importer-exporter) 1.6.2 | closed — no eligible finding |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
