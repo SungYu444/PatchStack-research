@@ -17,6 +17,18 @@ no vulnerability details — these transfer to any plugin audit.
 - A reviewer on a different model, given evidence only and no conclusions,
   reliably finds things the primary investigator cannot (harness artifacts,
   overstated claims). Budget for that review on every candidate finding.
+- A tool that under-reports is worse than no tool: a census script that silently
+  skipped one common code shape produced near-empty surface inventories for a
+  string of targets. Cross-check every automated count with a dumb literal
+  grep, and make tools list what they could not parse instead of dropping it.
+  When a tool defect is found, write the pointer list for re-checking past work
+  in the same session — and say plainly which earlier conclusions leaned on it.
+- A parked loop is a defect, not a resting state: every resume job completed,
+  an empty board and no scheduled fire means nothing will happen until someone
+  re-arms it. Re-arming is part of the work, not an afterthought.
+- Inherited notes written by a cheaper model are hypotheses: re-read every cited
+  file in the parent before building on them, and record which of their
+  statements held.
 
 ## Lab and harness
 - Lab harnesses can silently swallow probes: a front-controller router hands
@@ -27,6 +39,23 @@ no vulnerability details — these transfer to any plugin audit.
   where that name can leak (logs, REST metadata, HTML, listings) before
   claiming the path is exploitable — and expect Attack Complexity: High
   rejections if no leak vector exists.
+- On a plain-permalink lab an unknown path is not a 404: it resolves to the
+  home query and answers a canonical redirect. Markers must ride a genuine 404,
+  and "nothing was logged" can be an artefact of the lab rather than of the
+  plugin.
+- Application passwords do not authenticate over plain HTTP. A test block
+  labelled with a role that returns the anonymous status code on every line is
+  the anonymous block in disguise; compare blocks line by line. Dispatch under
+  the user instead. Parameter validation runs before permission checks, so a
+  validation error proves nothing either way.
+- Never let raw command output reach a transcript. If a credential leaks into
+  one: revoke it at once, scrub with a pattern that does not restate the value,
+  verify nothing remains, and disclose it in the report.
+- Empty output from a helper that serialises results can mean the serialiser
+  failed on non-text bytes (a packed binary column), not that no row exists.
+  Treat unexplained empty output as a failure to explain.
+- A driver script's own crash can skip its cleanup step; run cleanup as a
+  separate, idempotent step and verify the end state explicitly.
 
 ## Plugin security patterns
 - Plugin hardening can expose the plugin's own secrets: adding a sandbox that
@@ -35,3 +64,16 @@ no vulnerability details — these transfer to any plugin audit.
   exfiltration path. Audit where new security boundaries put NEW files.
 - Credential-handling code should be checked for revocation: storing a key
   locally and deleting it on rotation does not revoke it at the provider.
+- Second-order sinks start at the row key: read how a log or dedup table keys
+  its rows (path only, or path plus query) before judging visitor influence. A
+  path-keyed row lets any visitor bump its counter and overwrite its
+  last-seen metadata — an integrity class that is rarely eligible.
+- "Sanitised at capture" plus "escaped at every render" closes stored-content
+  leads: check the capture helpers, each render path (server-side widgets,
+  compiled front-end bundles for raw-HTML bindings, e-mail content type) before
+  spending a lab cycle.
+- An inherited access level named "any" can still be safe today (another gate
+  in front of it) and unsafe after the next role change; record it as a
+  hardening note rather than a finding.
+- A shipped default that sends every missing page somewhere else (a soft 404)
+  is behaviour worth noting for the site owner, not a security defect.
