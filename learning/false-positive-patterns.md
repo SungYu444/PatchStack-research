@@ -34,6 +34,8 @@ the instrument before recording anything.
 | F-27 | Vocabulary mismatch that skips silently | Overrides for one state are ignored because the state is missing from a second vocabulary | Warn on every override that does not apply |
 | F-28 | Independence judged against the wrong reference | A reviewer on a different model than the first consultant is called different-model, while sharing the finder's model family | Define independence relative to the finder's model family; record the reviewer's own model statement |
 | F-29 | Rows marked open inside a closed target | A target is closed while its ledger still holds rows that read OPEN or not examined | Reconcile the ledger before closing; reopen rows of accepted classes |
+| F-30 | Census probed with the wrong HTTP method | Anonymous GET on a POST-only REST route answers 404 `rest_no_route`, which reads exactly like "route not registered" | Enumerate the method each route registers and probe with that method; a 404 body naming the method is a method mismatch, not a missing route |
+| F-31 | One anomalous line in a loop transcript | A single row of a probe loop prints a display artifact instead of a status, inviting a false "different behaviour" note | Re-run the anomalous row alone with headers shown before recording it |
 
 ## Repeated false-positive sources in reasoning
 
