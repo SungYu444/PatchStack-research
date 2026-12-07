@@ -40,6 +40,10 @@ no vulnerability details — these transfer to any plugin audit.
   when the known-good control returns 404, retry the alternate documented
   endpoint format before declaring every advisory status unverified, and correct
   the records that were downgraded on the failed control.
+- "Never in the vulnerability database" is two facts, not one: zero lifetime
+  advisories (a lane signal) AND no disclosure channel — VDP flags cannot be
+  verified, so access-control findings on ordinary content are likely
+  unprocessable there. Record that before spending a lab cycle, not after.
 
 ## Lab and harness
 - Lab harnesses can silently swallow probes: a front-controller router hands
@@ -100,3 +104,11 @@ no vulnerability details — these transfer to any plugin audit.
 - A key derived from the current time changes on every request, and a key
   derived only from public inputs (callback names, parameters) is predictable.
   Before reasoning about what a key protects, check that it is secret and stable.
+- Status-like shortcode parameters must be whitelisted to public values, never
+  passed through: a framework's data layer can strip non-public states for
+  unprivileged viewers on some query paths and skip the check entirely when a
+  wrapper function passes an explicit status list. Test the rendered page as
+  the anonymous visitor, with canary objects in every state.
+- A block editor UI whose fields serialize into a shortcode string inherits
+  every shortcode flaw by construction; audit the generated string, not just
+  the render path.
