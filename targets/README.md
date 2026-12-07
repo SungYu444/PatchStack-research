@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-07: 50 target cycles listed.
+As of 2026-12-07: 52 target cycles listed.
 
 | Target | Status |
 |---|---|
@@ -16,6 +16,7 @@ As of 2026-12-07: 50 target cycles listed.
 | WP Project Manager (wedevs-project-manager) | closed — finding(s) reviewed; not submitted (details local-only) |
 | Advanced File Manager (file-manager-advanced) | closed — finding(s) reviewed; not submitted (details local-only) |
 | ApplyOnline - Application Form Builder and Manager | closed — no eligible finding |
+| Backup Migration (backup-backup) 2.1.9 | closed — no eligible finding |
 | Backuply | closed — no eligible finding |
 | BackWPup (backwpup) 5.7.9 | closed — no reportable finding |
 | Coming Soon & Maintenance (CMP) | closed (details local-only) |
@@ -43,6 +44,7 @@ As of 2026-12-07: 50 target cycles listed.
 | Post SMTP | closed — no eligible finding |
 | Registrations for the Events Calendar | closed — no eligible finding |
 | Reviews Feed (reviews-feed) | closed — no eligible finding |
+| Royal WordPress Backup, Restore and Migration Plugin (royal-backup-reset) 1.0.27 | closed — no eligible finding |
 | Safe Redirect Manager (safe-redirect-manager) 2.3.0 | closed — no eligible finding |
 | Security, Limit Login Attempts, Firewall, Malware Scanner, Cleaner & Auto Removal (security-malware-firewall) 2.193 | closed — no reportable finding |
 | Shared Files | closed (details local-only) |
