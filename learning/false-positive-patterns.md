@@ -46,7 +46,7 @@ the instrument before recording anything.
 - Calling a second accepted credential form a downgrade without comparing guessing cost with and without it.
 - Reading a handler as unguarded because its body has no capability check, without reading where it is registered.
 - Reading a handler as guarded because a nonce is checked, without asking who can obtain the nonce.
-- Treating a random filename as a finding without enumerating where its name can leak.
+- Treating a random filename as a finding without enumerating where that name can leak.
 - Treating a simulated precondition as a demonstrated one.
 - Closing a target while its ledger still holds rows that read open, pending or not examined: the closure is premature on its own evidence.
 - Trusting a worker's verdict because its citations resolve: a resolvable citation proves the line exists, not that the reasoning holds.
