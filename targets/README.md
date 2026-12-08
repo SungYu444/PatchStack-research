@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-08: 68 target cycles listed.
+As of 2026-12-08: 69 target cycles listed.
 
 | Target | Status |
 |---|---|
@@ -76,6 +76,7 @@ As of 2026-12-08: 68 target cycles listed.
 | FastDup - Fastest WordPress Migration & Duplicator (fastdup) 2.7.3 | closed — no eligible finding |
 | LearnPress – Backup & Migration Tool (learnpress-import-export) 4.1.7 | closed — no eligible finding |
 | Login as User: See the Site as Any User (login-as-user) 1.7.7 | closed — no eligible finding |
+| Buttonizer "Button contact VR" (button-contact-vr) 5.1.0 | closed — no eligible finding |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
