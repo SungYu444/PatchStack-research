@@ -77,3 +77,11 @@ walked ABSPATH parents and hashed its site id from blog id + home URL + ABSPATH,
 path would have made the evidence read "fixture missing" or, worse, compared the donor's state.
 Resolve every storage root from the plugin source, or eval the resolver on the clone itself, before
 re-using any disk path from a donor install.
+
+## F-43 (2026-12-08, class-level) - a gate transcript byte-identical to the earlier run is a copy, not a run
+A stock-gate citation pointed at a transcript that was a byte-for-byte duplicate of the lab run it
+was supposed to be independent of: same size, same filename recorded inside it - the gate had not
+run when the citation was written. Before citing any gate transcript, `diff` it against the run it
+must differ from (a genuine re-run produces a fresh fixture name or at least fresh timestamps) and
+hash the file you cite; when a duplicate is found, rename it out of the evidence namespace, correct
+the analysis, and record the gate as unrun until a genuine run exists.
