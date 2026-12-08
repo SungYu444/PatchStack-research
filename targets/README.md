@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-08: 71 target cycles listed.
+As of 2026-12-08: 72 target cycles listed.
 
 | Target | Status |
 |---|---|
@@ -79,6 +79,7 @@ As of 2026-12-08: 71 target cycles listed.
 | Buttonizer "Button contact VR" (button-contact-vr) 5.1.0 | closed — no eligible finding |
 | Heartbeat Control (heartbeat-control) 2.0.1 | closed — no eligible finding |
 | Buttonizer - Floating Buttons, Chat & WhatsApp (buttonizer-multifunctional-button) 3.6.1 | closed — no eligible finding |
+| Maintenance Redirect (jf3-maintenance-mode) 2.2.1 | closed — no eligible finding |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
