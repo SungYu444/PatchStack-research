@@ -80,6 +80,17 @@ no vulnerability details — these transfer to any plugin audit.
   plugin header (or the stored active_plugins option), never from the directory
   name — a guessed basename makes the check silently answer "inactive" for an
   active plugin.
+- A REST nonce scraped with a generic nonce JSON key regex is usually the WRONG
+  nonce (heartbeat and other admin nonces use the same key shape): every
+  authenticated call then answers `rest_cookie_invalid_nonce`, which reads
+  exactly like a broken session or a cookie-flag problem. Scrape
+  `createNonceMiddleware( "..." )` specifically, and prove the session works
+  against a core route before probing plugin routes.
+- curl treats brackets in a query string as URL globs and fails the request
+  silently: the probe prints an empty status while a shared output file still
+  holds the PREVIOUS request's body, and the stale body passes for a fresh
+  result. Use `curl -g` for bracketed URLs, give each probe its own output
+  file, and re-run any anomalous row alone before recording it.
 
 ## Plugin security patterns
 - Plugin hardening can expose the plugin's own secrets: adding a sandbox that
