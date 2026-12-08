@@ -44,6 +44,7 @@ no vulnerability details — these transfer to any plugin audit.
   advisories (a lane signal) AND no disclosure channel — VDP flags cannot be
   verified, so access-control findings on ordinary content are likely
   unprocessable there. Record that before spending a lab cycle, not after.
+- A candidate whose newest changelog entry names a security fix resets the cooling window even when the vulnerability database's newest advisory is months old: database disclosure dates lag the vendor's own changelog by weeks. Read the changelog itself at decision time - a release labelled "security update" that fresh means the class is behind a live sweep, whatever the database says.
 
 ## Lab and harness
 - Lab harnesses can silently swallow probes: a front-controller router hands
@@ -91,6 +92,7 @@ no vulnerability details — these transfer to any plugin audit.
   holds the PREVIOUS request's body, and the stale body passes for a fresh
   result. Use `curl -g` for bracketed URLs, give each probe its own output
   file, and re-run any anomalous row alone before recording it.
+- A static route inventory is not the live surface: routes registered inside legacy or conditional code paths never register on a fresh install. Verify the map against the live REST index before closing, and remember argument validation answers 400 on a missing or invalid nonce BEFORE the permission callback surfaces - a 400 is not gate evidence; prove the permission line with valid per-user nonces and read the role differential (403 vs 200).
 
 ## Plugin security patterns
 - Plugin hardening can expose the plugin's own secrets: adding a sandbox that
