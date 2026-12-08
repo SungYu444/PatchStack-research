@@ -92,3 +92,19 @@ plugin's exact-match gate then refused it, which read as "the bypass/cookie flow
 the fixture was not. Match every fixture value's length to the column definition before inserting; when a gate
 unexpectedly refuses a valid fixture, read the stored row back and compare it with what was sent before judging
 the plugin.
+
+## F-45 (2026-12-08, class-level) - the status-cell picker takes the FIRST cell that matches a status word
+A ledger row stayed UNCLASSIFIED although its verdict cell was correct: the classifier scans the row's cells in
+order and returns the FIRST one that both matches a status-word start regex and fits the length cap. A LEAD cell
+beginning with a status word ("Status-flag passthrough...") hijacked the pick; and when the verdict cell exceeded
+the parser's length cap the fallback returned an even shorter earlier cell. Keep verdict cells under the parser's
+cap AND starting with the verdict word, never begin any other cell with a status word, re-run the register after
+every ledger edit, and diff state counts against the previous run - a count delta that does not match the rows you
+edited is an instrument defect, not a data change.
+
+## F-46 (2026-12-08, class-level) - attribute output to the target only after a target-disabled control
+A raw unescaped post title rendered inside a page and looked like the active plugin's escaping failure; the same
+render with the plugin DEACTIVATED produced the identical raw markup from core block templates, and the plugin's
+own section rendered the hostile title inert. Run the deactivated (or stock, feature-off) control IN THE SAME RUN
+before attributing any anomalous output to the target; if the control reproduces it, the artifact belongs to the
+platform, not the target - record it as an observation, never as a target finding.
