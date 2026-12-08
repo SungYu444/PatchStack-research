@@ -36,6 +36,10 @@ the instrument before recording anything.
 | F-29 | Rows marked open inside a closed target | A target is closed while its ledger still holds rows that read OPEN or not examined | Reconcile the ledger before closing; reopen rows of accepted classes |
 | F-30 | Census probed with the wrong HTTP method | Anonymous GET on a POST-only REST route answers 404 `rest_no_route`, which reads exactly like "route not registered" | Enumerate the method each route registers and probe with that method; a 404 body naming the method is a method mismatch, not a missing route |
 | F-31 | One anomalous line in a loop transcript | A single row of a probe loop prints a display artifact instead of a status, inviting a false "different behaviour" note | Re-run the anomalous row alone with headers shown before recording it |
+| F-32 | PHP operator precedence inverted a guard verdict | An expression such as `! file_exists( $dir ) . '/suffix'` reads as "condition never true" when `!` actually binds tighter than `.`, so the branch ALWAYS fires and the guard is always written — the exact opposite of the claim | Run the expression standalone with `php -r` and read the truthiness before writing the hypothesis row |
+
+| F-33 | REST nonce scraped from the wrong JSON key | Every authenticated call answers rest_cookie_invalid_nonce, which reads like a broken session or a cookie-flag problem | Scrape `createNonceMiddleware( "..." )` specifically; verify the session against a core route before probing plugin routes |
+| F-34 | curl [] in a query string is a URL glob | A probe fails silently and the next line reads the PREVIOUS request's response file - a stale body that passes for a fresh result | Use `curl -g` for bracketed URLs; re-run any anomalous row alone and discard the transcript of that run |
 
 ## Repeated false-positive sources in reasoning
 
@@ -46,3 +50,22 @@ the instrument before recording anything.
 - Treating a simulated precondition as a demonstrated one.
 - Closing a target while its ledger still holds rows that read open, pending or not examined: the closure is premature on its own evidence.
 - Trusting a worker's verdict because its citations resolve: a resolvable citation proves the line exists, not that the reasoning holds.
+
+| F-35 | WP-CLI flag treated as global | `--skip-update-check` accepted on `plugin list` but rejected as "unknown parameter" on `plugin activate` (same phar, 3.x), which reads like a broken phar or lab | The flag is command-specific; activation runs no update check, so call `activate` without it |
+
+| F-36 | Verdict-cell length cap silently classifies the whole row | A ledger status cell longer than the parser's cap makes the classifier fall back to matching keywords across the ENTIRE row, so an incidental word in another column (a function name containing a status keyword) flips the recorded state with no error | Keep status cells short (under the parser's cap) and start them with the verdict word; avoid words like "clean-up" inside row text; after editing rows re-run the register and compare state counts with the previous run |
+
+## F-37 (2026-12-08, class-level) - a control user inherits earlier grants
+A "non-granted role" control returned HTTP 200 on the download it was supposed to be refused: the lab's role-grant option had been set by an earlier experiment and granted that WHOLE ROLE, so the control user was inside the grant. A succeeding control is not a bypass and not a defect; re-read the live grant/configuration before trusting any control. Discard the whole run, fix the instrument, re-run the full sequence; keep the discarded transcript for honesty.
+
+## F-38 (2026-12-08, class-level) - actor tiers can map the same tree to different roots
+The administrator control 404'd while the restricted-role download succeeded: the privileged volume root is the site root, the restricted one is uploads, so the restricted-relative target path simply does not exist for the admin. Resolve each actor's volume root (list its root after open/init) before recording a control refusal as expected; a 404 on a control can be a path-space mismatch, not a gate.
+
+## F-39 (2026-12-08, class-level) - the egress ini scan dir must include the real conf.d
+Setting PHP_INI_SCAN_DIR to only the egress ini directory REPLACES the default scan dir, silently dropping every extension loaded from it (mysqli first) - WordPress then 500s with "missing the MySQL extension", which reads like a broken database. Combine: export PHP_INI_SCAN_DIR="/etc/php/<v>/cli/conf.d:<egress-ini-dir>". The env var also persists across terminal calls, so a polluted export poisons later `php --ini` reads and web restarts until explicitly reset.
+
+## F-40 (2026-12-08, class-level) - a controller argument error reads like a dead service
+A lab web start silently no-oped because the controller command requires a site slug argument; the readiness probe then returned 000 for 30 seconds, which reads exactly like "the web process died between calls" (a known lab failure mode). Read the controller's own error line and its usage before attributing a start failure to the environment; a wrong invocation leaves the same symptom as an infrastructure fault.
+
+## F-41 (2026-12-08, class-level) - a credited changelog line is a security release even when worded as a bugfix
+A discovery queue entry carried forward as "changelog clean of security fixes" was wrong: a later release line credited an external reporter for an integrity-validation fix - external credit is a coordinated-disclosure signal. Date every release before applying the cooling window; when the source-hosting log is bot-walled, the distribution endpoint's per-version archive Last-Modified headers give each release's date in one HEAD request.
