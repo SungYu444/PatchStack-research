@@ -85,3 +85,10 @@ run when the citation was written. Before citing any gate transcript, `diff` it 
 must differ from (a genuine re-run produces a fresh fixture name or at least fresh timestamps) and
 hash the file you cite; when a duplicate is found, rename it out of the evidence namespace, correct
 the analysis, and record the gate as unrun until a genuine run exists.
+
+## F-44 (2026-12-08, class-level) - a fixture value longer than its column is silently truncated
+A test access token was inserted into a varchar(20) column as 24 characters; MySQL stored the first 20 and the
+plugin's exact-match gate then refused it, which read as "the bypass/cookie flow is broken". The plugin was fine -
+the fixture was not. Match every fixture value's length to the column definition before inserting; when a gate
+unexpectedly refuses a valid fixture, read the stored row back and compare it with what was sent before judging
+the plugin.
