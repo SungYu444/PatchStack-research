@@ -108,3 +108,18 @@ render with the plugin DEACTIVATED produced the identical raw markup from core b
 own section rendered the hostile title inert. Run the deactivated (or stock, feature-off) control IN THE SAME RUN
 before attributing any anomalous output to the target; if the control reproduces it, the artifact belongs to the
 platform, not the target - record it as an observation, never as a target finding.
+
+## F-47 (2026-12-08, class-level) - a discovery queue decays in hours on a release-wave day
+Every candidate carried forward from a same-day queue (five entries, all with clean advisory ages of 21 to 813
+days) had shipped a new release THAT DAY, and three of the five heads were security or hardening lines. One entry
+whose ADVISORY age read 54 days had a 0-day-old SECURITY head release - the age column measures the newest
+advisory, never the newest release. The decision-time re-check must fetch the distribution endpoint's changelog
+HEAD for EVERY finalist and apply the cooling window to release dates, not advisory dates alone; a queue is a
+snapshot, and on compatibility-wave days it can fully decay between passes.
+
+## F-48 (2026-12-08, class-level) - a run of quotes inside an embedded script breaks the writer
+A command script containing shell quoting like a four-single-quote concatenation was written by embedding it in a
+triple-quoted program string: the quote run terminated the program string early and the rest of the script parsed
+as program code, failing with an error pointing at the script's LAST line, not at the quote run. Write command
+scripts with the file-writer tool, never embedded in program strings; when one breaks anyway, suspect an early
+string termination above the reported line.
