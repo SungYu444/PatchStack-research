@@ -69,3 +69,11 @@ A lab web start silently no-oped because the controller command requires a site 
 
 ## F-41 (2026-12-08, class-level) - a credited changelog line is a security release even when worded as a bugfix
 A discovery queue entry carried forward as "changelog clean of security fixes" was wrong: a later release line credited an external reporter for an integrity-validation fix - external credit is a coordinated-disclosure signal. Date every release before applying the cooling window; when the source-hosting log is bot-walled, the distribution endpoint's per-version archive Last-Modified headers give each release's date in one HEAD request.
+
+## F-42 (2026-12-08, class-level) - a cloned install resolves its own private-storage tree
+A stock-repro harness re-used the donor install's storage path: a storage-outside-docroot design
+walked ABSPATH parents and hashed its site id from blog id + home URL + ABSPATH, so the cloned
+(lab-determinism-free) install silently resolved a DIFFERENT storage tree - a wrong hard-coded disk
+path would have made the evidence read "fixture missing" or, worse, compared the donor's state.
+Resolve every storage root from the plugin source, or eval the resolver on the clone itself, before
+re-using any disk path from a donor install.
