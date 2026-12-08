@@ -123,3 +123,12 @@ triple-quoted program string: the quote run terminated the program string early 
 as program code, failing with an error pointing at the script's LAST line, not at the quote run. Write command
 scripts with the file-writer tool, never embedded in program strings; when one breaks anyway, suspect an early
 string termination above the reported line.
+
+## F-49 (2026-12-08, class-level) - the AJAX census excludes lib/ trees by default
+The static AJAX census reported "no wp_ajax_ registrations found" for a plugin whose entire
+hook surface lives in a lib/ directory: the instrument's default exclusion list (vendor,
+lib, node_modules, languages) silently removes a code layout several plugins use for their
+main classes, and an empty result reads as an empty surface. A literal grep for
+add_action('wp_ajax_ / nopriv_ / admin_post_ across the whole tree is the cross-check; run
+the census with the exclusion corrected or read the lib files by hand whenever the grep and
+the census disagree, before writing any "no visitor surface" conclusion.
