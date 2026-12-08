@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-07: 65 target cycles listed.
+As of 2026-12-08: 66 target cycles listed.
 
 | Target | Status |
 |---|---|
@@ -73,6 +73,7 @@ As of 2026-12-07: 65 target cycles listed.
 | WebToffee PDF Invoices, Packing Slips and Shipping Labels (print-invoices-packing-slip-labels-for-woocommerce) 5.0.5 | closed — no eligible finding |
 | WP Migrate DB (wp-migrate-db) 2.7.12 | closed — no eligible finding |
 | Widget Importer & Exporter (widget-importer-exporter) 1.6.2 | closed — no eligible finding |
+| FastDup - Fastest WordPress Migration & Duplicator (fastdup) 2.7.3 | closed — no eligible finding |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
