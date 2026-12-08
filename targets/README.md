@@ -14,7 +14,7 @@ As of 2026-12-08: 71 target cycles listed.
 | HivePress | closed — reviewed finding not eligible (vendor policy) |
 | Awesome Support | closed — reviewed finding not eligible (vendor policy) |
 | WP Project Manager (wedevs-project-manager) | reopened — second, distinct finding reproduced in the lab; review pending (details local-only) |
-| Advanced File Manager (file-manager-advanced) | closed — finding(s) reviewed; not submitted (details local-only) |
+| Advanced File Manager (file-manager-advanced) | reopened — post-fix audit of the vendor's security release in progress (details local-only) |
 | ApplyOnline - Application Form Builder and Manager | closed — no eligible finding |
 | Backup Migration (backup-backup) 2.1.9 | closed — no eligible finding |
 | Backuply | closed — no eligible finding |
