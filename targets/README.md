@@ -97,7 +97,7 @@ As of 2026-12-09: 90 target cycles listed.
 | Disable Admin Notices individually (disable-admin-notices) 1.4.10 | closed — no eligible finding (static-only close; shared lab port reserved, dynamic confirmation deferred, local) |
 | Simply Static (simply-static) 3.9.4 | opened — static mapping in progress (details local-only) |
 | Easy MCP AI (easy-mcp-ai) 2.6.0 | opened — 60k installs — VDP yes — 0 advisories — acquired 2026-12-09 — static deep pass done — remaining open row: tool credential redaction — dynamic pass pending (details local-only) |
-| Robin Image Optimizer (robin-image-optimizer) 2.1.2 | opened — 90k installs — VDP no — 4 advisories, newest 2026-10-03 — acquired 2026-12-09 — static mapping started; unauth surface only under the VDP gate (details local-only) |
+| Robin Image Optimizer (robin-image-optimizer) 2.1.2 | closed — no eligible finding (vendor XSS class closed by rewrite onto core HTML processor; static-only close) |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
