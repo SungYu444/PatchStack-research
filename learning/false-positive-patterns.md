@@ -141,3 +141,38 @@ value 404s on every row of a public-route loop. Discard the whole run, build par
 query args at the top level, and re-run. Permission-layer refusals (401 anonymous, 403 logged-in low role)
 survive a body bug only because they fire before validation - re-prove the privileged actor's 200 before
 trusting any matrix row.
+
+## F-51 (2026-12-09, class-level) - a tool-call payload can carry an inlined placeholder instead of the file
+A repository write dispatched placeholder strings where the verified file content belonged: the push succeeded,
+the commit landed, and only the post-push blob-SHA comparison caught it. Never compose large payloads by hand
+into the send call - read the staged, base-verified file at push time, and after every write compare the remote
+blob SHA with the staged file's computed blob SHA before declaring the operation complete; a successful API
+response is not a correct write. Overwrite immediately and log the incident in the audit log.
+
+## F-52 (2026-12-09, class-level) - the ledger status picker returns the FIRST cell that looks like a status
+The register's row parser does not trust a fixed Status column: it scans the cells and returns the first one that
+starts with a status-vocabulary word and is within the 140-char cap. Two new failure shapes beyond the cap itself:
+(a) a Lead cell that opens with a vocabulary word (e.g. a hypothesis named "Open redirect ...") is picked AS the
+status and classifies the row as investigating, whatever the real Status cell says; (b) an over-cap Status cell
+makes the parser fall through to a joined pseudo-cell, so the row's state is decided by whatever words survive the
+classifier on the concatenation - it can land correctly by luck and silently flip on the next wording edit. Before
+closing a target, read the generated per-row states (not the ledger text) and keep every Lead free of leading
+vocabulary words and every Status cell short, verdict word first.
+
+## F-53 (2026-12-09, class-level) - a CLI-minted nonce can never bind to a browser session, and a CLI self-verify proves nothing about HTTP
+A GET action endpoint refused a harness request whose nonce had been minted via `wp eval-file` with
+the driver's auth cookie injected into $_COOKIE: the CLI-side session-token parse yields an EMPTY
+token, so the mint and a CLI self-verify (int 1) both pass while the real request answers
+wp_nonce_ays 403 - the harness looked like a missing capability check when it was the instrument.
+Prove nonce-gate behaviour inside the real HTTP request (a temporary MU-plugin that compares
+wp_verify_nonce($sent) with a fresh in-request wp_create_nonce, then is REMOVED), and remember an
+"equal" comparison can be a double-read of the same diag line - compare value pairs, not the same
+field extracted twice.
+
+## F-54 (2026-12-09, class-level) - the actor tier of a nonce-only action endpoint is decided by the nonce PRINT sites
+An action endpoint with no capability check looked like a Subscriber-reachable cache kill; the
+nonce minting it requires is only ever rendered inside capability-gated UI (admin-bar nodes, a
+dashboard widget), so the reachable actor caps at the lowest role that legitimately SEES any of
+those nonces. Before ranking a nonce-gated endpoint's actor tier, enumerate every print site of
+that nonce action and take the minimum capability among them; and remember `wp user create`
+prints an auto-generated password unless --user_pass is set at creation.
