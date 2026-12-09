@@ -178,3 +178,4 @@ no vulnerability details — these transfer to any plugin audit.
 - A parameter-validation refusal (400) on an admin route always fires before the permission
   callback: it proves nothing about the gate. Re-send the type-correct body over real HTTP and
   read the 401/403 differential before ranking any actor tier.
+- An output filter that replaces a core-built link with a raw helper's return can look like an escaping regression and still be a no-op: core may already interpolate the same raw value at the same sink slot, with the underlying field tag-stripped at save. Compare the plugin's output with what core would have emitted at that sink before crediting a delta - and a filter-only plugin (no endpoint, no storage, hooks that only remove or re-render output) can be closed on a full source read plus that core-sink comparison alone.
