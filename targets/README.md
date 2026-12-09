@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-09: 80 target cycles listed.
+As of 2026-12-09: 81 target cycles listed.
 
 | Target | Status |
 |---|---|
@@ -88,6 +88,7 @@ As of 2026-12-09: 80 target cycles listed.
 | Jotform - AI Chatbot (jotform-ai-chatbot) 3.9.3 | closed — no eligible finding |
 | Proxy Cache Purge (varnish-http-purge) 5.13.0 | closed — no eligible finding (hardening note, local) |
 | Cookie Choices (italy-cookie-choices) 3.4.0 | closed — no eligible finding |
+| Database Addon For WPForms (database-for-wpforms) 1.1.2 | closed — no eligible finding |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
