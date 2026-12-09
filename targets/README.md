@@ -95,7 +95,7 @@ As of 2026-12-09: 88 target cycles listed.
 | Disable Emails (disable-emails) 1.8.3 | closed — no eligible finding |
 | Forget Spam Comment (forget-spam-comment) 1.1.20 | closed — no eligible finding (anti-spam gate weakness recorded as vendor note, local) |
 | Simply Static (simply-static) 3.9.4 | opened — static mapping in progress (details local-only) |
-| Easy MCP AI (easy-mcp-ai) 2.6.0 | opened — 60k installs — VDP yes — 0 advisories — acquired 2026-12-09 — static stages done — focus: MCP tool authorization surface (details local-only) |
+| Easy MCP AI (easy-mcp-ai) 2.6.0 | opened — 60k installs — VDP yes — 0 advisories — acquired 2026-12-09 — static deep pass done — remaining open row: tool credential redaction — dynamic pass pending (details local-only) |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
