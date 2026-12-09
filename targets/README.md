@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-08: 75 target cycles listed.
+As of 2026-12-09: 76 target cycles listed.
 
 | Target | Status |
 |---|---|
@@ -83,6 +83,7 @@ As of 2026-12-08: 75 target cycles listed.
 | Related Posts Thumbnails (related-posts-thumbnails) 6.1.0 | closed — no eligible finding |
 | Shipping Simulator for WooCommerce (shipping-simulator-for-woocommerce) 3.0.8 | closed — no eligible finding |
 | Send Emails with Mandrill (send-emails-with-mandrill) 1.7.2 | closed — no eligible finding |
+| Product Bundle Builder for WooCommerce (easy-product-bundles-for-woocommerce) 6.23.0 | closed — no eligible finding |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
