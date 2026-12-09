@@ -132,3 +132,12 @@ main classes, and an empty result reads as an empty surface. A literal grep for
 add_action('wp_ajax_ / nopriv_ / admin_post_ across the whole tree is the cross-check; run
 the census with the exclusion corrected or read the lib files by hand whenever the grep and
 the census disagree, before writing any "no visitor surface" conclusion.
+
+## F-50 (2026-12-09, class-level) - a REST harness matrix that never carried a body
+Two instrument defects in one role matrix: `WP_REST_Request`'s third constructor argument is ATTRIBUTES, not
+params - a matrix built that way sent empty bodies, so POST rows read 400/403 from the validation layer and the
+privileged owner role read 403 on its own route; and a `?rest_route=` URL with a second `?` nested inside the
+value 404s on every row of a public-route loop. Discard the whole run, build params with `set_param`, put route
+query args at the top level, and re-run. Permission-layer refusals (401 anonymous, 403 logged-in low role)
+survive a body bug only because they fire before validation - re-prove the privileged actor's 200 before
+trusting any matrix row.
