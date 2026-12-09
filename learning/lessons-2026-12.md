@@ -167,3 +167,13 @@ no vulnerability details — these transfer to any plugin audit.
 - A nonce-only action endpoint is not automatically a low-privilege hole: a nonce value that only ever renders inside capability-gated UI (admin-bar nodes, a dashboard widget) IS the missing capability, so the reachable actor tier is the minimum capability across the nonce's print sites - enumerate those before ranking an actor.
 - A nonce minted in a CLI context can never bind to a browser session (the CLI-side session-token parse yields an empty token): a harness refusal at a nonce-gated endpoint may be the harness, not a gate, and a CLI self-verify of the mint proves nothing about HTTP. Prove nonce behaviour inside the real request, and compare diagnostic values pairwise - "equal" can be the same field extracted twice.
 - A role's legitimate single-object link can carry a nonce whose action is shared by sibling privileged actions in the same endpoint branch: if the branch checks the nonce per ACTION rather than per operation, a low-tier link doubles as a ticket for the privileged operation. Scope nonces per operation, or re-check capability at the action endpoint for every branch the shared nonce can reach.
+- A plugin whose entire REST surface is registered through one wrapper class (gate-helper
+  methods instead of inline permission callbacks) is invisible to route inventories that grep
+  literal registration calls: the inventory finds the wrapper, not the routes. Treat the wrapper's
+  own gate helpers as the real gate table, and verify the map against the live REST index. The
+  same shape is an opportunity: one shared permission factory (a hardcoded capability closure on
+  every registered ability) can cover a whole machine-to-machine surface correctly - check the
+  factory once instead of each callsite.
+- A parameter-validation refusal (400) on an admin route always fires before the permission
+  callback: it proves nothing about the gate. Re-send the type-correct body over real HTTP and
+  read the 401/403 differential before ranking any actor tier.
