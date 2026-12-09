@@ -45,6 +45,7 @@ no vulnerability details — these transfer to any plugin audit.
   verified, so access-control findings on ordinary content are likely
   unprocessable there. Record that before spending a lab cycle, not after.
 - A candidate whose newest changelog entry names a security fix resets the cooling window even when the vulnerability database's newest advisory is months old: database disclosure dates lag the vendor's own changelog by weeks. Read the changelog itself at decision time - a release labelled "security update" that fresh means the class is behind a live sweep, whatever the database says.
+- An EMPTY changelog on a brand-new release is unreviewable from metadata alone: diff the shipped archive against the previous release and read the whole diff before trusting the new version as clean - a same-day release can still carry gate changes, and "no notes" can mean "nothing checked".
 
 ## Lab and harness
 - Lab harnesses can silently swallow probes: a front-controller router hands
