@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-10 (late pass): 102 closed target cycles, 2 reopened (review pending, details local-only), and 4 open (static mapping / dynamic passes pending: simply-static, easy-mcp-ai, live-sales-notifications-for-woocommerce, flexible-shipping).
+As of 2026-12-10 (late pass): 103 closed target cycles, 2 reopened (review pending, details local-only), and 4 open (static mapping / dynamic passes pending: simply-static, easy-mcp-ai, live-sales-notifications-for-woocommerce, flexible-shipping).
 
 | Target | Status |
 |---|---|
@@ -114,6 +114,7 @@ As of 2026-12-10 (late pass): 102 closed target cycles, 2 reopened (review pendi
 | Instant Images (instant-images) 7.2.1 | closed — no eligible finding (advisory-history target, newest advisory 959d cooled; six capability-gated entry points, all advisory signatures closed at current controls; static-only close, local) |
 | Server-Side Cache AutoPurge (server-side-cache-autopurge) 1.0.5 | closed - no eligible finding (never-audited lane, not in the advisory database; single logged-in AJAX endpoint reads complete in source, whole-site cache purge by any logged-in user recorded as a hardening note; static quick-negative, local) |
 | Simple Social Icons (simple-social-icons) 4.1.0 | closed — no eligible finding (never-audited lane, not in the advisory database; zero request handlers of any kind — every output field validated at save or escaped at render; static quick-negative, local) |
+| Social Icons Widget & Block by WPZOOM (social-icons-widget-by-wpzoom) 5.0.5 | closed — no eligible finding (advisory-history lane, newest advisory 69d cooled; new 5.0.5 AI-abilities surface verified gated in source — abilities manage_options with write default off, customer-lookup REST fail-closed HMAC with disjoint identity-signature message space; static quick-negative, dynamic confirmation deferred, local) |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
