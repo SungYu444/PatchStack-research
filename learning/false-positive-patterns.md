@@ -176,6 +176,15 @@ those nonces. Before ranking a nonce-gated endpoint's actor tier, enumerate ever
 that nonce action and take the minimum capability among them; and remember `wp user create`
 prints an auto-generated password unless --user_pass is set at creation.
 
+## F-59 (2026-12-10, class-level) - two markdown tables in one ledger double-ingest
+A hypotheses ledger that carries BOTH a detailed 12-field table AND a parser-format summary table
+produced TWICE the index rows (each hypothesis ingested from both tables), and the duplicate rows can
+classify DIFFERENTLY when the two tables word the status cell differently - one row read REJECTED from
+the detail table while its summary row read INELIGIBLE. The correct shape (proven): hypothesis details
+in PROSE sections, exactly ONE parser-format table at the end of the file. Verify every ledger edit by
+re-running the register and requiring the index row-count delta to equal the number of rows actually
+edited - a delta of exactly 2x the edited count is the double-table signature.
+
 ## F-55 (2026-12-09, class-level) - a raw-file fetch 404 can be an auth wall, not a missing file
 raw.githubusercontent.com returns 404 for private repositories, which reads exactly like a
 wrong path or a deleted file. When an authenticated MCP read returns the file fine, the 404
