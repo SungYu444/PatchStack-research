@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-10: 95 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (static mapping / dynamic passes pending: simply-static, easy-mcp-ai).
+As of 2026-12-10: 96 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (static mapping / dynamic passes pending: simply-static, easy-mcp-ai).
 
 | Target | Status |
 |---|---|
@@ -105,6 +105,7 @@ As of 2026-12-10: 95 closed target cycles, 2 reopened (review pending, details l
 | Auto Featured Image / Auto Post Thumbnail (auto-post-thumbnail) 5.0.11 | closed — no eligible finding (Author-reachable SSRF-history class closed at the hardened fetch wrapper; static-only close, local) |
 | Disable Comments & Delete All Comments (comments-plus) 1.3.5 | closed — no eligible finding (zero anonymous write surface; all AJAX nonce+capability gated; static-only close, anonymous confirmations deferred, local) |
 | WP .htaccess Editor (wp-htaccess-editor) 1.73 | closed — no eligible finding (administrator-only tool by construction; zero lifetime advisories, VDP yes; static quick-negative, local) |
+| reGenerate Thumbnails Advanced (regenerate-thumbnails-advanced) 2.5.1 | closed — no eligible finding (never-in-DB target; zero anonymous surface by construction, AJAX nonce print-sites administrator-capped; static quick-negative, local) |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
