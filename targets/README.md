@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-10: 92 closed target cycles listed, plus 1 open (static mapping pass).
+As of 2026-12-10: 88 closed target cycles, 2 reopened (review pending, details local-only), and 3 open (static mapping / dynamic passes pending).
 
 | Target | Status |
 |---|---|
@@ -94,7 +94,7 @@ As of 2026-12-10: 92 closed target cycles listed, plus 1 open (static mapping pa
 | Maspik – Spam blacklist (contact-forms-anti-spam) 3.4.0 | closed — no eligible finding (static-only close; dynamic checks deferred, local) |
 | Disable Emails (disable-emails) 1.8.3 | closed — no eligible finding |
 | Forget Spam Comment (forget-spam-comment) 1.1.20 | closed — no eligible finding (anti-spam gate weakness recorded as vendor note, local) |
-| Disable Admin Notices individually (disable-admin-notices) 1.4.10 | closed — no eligible finding (static-only close; shared lab port reserved, dynamic confirmation deferred, local) |
+| Disable Admin Notices individually (disable-admin-notices) 1.4.10 | closed — no eligible finding (static close + dynamic anonymous HTTP confirmation 2026-12-10, local) |
 | Simply Static (simply-static) 3.9.4 | opened — static mapping in progress (details local-only) |
 | Easy MCP AI (easy-mcp-ai) 2.6.0 | opened — 60k installs — VDP yes — 0 advisories — acquired 2026-12-09 — static deep pass done — remaining open row: tool credential redaction — dynamic pass pending (details local-only) |
 | Robin Image Optimizer (robin-image-optimizer) 2.1.2 | closed — no eligible finding (vendor XSS class closed by rewrite onto core HTML processor; static-only close) |
