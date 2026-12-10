@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-10: 94 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (static mapping / dynamic passes pending: simply-static, easy-mcp-ai).
+As of 2026-12-10: 95 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (static mapping / dynamic passes pending: simply-static, easy-mcp-ai).
 
 | Target | Status |
 |---|---|
@@ -104,6 +104,7 @@ As of 2026-12-10: 94 closed target cycles, 2 reopened (review pending, details l
 | Bit Social (bit-social) 1.24.0 | closed — no eligible finding (admin-tier surface behind a single app-wide nonce; framework router middleware is nonce-only by design; static-only close, deferred anonymous confirmations queued, local) |
 | Auto Featured Image / Auto Post Thumbnail (auto-post-thumbnail) 5.0.11 | closed — no eligible finding (Author-reachable SSRF-history class closed at the hardened fetch wrapper; static-only close, local) |
 | Disable Comments & Delete All Comments (comments-plus) 1.3.5 | closed — no eligible finding (zero anonymous write surface; all AJAX nonce+capability gated; static-only close, anonymous confirmations deferred, local) |
+| WP .htaccess Editor (wp-htaccess-editor) 1.73 | closed — no eligible finding (administrator-only tool by construction; zero lifetime advisories, VDP yes; static quick-negative, local) |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
