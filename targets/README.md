@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-10: 98 closed target cycles, 2 reopened (review pending, details local-only), and 4 open (static mapping / dynamic passes pending: simply-static, easy-mcp-ai, live-sales-notifications-for-woocommerce, flexible-shipping).
+As of 2026-12-10: 99 closed target cycles, 2 reopened (review pending, details local-only), and 4 open (static mapping / dynamic passes pending: simply-static, easy-mcp-ai, live-sales-notifications-for-woocommerce, flexible-shipping).
 
 | Target | Status |
 |---|---|
@@ -110,6 +110,7 @@ As of 2026-12-10: 98 closed target cycles, 2 reopened (review pending, details l
 | Live Sales Notification for WooCommerce (live-sales-notifications-for-woocommerce) 2.3.77 | opened — 40k installs — never-audited lane; static mapping done, dynamic pass pending (details local-only) |
 | Groups (groups) 4.10.1 | closed — no eligible finding (never-audited lane; single fail-closed verdict function drives all enforcement layers; shortcode-validator sweep verified complete in source; static quick-negative, local) |
 | Flexible Shipping (flexible-shipping) 6.13.11 | opened — 100k installs — never-audited lane; static mapping done, dynamic confirmation pass pending (details local-only) |
+| WP Encryption - One Click Free SSL Certificate (wp-letsencrypt-ssl) 7.8.8.2 | closed - no eligible finding (advisory-history target, newest advisory 57d cooled; anonymous surface limited to a WebAuthn passkey-login pair verified in source; static quick-negative, local) |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
