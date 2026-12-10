@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-10: 89 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (static mapping / dynamic passes pending).
+As of 2026-12-10: 91 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (static mapping / dynamic passes pending: simply-static, easy-mcp-ai).
 
 | Target | Status |
 |---|---|
@@ -101,6 +101,7 @@ As of 2026-12-10: 89 closed target cycles, 2 reopened (review pending, details l
 | eRecht24 Legal Texts (erecht24) 4.1.3 | closed — no eligible finding (never-in-DB target; single unauth push route fail-closed and bounded-impact; static-only close, local) |
 | Hyve Lite AI Chatbot (hyve-lite) 2.0.5 | closed — no eligible finding (same-day wp.org release cleared via in-archive changelog; conversation IDOR fix verified complete in code; static-only close, dynamic confirmation deferred, local) |
 | SilentShield Captcha (captcha-for-contact-form-7) 2.16.4 | closed — no eligible finding (all six hypotheses rejected statically; static-only close, dynamic confirmation deferred, local) |
+| Bit Social (bit-social) 1.24.0 | closed — no eligible finding (admin-tier surface behind a single app-wide nonce; framework router middleware is nonce-only by design; static-only close, deferred anonymous confirmations queued, local) |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
