@@ -91,7 +91,7 @@ As of 2026-12-10: 88 closed target cycles, 2 reopened (review pending, details l
 | Database Addon For WPForms (database-for-wpforms) 1.1.2 | closed — no eligible finding |
 | Disable Author Archives (disable-author-archives) 1.3.5 | closed — no eligible finding |
 | WP Duplicate Page (wp-duplicate-page) 1.8.7 | closed — no eligible finding (residual design gap recorded as ineligible, local) |
-| Maspik – Spam blacklist (contact-forms-anti-spam) 3.4.0 | closed — no eligible finding (static-only close; dynamic checks deferred, local) |
+| Maspik – Spam blacklist (contact-forms-anti-spam) 3.4.0 | closed — no eligible finding (static close + dynamic anonymous/role confirmation 2026-12-10, local) |
 | Disable Emails (disable-emails) 1.8.3 | closed — no eligible finding |
 | Forget Spam Comment (forget-spam-comment) 1.1.20 | closed — no eligible finding (anti-spam gate weakness recorded as vendor note, local) |
 | Disable Admin Notices individually (disable-admin-notices) 1.4.10 | closed — no eligible finding (static close + dynamic anonymous HTTP confirmation 2026-12-10, local) |
