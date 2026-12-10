@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-09: 91 target cycles listed.
+As of 2026-12-10: 92 target cycles listed.
 
 | Target | Status |
 |---|---|
@@ -99,6 +99,7 @@ As of 2026-12-09: 91 target cycles listed.
 | Easy MCP AI (easy-mcp-ai) 2.6.0 | opened — 60k installs — VDP yes — 0 advisories — acquired 2026-12-09 — static deep pass done — remaining open row: tool credential redaction — dynamic pass pending (details local-only) |
 | Robin Image Optimizer (robin-image-optimizer) 2.1.2 | closed — no eligible finding (vendor XSS class closed by rewrite onto core HTML processor; static-only close) |
 | eRecht24 Legal Texts (erecht24) 4.1.3 | closed — no eligible finding (never-in-DB target; single unauth push route fail-closed and bounded-impact; static-only close, local) |
+| Hyve Lite AI Chatbot (hyve-lite) 2.0.5 | closed — no eligible finding (same-day wp.org release cleared via in-archive changelog; conversation IDOR fix verified complete in code; static-only close, dynamic confirmation deferred, local) |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
