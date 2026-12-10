@@ -1,1 +1,108 @@
-...
+# Targets
+
+Sanitized progress index only. No findings, no attack-surface details, no hypotheses.
+One row per completed target cycle; "details local-only" rows have closing reports kept
+in the private local research tree (never published here).
+
+As of 2026-12-10: 88 closed target cycles, 2 reopened (review pending, details local-only), and 3 open (static mapping / dynamic passes pending).
+
+| Target | Status |
+|---|---|
+| 404 to 301 — Redirects, 404 Logs, MCP (404-to-301) 4.0.5 | closed — no eligible finding |
+| FluentCRM (free, WordPress.org) | closed — no confirmed findings |
+| Events Manager | closed — no confirmed findings |
+| HivePress | closed — reviewed finding not eligible (vendor policy) |
+| Awesome Support | closed — reviewed finding not eligible (vendor policy) |
+| WP Project Manager (wedevs-project-manager) | reopened — second, distinct finding reproduced in the lab; review pending (details local-only) |
+| Advanced File Manager (file-manager-advanced) | reopened — post-fix audit in progress; upgrade-path variant reproduced in the lab; independent review pending (details local-only) |
+| ApplyOnline - Application Form Builder and Manager | closed — no eligible finding |
+| Backup Migration (backup-backup) 2.1.9 | closed — no eligible finding |
+| Backuply | closed — no eligible finding |
+| BackUpWordPress (backupwordpress) 3.15 | closed — no eligible finding |
+| BackWPup (backwpup) 5.7.9 | closed — no reportable finding |
+| Coming Soon & Maintenance (CMP) | closed (details local-only) |
+| Contact Form to Email (contact-form-to-email) 1.3.79 | closed — no reportable finding |
+| Content Control (content-control) | closed — finding(s) reviewed; not submitted (details local-only) |
+| Cost Calculator Builder (cost-calculator-builder) 4.0.21 | closed — no eligible finding |
+| Custom 404 Pro | closed — no eligible finding |
+| Download Plugin (download-plugin) 2.4.6 | closed — no eligible finding |
+| Easy WP SMTP | closed — no eligible finding |
+| EPS 301 Redirects | closed (details local-only) |
+| Export Media as ZIP | closed — no eligible finding |
+| Export All URLs (export-all-urls) 6.0 | closed — no eligible finding |
+| Bit File Manager | closed — no eligible finding |
+| FileBird Document Library Lite | closed — no eligible finding |
+| FileOrganizer - WordPress File Manager | closed — no eligible finding |
+| Fluent Booking | closed (details local-only) |
+| FluentSMTP | closed — no eligible finding |
+| GoSMTP | closed — no eligible finding |
+| HTML Page Sitemap (html-sitemap) 2.2.1 | closed — finding(s) reviewed; not submitted (details local-only) |
+| JobWP - Job Board Plugin for WordPress | closed — no eligible finding |
+| Koko Analytics | closed — no eligible finding |
+| Majestic Support | closed (details local-only) |
+| New User Approve | closed — no eligible finding |
+| NS Cloner - Site Cloner and Multisite Duplicator (ns-cloner-site-copier) 4.4.9.2 | closed — no eligible finding |
+| Notes | closed — no eligible finding |
+| Open User Map | closed — no eligible finding |
+| PDF Embedder | closed (details local-only) |
+| Pretty Link (pretty-link) 4.0.18 | closed — no eligible finding |
+| Poll Maker by AYS (poll-maker) 6.5.7 | closed — finding(s) reviewed; not submitted (details local-only) |
+| Post SMTP | closed — no eligible finding |
+| Registrations for the Events Calendar | closed — no eligible finding |
+| Reviews Feed (reviews-feed) | closed — no eligible finding |
+| Royal WordPress Backup, Restore and Migration Plugin (royal-backup-reset) 1.0.27 | closed — no eligible finding |
+| Safe Redirect Manager (safe-redirect-manager) 2.3.0 | closed — no eligible finding |
+| Security, Limit Login Attempts, Firewall, Malware Scanner, Cleaner & Auto Removal (security-malware-firewall) 2.193 | closed — no reportable finding |
+| Shared Files | closed (details local-only) |
+| Simple Link Directory - AI Powered | closed — no eligible finding |
+| Simple Sitemap (simple-sitemap) 3.9.2 | closed — no eligible finding |
+| Docket Cache (docket-cache) 26.04.12 | closed — no eligible finding |
+| Super Testimonial | closed — no eligible finding |
+| Theme My Login | closed (details local-only) |
+| UpdraftPlus | closed — no eligible finding |
+| WP Import Export Lite | closed — no eligible finding |
+| NP Quote Request for WooCommerce (woo-rfq-for-woocommerce) 2.4.19 | closed — no reportable finding |
+| WP Customer Reviews | closed — no eligible finding |
+| WP-DBManager | closed — no eligible finding |
+| WP Events Manager | closed — no eligible finding |
+| File Manager (wp-file-manager) | closed — no eligible finding |
+| WP REST API Authentication | closed (details local-only) |
+| WP Ultimate Exporter | closed — no eligible finding |
+| YOP Poll (yop-poll) 7.1.1 | closed — no reportable finding |
+| Youzify - BuddyPress Community and User Profile Plugin | closed — no eligible finding |
+| WebToffee PDF Invoices, Packing Slips and Shipping Labels (print-invoices-packing-slip-labels-for-woocommerce) 5.0.5 | closed — no eligible finding |
+| WP Migrate DB (wp-migrate-db) 2.7.12 | closed — no eligible finding |
+| Widget Importer & Exporter (widget-importer-exporter) 1.6.2 | closed — no eligible finding |
+| FastDup - Fastest WordPress Migration & Duplicator (fastdup) 2.7.3 | closed — no eligible finding |
+| LearnPress – Backup & Migration Tool (learnpress-import-export) 4.1.7 | closed — no eligible finding |
+| Login as User: See the Site as Any User (login-as-user) 1.7.7 | closed — no eligible finding |
+| Buttonizer "Button contact VR" (button-contact-vr) 5.1.0 | closed — no eligible finding |
+| Heartbeat Control (heartbeat-control) 2.0.1 | closed — no eligible finding |
+| Buttonizer - Floating Buttons, Chat & WhatsApp (buttonizer-multifunctional-button) 3.6.1 | closed — no eligible finding |
+| Maintenance Redirect (jf3-maintenance-mode) 2.2.1 | closed — no eligible finding |
+| Related Posts Thumbnails (related-posts-thumbnails) 6.1.0 | closed — no eligible finding |
+| Shipping Simulator for WooCommerce (shipping-simulator-for-woocommerce) 3.0.8 | closed — no eligible finding |
+| Send Emails with Mandrill (send-emails-with-mandrill) 1.7.2 | closed — no eligible finding |
+| Product Bundle Builder for WooCommerce (easy-product-bundles-for-woocommerce) 6.23.0 | closed — no eligible finding |
+| Internal Linking of Related Contents (internal-linking-of-related-contents) 1.2.9.1 | closed — no eligible finding |
+| Jotform - AI Chatbot (jotform-ai-chatbot) 3.9.3 | closed — no eligible finding |
+| Proxy Cache Purge (varnish-http-purge) 5.13.0 | closed — no eligible finding (hardening note, local) |
+| Cookie Choices (italy-cookie-choices) 3.4.0 | closed — no eligible finding |
+| Database Addon For WPForms (database-for-wpforms) 1.1.2 | closed — no eligible finding |
+| Disable Author Archives (disable-author-archives) 1.3.5 | closed — no eligible finding |
+| WP Duplicate Page (wp-duplicate-page) 1.8.7 | closed — no eligible finding (residual design gap recorded as ineligible, local) |
+| Maspik – Spam blacklist (contact-forms-anti-spam) 3.4.0 | closed — no eligible finding (static-only close; dynamic checks deferred, local) |
+| Disable Emails (disable-emails) 1.8.3 | closed — no eligible finding |
+| Forget Spam Comment (forget-spam-comment) 1.1.20 | closed — no eligible finding (anti-spam gate weakness recorded as vendor note, local) |
+| Disable Admin Notices individually (disable-admin-notices) 1.4.10 | closed — no eligible finding (static close + dynamic anonymous HTTP confirmation 2026-12-10, local) |
+| Simply Static (simply-static) 3.9.4 | opened — static mapping in progress (details local-only) |
+| Easy MCP AI (easy-mcp-ai) 2.6.0 | opened — 60k installs — VDP yes — 0 advisories — acquired 2026-12-09 — static deep pass done — remaining open row: tool credential redaction — dynamic pass pending (details local-only) |
+| Robin Image Optimizer (robin-image-optimizer) 2.1.2 | closed — no eligible finding (vendor XSS class closed by rewrite onto core HTML processor; static-only close) |
+| eRecht24 Legal Texts (erecht24) 4.1.3 | closed — no eligible finding (never-in-DB target; single unauth push route fail-closed and bounded-impact; static-only close, local) |
+| Hyve Lite AI Chatbot (hyve-lite) 2.0.5 | closed — no eligible finding (same-day wp.org release cleared via in-archive changelog; conversation IDOR fix verified complete in code; static-only close, dynamic confirmation deferred, local) |
+| SilentShield Captcha (captcha-for-contact-form-7) 2.16.4 | open — static mapping pass; dynamic validation pending (details local-only) |
+
+Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
+"finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
+but was not submitted under the bug-bounty program's current rules (kept local); all
+finding content stays out of this repository.
