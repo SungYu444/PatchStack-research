@@ -141,7 +141,6 @@ value 404s on every row of a public-route loop. Discard the whole run, build par
 query args at the top level, and re-run. Permission-layer refusals (401 anonymous, 403 logged-in low role)
 survive a body bug only because they fire before validation - re-prove the privileged actor's 200 before
 trusting any matrix row.
-
 ## F-51 (2026-12-09, class-level) - a tool-call payload can carry an inlined placeholder instead of the file
 A repository write dispatched placeholder strings where the verified file content belonged: the push succeeded,
 the commit landed, and only the post-push blob-SHA comparison caught it. Never compose large payloads by hand
@@ -176,3 +175,22 @@ dashboard widget), so the reachable actor caps at the lowest role that legitimat
 those nonces. Before ranking a nonce-gated endpoint's actor tier, enumerate every print site of
 that nonce action and take the minimum capability among them; and remember `wp user create`
 prints an auto-generated password unless --user_pass is set at creation.
+
+## F-55 (2026-12-09, class-level) - a raw-file fetch 404 can be an auth wall, not a missing file
+raw.githubusercontent.com returns 404 for private repositories, which reads exactly like a
+wrong path or a deleted file. When an authenticated MCP read returns the file fine, the 404
+means "wrong transport for the visibility level", not "file gone". Verify transport vs.
+existence with one authenticated read before recording a repo file as missing or rebuilt.
+## F-56 (2026-12-09, class-level) - a shared-lab controller command is a global operation even when you name one install
+ctl.sh snapshot (and restore/verify-reset) call stop_web internally: a pre-traffic snapshot for a NEW target killed the web server serving the USER's repro pass on the single shared port; ~10-15 min downtime before detection. Check listeners + ps + running delegations before ANY controller subcommand that touches the listener, regardless of which install the command names; the "one live lab" rule binds controller commands too, not only start-web/stop-web. If a foreign listener is killed, restart it for the SAME install and disclose the collision window in the report.
+
+## F-57 (2026-12-10, class-level) - verify "file does not exist" with a find before re-basing a pointer
+A pass note asserted a cited task file "does NOT exist" and re-based the audit pointer to two other files; the file was present in the working copy the whole time and the original citation was correct, so the re-base sent the next pass to the wrong place. Before re-basing any code pointer on a claimed absence, run find/ls over the ENTIRE working copy (the worker may have searched a wrong subtree); record the check command in the note, and treat a pointer re-base as an edit to the hypothesis row, not a side note.
+
+## F-58 (2026-12-10, class-level) - a hypotheses ledger written in prose is invisible to the register parser
+The register's index builder ingests ONLY markdown table rows from notes/hypotheses.md; a ledger written
+as prose sections (heading plus bullet verdicts) yields ZERO index rows while the closing report reads
+complete - the target closed "registered" while carrying no rows at all. Every hypotheses.md must end
+with a parser-format table (one row per hypothesis: ID, short verdict-first Status cell, Lead starting
+with a neutral noun), and after any new target closes compare the index row count with the previous
+run: an unchanged count after a target with hypotheses is the defect signal, not a clean run.
