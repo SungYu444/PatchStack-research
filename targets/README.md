@@ -84,7 +84,7 @@ As of 2026-12-11T07:05Z: 108 closed target cycles, 2 reopened (review pending, d
 | Shipping Simulator for WooCommerce (shipping-simulator-for-woocommerce) 3.0.8 | closed — no eligible finding |
 | Send Emails with Mandrill (send-emails-with-mandrill) 1.7.2 | closed — no eligible finding |
 | Product Bundle Builder for WooCommerce (easy-product-bundles-for-woocommerce) 6.23.0 | closed — no eligible finding |
-| Internal Linking of Related Contents (internal-linking-of-related-contents) 2.2.9.1 | closed — no eligible finding |
+| Internal Linking of Related Contents (internal-linking-of-related-contents) 1.2.9.1 | closed — no eligible finding |
 | Jotform - AI Chatbot (jotform-ai-chatbot) 3.9.3 | closed — no eligible finding |
 | Proxy Cache Purge (varnish-http-purge) 5.13.0 | closed — no eligible finding (hardening note, local) |
 | Cookie Choices (italy-cookie-choices) 3.4.0 | closed — no eligible finding |
