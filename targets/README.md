@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-11T05:20Z: 106 closed target cycles, 2 reopened (review pending, details local-only), and 4 open (static mapping / dynamic passes pending: simply-static, easy-mcp-ai, live-sales-notifications-for-woocommerce, advanced-database-cleaner).
+As of 2026-12-11T07:05Z: 108 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (static mapping / dynamic passes pending: easy-mcp-ai, advanced-database-cleaner).
 
 | Target | Status |
 |---|---|
@@ -95,7 +95,7 @@ As of 2026-12-11T05:20Z: 106 closed target cycles, 2 reopened (review pending, d
 | Disable Emails (disable-emails) 1.8.3 | closed — no eligible finding |
 | Forget Spam Comment (forget-spam-comment) 1.1.20 | closed — no eligible finding (anti-spam gate weakness recorded as vendor note, local) |
 | Disable Admin Notices individually (disable-admin-notices) 1.4.10 | closed — no eligible finding (static close + dynamic anonymous HTTP confirmation 2026-12-10, local) |
-| Simply Static (simply-static) 3.9.4 | opened — static mapping in progress (details local-only) |
+| Simply Static (simply-static) 3.9.4 | closed — no eligible finding (one reproduced artifact-exposure defect recorded ineligible — public-content object only; dynamic validation pass 2026-12-11, local) |
 | Easy MCP AI (easy-mcp-ai) 2.6.0 | opened — 60k installs — VDP yes — 0 advisories — acquired 2026-12-09 — static deep pass done — remaining open row: tool credential redaction — dynamic pass pending (details local-only) |
 | Robin Image Optimizer (robin-image-optimizer) 2.1.2 | closed — no eligible finding (vendor XSS class closed by rewrite onto core HTML processor; static-only close) |
 | eRecht24 Legal Texts (erecht24) 4.1.3 | closed — no eligible finding (never-in-DB target; single unauth push route fail-closed and bounded-impact; static-only close, local) |
@@ -107,7 +107,7 @@ As of 2026-12-11T05:20Z: 106 closed target cycles, 2 reopened (review pending, d
 | WP .htaccess Editor (wp-htaccess-editor) 1.73 | closed — no eligible finding (administrator-only tool by construction; zero lifetime advisories, VDP yes; static quick-negative, local) |
 | reGenerate Thumbnails Advanced (regenerate-thumbnails-advanced) 2.5.1 | closed — no eligible finding (never-in-DB target; zero anonymous surface by construction, AJAX nonce print-sites administrator-capped; static quick-negative, local) |
 | Master Addons for Elementor (master-addons) 3.2.8 | closed — no eligible finding (advisory-history target, newest advisory 26d; every unauth surface integrity-class or Pro-gated dead handler; static-only close, local) |
-| Live Sales Notification for WooCommerce (live-sales-notifications-for-woocommerce) 2.3.77 | opened — 40k installs — never-audited lane; static mapping done, dynamic pass pending (details local-only) |
+| Live Sales Notification for WooCommerce (live-sales-notifications-for-woocommerce) 2.3.77 | closed — no eligible finding (unauth stored-XSS lead closed dynamically 2026-12-11: feed sink live and unescaped, but every billing write path tag-strips and the sink sits in element content; the reproduction required a bypass write — simulated precondition; local) |
 | Groups (groups) 4.10.1 | closed — no eligible finding (never-audited lane; single fail-closed verdict function drives all enforcement layers; shortcode-validator sweep verified complete in source; static quick-negative, local) |
 | Flexible Shipping (flexible-shipping) 6.13.11 | closed — no eligible finding (never-audited lane; hypotheses rejected statically, and the anonymous/subscriber REST and admin-ajax refusal matrix confirmed dynamically 2026-12-11 after installing the runtime commerce parent — the whole HTTP surface is dormant without it; local) |
 | WP Encryption - One Click Free SSL Certificate (wp-letsencrypt-ssl) 7.8.8.2 | closed - no eligible finding (advisory-history target, newest advisory 57d cooled; anonymous surface limited to a WebAuthn passkey-login pair verified in source; static quick-negative, local) |
