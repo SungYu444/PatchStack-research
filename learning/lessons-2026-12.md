@@ -1,1 +1,312 @@
-REPAIR-PLACEHOLDER-DO-NOT-USE
+# Lessons learned — December 2026 batch
+
+Generic, sanitized lessons from the research program. No target specifics,
+no vulnerability details — these transfer to any plugin audit.
+
+## Program-level
+- Re-read the bug-bounty program's CURRENT rules text before every submission
+  decision; programs revise acceptance and rejection lists silently, and triage
+  goes by the live text, never memory.
+- A real, well-reproduced vulnerability is not automatically a submittable one:
+  acceptance categories carry conditions ("with demonstrated impact", "full
+  control over path and extension") and rejection lists override accepted
+  types. Map every attack path to clauses before deciding.
+- Writing "proven" vs "not demonstrated" explicitly in a report is both more
+  honest and more likely to survive triage than implying impact you did not
+  exercise.
+- A reviewer on a different model, given evidence only and no conclusions,
+  reliably finds things the primary investigator cannot (harness artifacts,
+  overstated claims). Budget for that review on every candidate finding.
+- A tool that under-reports is worse than no tool: a census script that silently
+  skipped one common code shape produced near-empty surface inventories for a
+  string of targets. Cross-check every automated count with a dumb literal
+  grep, and make tools list what they could not parse instead of dropping it.
+  When a tool defect is found, write the pointer list for re-checking past work
+  in the same session — and say plainly which earlier conclusions leaned on it.
+- A parked loop is a defect, not a resting state: every resume job completed,
+  an empty board and no scheduled fire means nothing will happen until someone
+  re-arms it. Re-arming is part of the work, not an afterthought.
+- Inherited notes written by a cheaper model are hypotheses: re-read every cited
+  file in the parent before building on them, and record which of their
+  statements held.
+- A nonce printed for every logged-in user proves nothing either way. Ask who
+  the handler is registered for — registration order can carry the
+  authorization — before asking what the handler checks.
+- Read the whole page before declaring something absent: a truncated fetch will
+  "prove" that a footer script is missing.
+- A constant defined inside a loop is invisible to a literal define search;
+  resolve it through the file that loads it.
+- A "control failing" verdict can be a wrong URL format, not a refusing site:
+  when the known-good control returns 404, retry the alternate documented
+  endpoint format before declaring every advisory status unverified, and correct
+  the records that were downgraded on the failed control.
+- "Never in the vulnerability database" is two facts, not one: zero lifetime
+  advisories (a lane signal) AND no disclosure channel — VDP flags cannot be
+  verified, so access-control findings on ordinary content are likely
+  unprocessable there. Record that before spending a lab cycle, not after.
+- A candidate whose newest changelog entry names a security fix resets the cooling window even when the vulnerability database's newest advisory is months old: database disclosure dates lag the vendor's own changelog by weeks. Read the changelog itself at decision time - a release labelled "security update" that fresh means the class is behind a live sweep, whatever the database says.
+- An EMPTY changelog on a brand-new release is unreviewable from metadata alone: diff the shipped archive against the previous release and read the whole diff before trusting the new version as clean - a same-day release can still carry gate changes, and "no notes" can mean "nothing checked".
+
+## Lab and harness
+- Lab harnesses can silently swallow probes: a front-controller router hands
+  every directory request to WordPress, so a "directory listing disabled"
+  result from the built-in server says nothing about real Apache/nginx
+  behaviour. Know what your harness actually did before citing a result.
+- When a random filename is the only barrier protecting a secret, enumerate
+  where that name can leak (logs, REST metadata, HTML, listings) before
+  claiming the path is exploitable — and expect Attack Complexity: High
+  rejections if no leak vector exists.
+- On a plain-permalink lab an unknown path is not a 404: it resolves to the
+  home query and answers a canonical redirect. Markers must ride a genuine 404,
+  and "nothing was logged" can be an artefact of the lab rather than of the
+  plugin.
+- Application passwords do not authenticate over plain HTTP. A test block
+  labelled with a role that returns the anonymous status code on every line is
+  the anonymous block in disguise; compare blocks line by line. Dispatch under
+  the user instead. Parameter validation runs before permission checks, so a
+  validation error proves nothing either way.
+- Never let raw command output reach a transcript. If a credential leaks into
+  one: revoke it at once, scrub with a pattern that does not restate the value,
+  verify nothing remains, and disclose it in the report.
+- Empty output from a helper that serialises results can mean the serialiser
+  failed on non-text bytes (a packed binary column), not that no row exists.
+  Treat unexplained empty output as a failure to explain.
+- A driver script's own crash can skip its cleanup step; run cleanup as a
+  separate, idempotent step and verify the end state explicitly.
+- When the sandbox cannot block network egress and a plugin ships raw-curl
+  telemetry, block the WordPress HTTP API in the site configuration before
+  activation and remove TLS trust for curl through an additional scanned ini
+  file; state plainly which egress remains unblocked.
+- An "activation succeeded" line is not activation state, and the reliable eval
+  check is only as good as its basename: derive a plugin's main file from its
+  plugin header (or the stored active_plugins option), never from the directory
+  name — a guessed basename makes the check silently answer "inactive" for an
+  active plugin.
+- A REST nonce scraped with a generic nonce JSON key regex is usually the WRONG
+  nonce (heartbeat and other admin nonces use the same key shape): every
+  authenticated call then answers `rest_cookie_invalid_nonce`, which reads
+  exactly like a broken session or a cookie-flag problem. Scrape
+  `createNonceMiddleware( "..." )` specifically, and prove the session works
+  against a core route before probing plugin routes.
+- curl treats brackets in a query string as URL globs and fails the request
+  silently: the probe prints an empty status while a shared output file still
+  holds the PREVIOUS request's body, and the stale body passes for a fresh
+  result. Use `curl -g` for bracketed URLs, give each probe its own output
+  file, and re-run any anomalous row alone before recording it.
+- A static route inventory is not the live surface: routes registered inside legacy or conditional code paths never register on a fresh install. Verify the map against the live REST index before closing, and remember argument validation answers 400 on a missing or invalid nonce BEFORE the permission callback surfaces - a 400 is not gate evidence; prove the permission line with valid per-user nonces and read the role differential (403 vs 200).
+- A keyword classifier that reads a verdict cell falls back to matching the WHOLE row when the verdict cell exceeds its length cap, so an incidental word elsewhere in the row (a function name containing a status keyword) flips the recorded state without any error. Keep verdict cells short, start them with the verdict word, and after editing rows compare the rendered state counts with the previous run instead of trusting a clean exit code.
+- A changelog line crediting an external reporter is a security-fix signal even when it reads like a bugfix (integrity validation, cascade cleanup): date every release before applying the discovery cooling window. When the source-hosting log is bot-walled, the plugin distribution endpoint's archive headers carry each release's Last-Modified date - one HEAD request per release, no scraping.
+- A REST request object's third constructor argument is ATTRIBUTES, not query or body parameters: a test matrix built positionally sends empty requests that answer route-not-found or anonymous codes. Build requests with set_param, and verify one known-good call before trusting a whole matrix.
+- A DOM-insertion or content-injection feature renders nothing into empty fixture content: generated placeholder posts give the insertion engine no paragraph to attach to, and the absence reads as the feature being dead. Fixtures must carry the real structure the feature's engine needs (paragraphs, terms, media) before any negative result is recorded - and re-read the raw HTML region before crediting a match to the feature, because sibling platform output (navigation links, listings) can carry the same strings as the target's markup.
+- A status picker that scans table cells returns the FIRST cell carrying a status word: a hypothesis lead that opens with one ("Open redirect ...") is read AS the verdict, and a verdict cell over the length cap falls through to a joined pseudo-cell whose classification depends on whatever words survive - it can land correctly by luck and silently flip on the next wording edit. Keep leads free of leading status words, keep verdict cells short with the verdict word first, and read the rendered per-row states (not the ledger text) before closing a target.
+
+## Plugin security patterns
+- Plugin hardening can expose the plugin's own secrets: adding a sandbox that
+  confines lower-privilege users to a directory, while an administrator-facing
+  feature stores credentials in that same directory, turns the sandbox into an
+  exfiltration path. Audit where new security boundaries put NEW files.
+- Credential-handling code should be checked for revocation: storing a key
+  locally and deleting it on rotation does not revoke it at the provider.
+- Second-order sinks start at the row key: read how a log or dedup table keys
+  its rows (path only, or path plus query) before judging visitor influence. A
+  path-keyed row lets any visitor bump its counter and overwrite its
+  last-seen metadata — an integrity class that is rarely eligible.
+- "Sanitised at capture" plus "escaped at every render" closes stored-content
+  leads: check the capture helpers, each render path (server-side widgets,
+  compiled front-end bundles for raw-HTML bindings, e-mail content type) before
+  spending a lab cycle.
+- An inherited access level named "any" can still be safe today (another gate
+  in front of it) and unsafe after the next role change; record it as a
+  hardening note rather than a finding.
+- A shipped default that sends every missing page somewhere else (a soft 404)
+  is behaviour worth noting for the site owner, not a security defect.
+- A key derived from the current time changes on every request, and a key
+  derived only from public inputs (callback names, parameters) is predictable.
+  Before reasoning about what a key protects, check that it is secret and stable.
+- Status-like shortcode parameters must be whitelisted to public values, never
+  passed through: a framework's data layer can strip non-public states for
+  unprivileged viewers on some query paths and skip the check entirely when a
+  wrapper function passes an explicit status list. Test the rendered page as
+  the anonymous visitor, with canary objects in every state.
+- A block editor UI whose fields serialize into a shortcode string inherits
+  every shortcode flaw by construction; audit the generated string, not just
+  the render path.
+- When a refused request reports "missing headers" although the client sent
+  the header, check for a falsy header value first: PHP treats the string
+  "0" as empty, so a probe using timestamp 0 reads as header-stripping.
+  Re-send with a well-formed value before concluding the transport ate it,
+  and expect the distinct refusal codes (expired vs. invalid signature) to
+  prove the signature layer actually ran.
+- A document/bulk-export feature that writes artifacts under a random-token
+  subdirectory can still leave an aggregate archive at a CONSTANT file name
+  one level up, protected only by an .htaccess it wrote for Apache. The
+  random token then guards nothing for that file: on servers that ignore
+  .htaccess, the archive's URL is fully guessable until the cleanup job runs.
+  Audit the whole artifact tree by name entropy, not just the per-document
+  paths; record server-dependent exposure as code-derived, never reproduced.
+- A free plugin archive can carry signature-verified remote-site handlers whose dispatcher is registered only in a paid add-on: nothing in the free build ever calls them, so they are dead weight, not attack surface. Before treating any remote-facing handler as reachable, grep the SAME archive for the dispatcher registration (nopriv or otherwise) — shared code across SKUs means presence is not reachability.
+- A request-signature scheme that binds no timestamp or counter permits indefinite replay of any captured request; when the traffic capture is itself the only barrier, record Attack Complexity honestly instead of inflating the impact tier.
+- A delivery endpoint (download, export, print, thumbnail) must re-apply every visibility filter its sibling read and list endpoints enforce, and the object-to-parent binding is a different check from the visibility filter. When a per-object privacy flag hides an object from the list and the single-object read but a sibling endpoint streams the bytes to anyone who passes the shared coarse gate, the leak is real and the 404-versus-200 differential also enumerates valid ids. Audit every byte-emitting endpoint against the full filter set of its siblings, not only against ownership binding.
+- A content-context template binding in a compiled front-end bundle cannot be exited by input that was tag-stripped at save: element-content `innerHTML` sinks only execute markup, so quotes alone are inert. Before spending a lab cycle on dozens of framework-internal sink occurrences, separate app-level bindings (which name domain fields) from vendored runtime internals, check whether any caller sets the library's raw-content escape hatch, and verify the save-side sanitiser strips tags — a count of sink occurrences is not an exposure estimate.
+- A bundled background-processing library registers its batch handler for logged-out visitors too — that is a pointer, not a surface. Read the gate order inside the handler: when an idle-state check (process lock, empty queue) sits in front of the nonce check, an anonymous probe answers a trivial running/not-running oracle while the actual batch work stays bound to a nonce minted in the initiating administrator's session. Confirm reachability by sending the real anonymous request and reading which gate refused it.
+- A keyword classifier that picks a status cell by scanning table cells falls back to the first short cell (for example the actor column) when a row carries no status-worded cell, and invents ghost unclassified rows. Give every ledger row one explicit verdict cell that starts with a status word, and after any ledger-format change compare the rendered index total with the ledgers themselves.
+- A guard-verification claim can invert on PHP operator precedence: the not-operator binds tighter than the string-concatenation operator, so an expression like `! file_exists( $dir ) . '/suffix'` is ALWAYS a truthy string and the guard-write branch always fires - the exact opposite of the naive "condition never true" reading. Run the expression standalone with the interpreter and read its truthiness before writing a hypothesis row about a missing guard.
+- A run of clean closures from one selection lane is a property of the lane, not of the hunt: when a discovery lane closes several targets in a row with nothing to report, its qualifying signal has been consumed. Demote the lane for a while and draw from the other lane instead of reading a clean streak as either "no advisory history means no value" or "history means exhausted".
+- A role matrix that dispatches the real callback for the privileged cell executes the real handler: a build or delete route can crash the run or perform real work mid-matrix. Give the privileged cell a safe read route - the permission callback is shared by every entry - and prove the capability server-side instead of firing side effects.
+- An add-on that registers everything on its parent plugin's ready-hook has NO surface in a lab without the parent, and an empty `requires_plugins` header does not mean standalone - some gates read the parent's own version constant instead. Before mapping an add-on, locate the parent gate in its main file (a plugin-active check plus a version compare feeding an early return), install the parent in the SAME lab install, activate the pair, and re-verify active state - otherwise the map will honestly read empty and the closure will rest on an artifact of the missing dependency.
+- An impersonation or "login as" feature protected by a user-bound nonce is gated by the capability check behind it, never by the nonce: any low-privilege account can mint a valid nonce for itself, because nonces bind to the user and not to the capability. Prove the real gate server-side for every role (and the self-target case), and record the nonce layer as tested by refusal only.
+- A dynamic-name admin-ajax router can be verified live without minting its nonce: send a logged-in low-role request without the token and the router answers its own 403 JSON, while an unregistered action from the same session answers core's bare zero - a differential that proves registration and the per-request gate together. An anonymous zero alone cannot distinguish "registered and refused" from "never registered", so build the logged-in control before closing a router as gated.
+- WP-CLI's update-check opt-out is command-specific, not a global: `plugin list --skip-update-check` is accepted while `plugin activate --skip-update-check` fails parameter validation with "unknown parameter" on the same phar. Activation itself performs no update check, so run it without the flag; keep the flag on list commands only, and don't read a parameter error as a broken phar or lab.
+- A security release can fix a credential-storage defect by REMOVING the feature instead of relocating the secret: the artifacts the previous version already wrote stay on disk through the upgrade. Check every fix release for upgrade-time migration or cleanup of its own prior artifact directories - and treat an asymmetry (a sibling legacy directory got a cleanup function, the sensitive one did not) as a signal the exposure survived the fix.
+- A control user inherits the lab's earlier grants: a role the fixture setup granted in a previous experiment makes the "non-granted" control succeed, and a succeeding control reads like a bypass. Re-read the live grant configuration before trusting any control; discard the run, fix the instrument, and re-run the whole sequence rather than explaining away one anomalous row.
+- Different actor tiers can map the same tree to different roots: the privileged volume may be the site root while the restricted one is the uploads directory, so a control using the restricted-relative path 404s for the administrator for a reason unrelated to the gate under test. Resolve each actor's root before recording a control refusal as expected.
+- An upload handler that empties its target directory before writing (a one-key policy) explains fixtures vanishing mid-test; read the handler's own cleanup before attributing a disappearance to an upgrade or to another actor.
+- A per-command pre-hook deny-list is only as complete as its command table: when a sensitive shared or per-user store is protected by command-specific hooks (open, read, download, paste, duplicate, restore), enumerate the connector's FULL command set - including archive, export and bulk zip-download commands and rename/delete - and check each against the same object before ranking a missing hook as a gap. A volume-level access-control callback is a second layer that usually covers the missed command, so a bind-layer gap is a hypothesis only while that layer can miss the same path; check the second layer before spending a dynamic test.
+- An explicit-reference render path is a different surface from its sibling auto-insertion path even inside one plugin: the auto path hardcodes public status while the attribute path re-reads any object id with no status or permission filter, so a published page can disclose draft and private titles, permalinks and excerpts to anonymous visitors. Audit each render path against the filter set of its siblings, not just against escaping.
+- An options-import feature that unserializes an uploaded backup file is object injection by shape but sits below the bar while its only gate is the highest capability: note it as hardening material (an allowed_classes deny) instead of spending a dynamic cycle, and re-check the gate before reusing the note, because a fix that adds a lower-role import flow turns the same sink into a finding.
+- A constructor that runs on every request and phones home for region or license detection with no stored result makes a blocking outbound call on every page view until one response persists a flag - a site-wide latency and availability behavior wherever the endpoint is unreachable. Record it as a performance note rather than a finding, and when a target's census claims no remote calls, count constructor-time and hook-time requests, not only render-time ones.
+- A nonce-only action endpoint is not automatically a low-privilege hole: a nonce value that only ever renders inside capability-gated UI (admin-bar nodes, a dashboard widget) IS the missing capability, so the reachable actor tier is the minimum capability across the nonce's print sites - enumerate those before ranking an actor.
+- A nonce minted in a CLI context can never bind to a browser session (the CLI-side session-token parse yields an empty token): a harness refusal at a nonce-gated endpoint may be the harness, not a gate, and a CLI self-verify of the mint proves nothing about HTTP. Prove nonce behaviour inside the real request, and compare diagnostic values pairwise - "equal" can be the same field extracted twice.
+- A role's legitimate single-object link can carry a nonce whose action is shared by sibling privileged actions in the same endpoint branch: if the branch checks the nonce per ACTION rather than per operation, a low-tier link doubles as a ticket for the privileged operation. Scope nonces per operation, or re-check capability at the action endpoint for every branch the shared nonce can reach.
+- A plugin whose entire REST surface is registered through one wrapper class (gate-helper
+  methods instead of inline permission callbacks) is invisible to route inventories that grep
+  literal registration calls: the inventory finds the wrapper, not the routes. Treat the wrapper's
+  own gate helpers as the real gate table, and verify the map against the live REST index. The
+  same shape is an opportunity: one shared permission factory (a hardcoded capability closure on
+  every registered ability) can cover a whole machine-to-machine surface correctly - check the
+  factory once instead of each callsite.
+- A parameter-validation refusal (400) on an admin route always fires before the permission
+  callback: it proves nothing about the gate. Re-send the type-correct body over real HTTP and
+  read the 401/403 differential before ranking any actor tier.
+- An output filter that replaces a core-built link with a raw helper's return can look like an escaping regression and still be a no-op: core may already interpolate the same raw value at the same sink slot, with the underlying field tag-stripped at save. Compare the plugin's output with what core would have emitted at that sink before crediting a delta - and a filter-only plugin (no endpoint, no storage, hooks that only remove or re-render output) can be closed on a full source read plus that core-sink comparison alone.
+- A residual authorization gap left open by a vendor's security sweep is placed, not guessed: download the ADJACENT official archive versions around each security release and diff them - what the fix actually added (a nopriv registration removed, a cap gate added to a bulk path) decides whether your residual is the same advisory re-reported (duplicate, reject) or a shape the fix never touched. The diff is also the honest disproof for a "the fix missed it" claim.
+- A per-post nonce is itself a per-post authorization: when a handler's only object-level check is a nonce minted per object ID, the reachable actor for any object is the minimum role that can see a PRINT of that object's link - admin list tables scope rows to the actor's own posts for roles without the edit-others capability, so the missing edit-capability check on the original object can be unreachable in every stock configuration. Rank that residual ineligible with the print-site enumeration on record instead of calling it an authorization bypass.
+- Ledger Lead cells must not open with classifier words either: "Hidden", "Missing" and other lead phrases read as status vocabulary and turn the row into a ghost unclassified entry even when the Status cell is well-formed. Start every Lead with a neutral noun (the object or the mechanism) and keep the verdict word only in the Status cell.
+- A candidate whose changelog head says "Security:" inside the cooling window is rejected on the head line alone, but the honest record needs the diff: pull the ADJACENT official archive versions and diff them to see the sweep's actual scope - the diff proves whether the release was a broad sweep (whole class closed, lane race) or a one-line fix, and protects a feature release carrying a small security note from a false-alarm rejection.
+- The register classifier has no keyword for a not-pursued decision: a ledger row decided as out-of-scope reads UNCLASSIFIED (read-by-hand) from its text alone, whatever the Status cell says. Record such rows in the ledger-overrides file (state, reason, decided-by) and re-run the register, then verify every row's generated state - an override that matches no row is warned, not fatal.
+- Status cells carry the same classifier hazard in the opposite direction: the word "held" (or "hold") anywhere inside a REJECTED status - even as ordinary prose ("the instance is code-actor held") - outranks the reject keyword and silently flips the row to HOLD in the generated register. Re-read every generated row state after editing a ledger, and keep hold/held vocabulary out of reject statuses entirely.
+- An export/backup job's cleanup step is often gated behind a filter or option that defaults to false: the artifact then outlives the job on every stock install. Read the wrap-up/cleanup call site statically before planning a dynamic probe - the filter default settles the persistence half of a web-root-artifact hypothesis without the lab, and a vendor exclusion list that hides the plugin's own debug or backup files from the EXPORT does not protect the job's main artifact from direct URL access.
+- Decide an action endpoint's actor tier by enumerating every wp_create_nonce MINT site for its identifier, not by reading the handler's gate: an identifier minted only inside a server-side dispatch body, never rendered to any browser role, leaves the endpoint statically dead for every client role even though the endpoint itself has no capability check. Grep all mint sites, resolve each print site's capability gate, and take the minimum reachable role.
+- A token's advertised tool list is not an authorization map: an MCP-style transport can accept every request at its permission layer and still be safe, because each tool call re-enforces a per-tool capability against the user account the token binds to, and a tool that declares no capability inherits the base class's default. Before ranking token-scope escalation, locate the per-tool capability check, resolve which account the token binds to and what the check does when that account is deleted, and read the base-class default — a surface that greps as "no capability check" can carry its entire gate in one shared factory method, and a key-owner-chosen allowlist decides only what is offered, never what is permitted.
+- A lab controller command that stops or restarts the shared listener is a GLOBAL operation: a snapshot taken for one install stopped the web server another pass was using, because the freeze step kills the single port regardless of which install you name. Before any controller subcommand (snapshot, restore, verify-reset, install, stop), list listeners and running delegations, and treat "the port is free" as "someone may be mid-pass without a listener". If you stop a foreign listener, restart it for the SAME install and disclose the collision window in the report.
+- A vendor's parser fix can be superseded within one major line by a full rewrite: the release after a vendored-library security fix may delete the vendored subtree entirely and rebuild the feature on a core HTML parser (attribute-value escaping on every write, name-syntax guards, style-text sequence escaping). When hunting sibling sinks after a fix delta, diff FORWARD to the current release first and audit the rewritten consumer's output path - the old library's other call sites may no longer exist, and "files the fix never touched" can include files that no longer exist.
+- A head release with no changelog in readme.txt and no changelog section in the distribution API is not an un-auditable release: many plugins keep CHANGELOG.md inside the archive itself, and the previous release's archive diff dates every change even when no changelog exists at all. Before rejecting a same-day release on "cannot check security wording", download the previous version, diff the trees, and read the in-archive changelog - the cooling-window decision then rests on evidence instead of absence-of-evidence.
+- A bounded restart window on a shared listener is only safe if the foreign install is restored EXACTLY: before stopping the shared port, capture the running master's full environment and command line (an inherited scan-dir or worker-count variable changes behaviour invisibly), do the work, then restart the SAME install under the captured environment and health-check it before closing the window. A five-second disclosed window beats a ten-minute outage, and a restart with default env is a silent configuration change.
+
+- A stored-XSS hypothesis against a React dashboard dies at the render audit: grep the APP chunks (not just vendor) for dangerouslySetInnerHTML, innerHTML assignment, __html, document.write and srcdoc, and verify each vendor hit is bound to a static string before conceding the class - component libraries legitimately inject static CSS through dangerouslySetInnerHTML, and their presence alone is not a sink.
+- A validation flow that flips its consumed/single-use flag BEFORE comparing the answer is fail-closed, not fail-open: every wrong guess destroys the challenge, so neither flag reuse nor per-hash brute force survives. Read the ORDER of the flag write relative to the comparison, not just the comparison operator.
+- Zero wp_schedule/cron-hook hits plugin-wide completely answers "can an unauthenticated path trigger this feature at init time": with no scheduled hook there is no unattended trigger, and the feature can only run through its (gated) manual entry point.
+- Verify a claimed "file does not exist" with a find over the ENTIRE working copy before re-basing any code pointer on it: a pass note re-based an audit pointer to two other files because the cited task file "did not exist" - it existed all along and the original citation was correct, sending the next pass to the wrong place. Record the exact check command in the note, and treat a pointer re-base as an edit to the hypothesis row, not a side note.
+- A framework router's middleware alias with an argument (nonce:admin) can read like a capability gate while the middleware class ignores the argument entirely - the only registered middleware verified a nonce. Read the middleware registry and the handle() signature, not the route line, before ranking what a route group enforces; and check the framework's REST permission fallback (a group with no permission() call registers permission_callback __return_true, i.e. anonymous) before trusting a "small REST surface" to be gated.
+- A plugin whose whole admin app sits behind ONE shared nonce is admin-tier only if every print site of that nonce is admin-gated: enumerate the localize/enqueue sites (screen-scoped early returns, menu capability, metaboxes, editor sidebars, front-end embeds), resolve the free build's access-capability filter default, and take the minimum reachable role - the same print-site rule as per-post nonces, applied to a single app-wide token.
+- An admin-post handler whose only gate is a nonce rendered on a capability-gated screen carries no gate of its own: the upgrader/file path can execute with no explicit current_user_can inside the handler, so the entire defense is the nonce's print-site enumeration. Treat such a handler as administrator-only ONLY after listing every wp_create_nonce mint/print site for its action string, and record the missing explicit capability check as a hardening note - one template leak or REST-echoed nonce away from a lower-role package-install trigger.
+- An unprepared '%s' placeholder inside a literal $wpdb->query() does not error and does not match: the statement compares against the literal two-character token, silently deletes nothing, and a "cleanup" step built that way leaves orphaned rows in its companion table on every run. When a delete flow has paired cleanup statements, verify each one actually went through prepare() - a placeholder that stays literal reads as success (query returns 0, no false) and the orphan effect only shows as accumulated residue.
+- A JSON feed whose payload is a message string built server-side by concatenating stored user input into an HTML fragment is a complete stored-XSS chain when its client inserts that string with a raw-HTML call: display-shaped fields become markup the moment the consumer calls .html()/.append()/innerHTML. Read the consumer's insertion call before treating a display string as safe, and grep the producer tree for the ABSENCE of escaping helpers.
+- A nonce on a public feed does not make the feed private: a nonce minted into every front-end page via a localization array is held by every visitor, so it proves the handler is not CSRF-able, never that the actor is authenticated. Resolve the reachable actor from who can READ a mint, not from the handler's nonce check.
+- The real-data path of a dual-mode feature can sit behind a non-default administrator setting while the default renders fake demo data: record the precondition honestly in both the reproduction plan and the rules-fit, and confirm which mode a store must run before ranking reachability.
+- A content-restriction plugin that spreads one access decision across a dozen filters (queries, feeds, REST, excerpts, comments, menus, blocks) is safe to close only after the SINGLE verdict function behind them is read fail-closed - every filter that recomputes its own answer instead of routing through the verdict is where divergence bugs live, and a sibling path missing an integrity check its twin carries must be judged by the DIRECTION of its error (over-hiding is a functional defect, exposing is a finding).
+- A front-end self-grant form (join this group, claim this role) terminates wherever the grantable object set is bounded by ANOTHER user's capability set: read who can place the form, whose capability bounds what it grants, and whether the grant key resolves only from the clicking user's own storage - a membership write reachable by any subscriber is enrollment by design, not privesc, when all three hold.
+- A vulnerability-class fix built as a validator gate is closed only if EVERY handler calls it: sweep all registrations (shortcode hooks, block render callbacks, widget callbacks, template-part filters), not just the file the advisory names - sibling registration paths added to the validator's input set by the same sweep are the diff that proves the class closed.
+
+- A settings-import branch with no nonce or capability check of its own can still be fully gated by the host application's save flow: the plugin only hooks a framework event that fires inside a capability-checked admin request path. Trace who CALLS the handler before ranking a missing gate as a lead, and record any remaining hygiene gap (a client-supplied MIME choosing the import parser) as an admin-tier hardening note instead.
+- A census line reading CALLBACK NOT FOUND deserves a full-file read: refactors leave live registrations pointing at methods that no longer exist, and invoking such an action fatals. That is a functional defect on an admin endpoint, not a security boundary issue - verify the method's absence over the whole file before recording it.
+## 2026-12-10 — audit lessons from a static quick-negative
+
+- A combined same-line guard `! current_user_can(...) || ! wp_verify_nonce(...)` is invisible to census tools that record only the first gate token. A census cell that reads "nonce-only" is a pointer, not a fact: read the exact line before ranking a nonce-only handler as a lead, and reconcile every census count with a literal grep (the same handler often registers both priv and nopriv forms).
+- `admin_enqueue_scripts` runs for ANY logged-in user loading any admin page, so an admin nonce localized on that hook is minted for Subscribers too. "Nonce minted in wp-admin" never means administrator-only; the capability check inside the handler is the only actor binding.
+- A web-root artifact class that matches a past advisory can be the vendor-documented residual of that advisory's own fix (deny-all .htaccess plus an admin warning is the shipped remedy for Apache-only exposure). Diff the current design against the fix that shipped and against the vendor's own exposure-detection code before writing it up: a known residual is a duplicate, not a finding. Server-dependent protection questions stay UNKNOWN off the real server software.
+- A nopriv WebAuthn login endpoint whose nonce is minted on the login page (identical for every logged-out user) is not weak by that fact alone: one-time random challenge transients deleted on read, hash_equals challenge compare, origin and rpIdHash checks, and signature verification against the STORED credential public key are the actor binding. Hardening notes that remain: a feature toggle that gates only the UI leaves the endpoint live, and non-empty allowCredentials responses distinguish usernames with registered credentials (enumeration class).
+- A same-day security-fix release does not always show in the advisory database yet: the advisory DB page can lag the plugin directory by a release, so read the CURRENT wp.org release's changelog HEAD at approval time, not the DB page's latest_version — a "Security:" fix line in the head release rejects a candidate whose advisory history looks fully cooled, and a DB page reporting an older latest_version is a stale-read signal, not a freshen of the decision basis.
+- When one HMAC secret authenticates two message spaces (an identity assertion to a browser and a data-lookup request to a server), the spaces must be provably disjoint by construction, not by hope: a user can register an address shaped like another message format (e.g. `<timestamp>.<victim>`), obtain a signature over it through the legitimate flow, and replay it against the second consumer. Bind each message under its own fixed prefix, and check disjointness against every CONSTRAINT the verifying side imposes (a range-checked numeric timestamp that always leads with a digit is what makes an alphabetic prefix sound). The shipped fix documents itself: read the fix's own docblock for the historic root cause before re-deriving it as a new hypothesis.
+- A plugin that offers an abilities-API or MCP surface binds actors at the ability's `permission_callback`, not at the transport: verify each `wp_register_ability` permission resolves to a capability (and a default-off write toggle) at registration time, and remember application-password mintability only matters when a permission callback lets the actor through.
+
+## 2026-12-11 — register hygiene
+
+- A hypothesis ledger written in prose sections instead of the parser's table format is not an
+  error: every row is silently skipped and the register total does not move. Compare the
+  register's hypothesis total before and after adding any ledger — an unchanged count on a
+  ledger that should add rows is the skip signal. Write ledgers only in the parser's accepted
+  row shape, and re-run the register after a format fix to confirm the delta.
+- Audit-order lesson (2026-12-11): in plugins with a centralized router, read the SHARED permission callback before any per-endpoint hypothesis - one function can settle every route at once (observed: a single callback admitting only administrators closed ~70 routes for low-role actors before any handler was read). Companion: a feature whose settings gate defaults to disabled has no live surface until an admin opts in - record that precondition before hunting, it changes the attacker tier of everything behind it. Also: a bundled AI/MCP or OAuth server inside a utility plugin is its own trust-boundary diagram (transport routes, token endpoint, grant store, per-channel authorization) - map it as a separate actor, never fold it into the plugin's admin surface.
+
+## 2026-12-11 — gate-census callback resolution
+
+- An ordered-gate census that resolves array callbacks by METHOD NAME alone can cite the wrong file when two classes in one plugin define a same-named private method: the "no gate inside window" flag then points at a helper that legitimately has no HTTP gates, while the real registered handler sits elsewhere with its full gate chain intact. Confirm the resolved file contains the method the add_action registration actually names (read the registration's own class for array callbacks) before reading gates into - or dismissing - any flagged handler.
+
+## 2026-12-11 — dependency-dormant surfaces and position-keyed decisions
+
+- An empty `requires_plugins` header and no version-constant gate can still hide a dormant surface: a plugin wired its REST route and admin-ajax handlers inside the parent commerce plugin's init action, so without the parent installed the probe reads "no route registered, every action unknown" — a matrix that mimics "handlers not registered". Install the runtime dependency and re-probe before recording a surface absent, and keep the pre-dependency run as the control row: it becomes free evidence of dormant-by-default instead of a discarded mistake.
+- Decisions keyed by (target, line number) break silently when an addendum shifts the parser table below them: the register's "override matches no index row" warning is the only signal, and the rows flip to unclassified. Re-key after every edit above keyed rows, or key to stable hypothesis IDs instead of file positions.
+
+## 2026-12-11 — render sinks vs write paths
+
+- A stored-input hypothesis that reproduces at the READ endpoint can still be nothing: a fixture written through the ORM bypasses the application's save flow, so the raw payload in the feed proves the render sink, not the reachability. Read every attacker-reachable write path statement-wise (checkout POST, storefront REST API, account address save) and drive the payload through the actor's real flow before calling a stored-input finding reproduced; when every write path runs a tag-stripping sanitizer and the sink sits in element content, the class is closed and the reproduction was a simulated precondition.
+- A plugin's JSON route can answer with a JSON string CONTAINING JSON (the body's first decode yields a string): a poll loop that indexes decoded fields then crashes on its first iteration and reads like a dead endpoint. Parse twice when the decoded value is still a string, and keep the crashed run's transcript as the instrument-error record while re-running only the loop.
+## 2026-12-11 — policies that execute their own parse
+
+- A SQL policy that parses then executes the RAW input can be diverged from by any lexer difference between the bundled parser and the server; a policy that returns the parser's REBUILT statement and executes only that makes every accepted statement canonical — parser/server drift then cannot smuggle syntax past the check, because the server only ever sees what the parser understood. When auditing such a chain, confirm at the EXECUTION site which string runs, and check any preview/confirm two-phase flow binds the confirmed write to a digest of the parsed statement (hash comparison) so the input cannot change between approval and execution. Check per-layer reserved-name and column-shape rules too: a policy layer passing a table name the executor's plan layer rejects is correct layering, not a gap.
+- A security code that names a protected folder but is generated by shuffling a character string (a non-CSPRNG shuffle) is a hardening note, not a finding, when its effective keyspace is large and the value never leaves the administrator's own configuration — but name the generator in the vendor note anyway: replacing a `str_shuffle`-style sampler with a CSPRNG removes the whole class at no cost.
+- An empty CLI lookup that contradicts a just-observed write is an instrument bug until proven otherwise: re-run a dedicated write/read diagnostic and check the query's quoting first — a single-quoted SQL string with an interpolation placeholder interpolates nothing, and the "missing row" was the tool, not the data.
+| F-62 | Relative require_once resolved against the probe cwd | A plugin using relative `require_once` paths fatals with "Cannot redeclare class" when a WP-CLI/eval probe runs with cwd inside the plugin source tree - PHP resolves the same file once from the install path and once from the cwd-relative path | Run eval probes from a neutral cwd; treat the redeclare fatal as a harness artifact, never a plugin defect |
+
+## 2026-12-11 — CLI-side REST dispatch
+
+- A CLI probe that dispatches REST requests server-side answers 404 no-route for EVERY route and
+EVERY user when the plugin registers its routes on an action the CLI context never fires: clear the
+cached server singleton, fire the registration action yourself, and drop trailing slashes from
+route keys (registered keys have none, while the registration call does). Two discarded 404-only
+matrices are the signature of this; re-run and never record "plugin registers nothing" from a
+matrix that skipped these steps.
+
+## Lessons added 2026-12-11 (cycle T108 — sanitized)
+
+- A PoC marker containing double quotes written into block-comment JSON resets the block's
+  attributes silently to defaults: a probe then renders normal output and reads like a negative
+  result. Use quote-free markers inside block JSON and verify the parsed attributes in the
+  rendered context before reading any negative render.
+- Loop-style blocks exchange query state through block context and fall back to the global query
+  outside a loop: a standalone block render is not the real render path. Reproduce through the
+  nested loop/template markup or an archive page where the global query spans multiple pages.
+- Core helpers that sprintf label strings (%s without escaping) treat label arguments as
+  trusted-by-caller: user-controlled values passed into them are a plugin escaping bug even
+  though the raw sink sits in core.
+
+## 2026-12-11 — CLI-side REST dispatch, part 2
+
+- Order matters when warming a fresh REST server in CLI: firing the registration action and
+  THEN fetching the server can leave plugin routes unregistered, while clearing the cached
+  singleton and letting the server accessor fire the hook itself registers them. If a matrix
+  still answers 404 for every role after the singleton fix, debug the route-key filter before
+  suspecting the plugin.
+- Route keys carry a leading slash: a substring filter anchored at position 0 on the bare
+  namespace matches nothing and silently empties the matrix — zero dispatch rows reads like
+  "no routes registered". Anchor on "/namespace" or use a plain substring test.
+- A REST response object exposes get_status() for success and error results alike; the error
+  status accessor exists only on the error class, and a fatal mid-matrix discards every row
+  printed before it.
+- A default-install surface can be smaller than the route inventory by design: feature-toggled
+  controllers register routes only when the feature's settings toggle is on. Read the
+  registration conditions before reading an empty matrix as "registers nothing", and matrix
+  the enabled state separately as an admin-configured precondition.
+
+## 2026-12-11 — CLI-side REST dispatch, part 3
+
+- `wp eval-file` positional arguments arrive as `$args`, not `$argv` — a script reading `$argv[1]`
+  silently runs with an empty value, and a per-case loop then produces twelve identical result
+  lines that look like twelve successful variants.
+- `array_filter($endpoint['methods'], fn ($m) => in_array($m, $list, true))` is always empty:
+  the callback receives the VALUE (`true`), never the method key. Filter on `array_keys()` or
+  iterate key/value pairs; a matrix built the first way dispatches zero rows and reads as
+  "no methods registered".
+- An option that gates plugin-load-time behavior needs a fresh `wp eval-file` PROCESS after the
+  write: setting the option and re-registering routes in the same process misses the feature
+  bootstraps that ran at load. Two calls, one to persist, one to exercise.
+- `is_wp_error()` is a function, not a method — calling it on a WP_REST_Response fatals and the
+  fatal kills every result row the run had already produced.
+- `var_export(null, true)` is `NULL` (uppercase); parsing it with a lowercase literal silently
+  turns an absent-option restore into a bogus value write.
+- Fixture role capability drift: a lab role user can carry non-stock capabilities (upload_files on
+  an editor). A driven row then passes a gate stock would refuse — record the capability set next
+  to the matrix and compare role rows with it in mind before judging a gate.
+- WP-CLI eval-file fatals repeat the whole stack trace twice; grep transcripts before storing them
+  as evidence, and never read an "empty result" off a transcript still carrying a fatal.
