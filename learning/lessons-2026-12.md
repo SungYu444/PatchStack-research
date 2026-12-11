@@ -257,3 +257,16 @@ cached server singleton, fire the registration action yourself, and drop trailin
 route keys (registered keys have none, while the registration call does). Two discarded 404-only
 matrices are the signature of this; re-run and never record "plugin registers nothing" from a
 matrix that skipped these steps.
+
+## Lessons added 2026-12-11 (cycle T108 — sanitized)
+
+- A PoC marker containing double quotes written into block-comment JSON resets the block's
+  attributes silently to defaults: a probe then renders normal output and reads like a negative
+  result. Use quote-free markers inside block JSON and verify the parsed attributes in the
+  rendered context before reading any negative render.
+- Loop-style blocks exchange query state through block context and fall back to the global query
+  outside a loop: a standalone block render is not the real render path. Reproduce through the
+  nested loop/template markup or an archive page where the global query spans multiple pages.
+- Core helpers that sprintf label strings (%s without escaping) treat label arguments as
+  trusted-by-caller: user-controlled values passed into them are a plugin escaping bug even
+  though the raw sink sits in core.
