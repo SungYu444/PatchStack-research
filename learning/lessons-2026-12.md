@@ -310,3 +310,21 @@ matrix that skipped these steps.
   to the matrix and compare role rows with it in mind before judging a gate.
 - WP-CLI eval-file fatals repeat the whole stack trace twice; grep transcripts before storing them
   as evidence, and never read an "empty result" off a transcript still carrying a fatal.
+
+## 2026-12-11 — Debug-module exposure decided by default-state evidence (class-level)
+A debug surface shaped as an ungated session flag plus a gated renderer/dump reads as exposure only
+when the gate fails open. When the gate is an administrator-set option that ships OFF and the vendor's
+own comment names the guest-debug intent, the anonymous probe at default state (option absent, request
+refused) decides the class before any debug-on testing: record the default-state evidence first, then
+treat the debug-on state as an administrator-configured precondition, not a vulnerability path.
+
+## 2026-12-11 — An unversioned plugin zip download can serve a beta tag (class-level)
+`downloads.wordpress.org/plugin/<slug>.zip` (no version) can carry a beta tag while the API's stable
+version differs. When a validation claim depends on stable parent behavior, fetch the API's versioned
+download_link and verify the parent version with a plugin list before activating; a beta parent can
+invalidate gate-order and validation-behaviour conclusions.
+
+## 2026-12-11 — tmpfs /tmp exhaustion reads as a broken install (harness, not target)
+WP-CLI extraction goes through /tmp; a near-full tmpfs fails core extraction mid-install with
+errno=28 and the site never boots. `df -h /tmp` before a fresh `ctl.sh install`; sweep stale pass
+artifacts out of /tmp rather than raising the tmpfs.
