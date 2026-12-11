@@ -219,3 +219,11 @@ no vulnerability details — these transfer to any plugin audit.
 - A same-day security-fix release does not always show in the advisory database yet: the advisory DB page can lag the plugin directory by a release, so read the CURRENT wp.org release's changelog HEAD at approval time, not the DB page's latest_version — a "Security:" fix line in the head release rejects a candidate whose advisory history looks fully cooled, and a DB page reporting an older latest_version is a stale-read signal, not a freshen of the decision basis.
 - When one HMAC secret authenticates two message spaces (an identity assertion to a browser and a data-lookup request to a server), the spaces must be provably disjoint by construction, not by hope: a user can register an address shaped like another message format (e.g. `<timestamp>.<victim>`), obtain a signature over it through the legitimate flow, and replay it against the second consumer. Bind each message under its own fixed prefix, and check disjointness against every CONSTRAINT the verifying side imposes (a range-checked numeric timestamp that always leads with a digit is what makes an alphabetic prefix sound). The shipped fix documents itself: read the fix's own docblock for the historic root cause before re-deriving it as a new hypothesis.
 - A plugin that offers an abilities-API or MCP surface binds actors at the ability's `permission_callback`, not at the transport: verify each `wp_register_ability` permission resolves to a capability (and a default-off write toggle) at registration time, and remember application-password mintability only matters when a permission callback lets the actor through.
+
+## 2026-12-11 — register hygiene
+
+- A hypothesis ledger written in prose sections instead of the parser's table format is not an
+  error: every row is silently skipped and the register total does not move. Compare the
+  register's hypothesis total before and after adding any ledger — an unchanged count on a
+  ledger that should add rows is the skip signal. Write ledgers only in the parser's accepted
+  row shape, and re-run the register after a format fix to confirm the delta.
