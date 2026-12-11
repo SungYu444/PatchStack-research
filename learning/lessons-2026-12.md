@@ -232,3 +232,8 @@ no vulnerability details — these transfer to any plugin audit.
 ## 2026-12-11 — gate-census callback resolution
 
 - An ordered-gate census that resolves array callbacks by METHOD NAME alone can cite the wrong file when two classes in one plugin define a same-named private method: the "no gate inside window" flag then points at a helper that legitimately has no HTTP gates, while the real registered handler sits elsewhere with its full gate chain intact. Confirm the resolved file contains the method the add_action registration actually names (read the registration's own class for array callbacks) before reading gates into - or dismissing - any flagged handler.
+
+## 2026-12-11 — dependency-dormant surfaces and position-keyed decisions
+
+- An empty `requires_plugins` header and no version-constant gate can still hide a dormant surface: a plugin wired its REST route and admin-ajax handlers inside the parent commerce plugin's init action, so without the parent installed the probe reads "no route registered, every action unknown" — a matrix that mimics "handlers not registered". Install the runtime dependency and re-probe before recording a surface absent, and keep the pre-dependency run as the control row: it becomes free evidence of dormant-by-default instead of a discarded mistake.
+- Decisions keyed by (target, line number) break silently when an addendum shifts the parser table below them: the register's "override matches no index row" warning is the only signal, and the rows flip to unclassified. Re-key after every edit above keyed rows, or key to stable hypothesis IDs instead of file positions.
