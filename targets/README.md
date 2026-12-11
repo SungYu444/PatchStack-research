@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-11T21:16Z: 114 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending).
+As of 2026-12-11T23:15Z: 115 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending).
 
 | Target | Status |
 |---|---|
@@ -124,6 +124,7 @@ As of 2026-12-11T21:16Z: 114 closed target cycles, 2 reopened (review pending, d
 | Spectra Blocks (spectra-blocks) 1.0.19 | open — investigation in progress; 1 reproduced lead, reproduced additionally on a stock-mode install (determinism mu-plugin removed); independent review pending; eligibility assessment pending — no details published |
 | WPBean Menu Extender (wpb-accordion-menu-or-category) 5.0.0 | closed — no eligible finding (all four hypothesis rows rejected 2026-12-11 — H1 front-end query-flag canary dynamic test, H2 custom SVG sanitizer static+gate, H3 REST matrix default+feature-enabled state, H4 import-export backups DB-table storage; static mapping pass verified clean — default-install REST role matrix (44 GET dispatches, all routes anon 401 / low roles 403 / admin 200) and heavily escaped front-end render reads; 10k installs, no VDP, 0 lifetime advisories (verified, control passed), same-day major feature rewrite acquired 2026-12-11; local) |
 | Extended Coupon Features for WooCommerce FREE (woocommerce-auto-added-coupons) 3.4.3 | closed — no eligible finding (never-audited lane, never in the advisory database, control passed; six hypothesis rows rejected — the debug dump/log endpoint family fails closed on the admin-set debug option at default state, coupon application always re-validates through core add_discount, and the email-restriction model matches core checkout behaviour; dynamic anonymous probes + fresh-install default-state evidence; local) |
+| Advanced Media Offloader (advanced-media-offloader) 4.7.4 | closed — no eligible finding (never-audited lane, never in the advisory database, control passed; single-attachment offload gated upload_files + per-object edit_post + object-bound nonce, credentials/bulk/settings AJAX all manage_options + nonce, 11 Abilities all manage_options fail-closed, background worker double-gated by nonce plus wp_salt-keyed HMAC with hash_equals, zero vendor telemetry; anonymous admin-ajax refusal matrix 11 of 11 live; local) |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
