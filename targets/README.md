@@ -84,7 +84,7 @@ As of 2026-12-11T07:05Z: 108 closed target cycles, 2 reopened (review pending, d
 | Shipping Simulator for WooCommerce (shipping-simulator-for-woocommerce) 3.0.8 | closed — no eligible finding |
 | Send Emails with Mandrill (send-emails-with-mandrill) 1.7.2 | closed — no eligible finding |
 | Product Bundle Builder for WooCommerce (easy-product-bundles-for-woocommerce) 6.23.0 | closed — no eligible finding |
-| Internal Linking of Related Contents (internal-linking-of-related-contents) 1.2.9.1 | closed — no eligible finding |
+| Internal Linking of Related Contents (internal-linking-of-related-contents) 2.2.9.1 | closed — no eligible finding |
 | Jotform - AI Chatbot (jotform-ai-chatbot) 3.9.3 | closed — no eligible finding |
 | Proxy Cache Purge (varnish-http-purge) 5.13.0 | closed — no eligible finding (hardening note, local) |
 | Cookie Choices (italy-cookie-choices) 3.4.0 | closed — no eligible finding |
@@ -118,6 +118,7 @@ As of 2026-12-11T07:05Z: 108 closed target cycles, 2 reopened (review pending, d
 | Quick Adsense – Ad Manager & AdSense Ads (quick-adsense) 2.12.0 | closed — no eligible finding (never-audited lane, one lifetime advisory 2022 cooled; the 2022 stats-reset BAC handler family verified fully gated in current source; six admin_post thin wrappers resolved to gates in their handle_* bodies; single visitor surface is an integer-bounded display counter; static quick-negative, dynamic confirmation deferred, local) |
 | ImageMagick Engine (imagemagick-engine) 2.2.0 | closed — no eligible finding (advisory-history lane, RCE lineage fully patched — three lifetime advisories, newest 2025-05 cooled; both process-execution sites use array-argument construction, binary path admin-set and version-signature-validated; every AJAX handler opens with a capability+nonce gate; the new 2.2.0 CLI-args extension point is scalar-validated with paths outside its reach; static quick-negative, dynamic confirmation deferred, local) |
 | Advanced Database Cleaner (advanced-database-cleaner) 4.3.2 | closed — no reportable finding (never-audited 4.x lane, eight lifetime advisories all patched and cooled; one central admin gate over all runtime-counted 83 REST routes; every request-shaped SQL value prepared; the new multi-site feature is local multisite switching only; maintenance audit artifacts exit-guarded with layered folder protections; a 22-case adversarial SQL-policy corpus found no bypass — the executor runs a parser rebuild of accepted statements; static + WP-CLI/CLI-channel dynamic close, worker-grade pending parent re-verification, details local-only) |
+| HandL UTM Grabber (handl-utm-grabber) 2.9.20 | opened — static pass only (never-audited lane, four lifetime advisories newest 163d cooled, has_vdp false; post-advisory delta = MCP machine-to-machine REST API behind a fail-closed HMAC signature verifier plus form integrations, weekly-snapshot email endpoints and consent surfaces; every AJAX handler resolved to a capability and nonce gate in source; dynamic confirmation pending, worker-grade) |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
