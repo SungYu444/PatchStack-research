@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-10 (late pass): 103 closed target cycles, 2 reopened (review pending, details local-only), and 4 open (static mapping / dynamic passes pending: simply-static, easy-mcp-ai, live-sales-notifications-for-woocommerce, flexible-shipping).
+As of 2026-12-11 (early pass): 104 closed target cycles, 2 reopened (review pending, details local-only), and 4 open (static mapping / dynamic passes pending: simply-static, easy-mcp-ai, live-sales-notifications-for-woocommerce, flexible-shipping).
 
 | Target | Status |
 |---|---|
@@ -115,6 +115,7 @@ As of 2026-12-10 (late pass): 103 closed target cycles, 2 reopened (review pendi
 | Server-Side Cache AutoPurge (server-side-cache-autopurge) 1.0.5 | closed - no eligible finding (never-audited lane, not in the advisory database; single logged-in AJAX endpoint reads complete in source, whole-site cache purge by any logged-in user recorded as a hardening note; static quick-negative, local) |
 | Simple Social Icons (simple-social-icons) 4.1.0 | closed — no eligible finding (never-audited lane, not in the advisory database; zero request handlers of any kind — every output field validated at save or escaped at render; static quick-negative, local) |
 | Social Icons Widget & Block by WPZOOM (social-icons-widget-by-wpzoom) 5.0.5 | closed — no eligible finding (advisory-history lane, newest advisory 69d cooled; new 5.0.5 AI-abilities surface verified gated in source — abilities manage_options with write default off, customer-lookup REST fail-closed HMAC with disjoint identity-signature message space; static quick-negative, dynamic confirmation deferred, local) |
+| Quick Adsense – Ad Manager & AdSense Ads (quick-adsense) 2.12.0 | closed — no eligible finding (never-audited lane, one lifetime advisory 2022 cooled; the 2022 stats-reset BAC handler family verified fully gated in current source; six admin_post thin wrappers resolved to gates in their handle_* bodies; single visitor surface is an integer-bounded display counter; static quick-negative, dynamic confirmation deferred, local) |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
