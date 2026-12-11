@@ -270,3 +270,43 @@ matrix that skipped these steps.
 - Core helpers that sprintf label strings (%s without escaping) treat label arguments as
   trusted-by-caller: user-controlled values passed into them are a plugin escaping bug even
   though the raw sink sits in core.
+
+## 2026-12-11 — CLI-side REST dispatch, part 2
+
+- Order matters when warming a fresh REST server in CLI: firing the registration action and
+  THEN fetching the server can leave plugin routes unregistered, while clearing the cached
+  singleton and letting the server accessor fire the hook itself registers them. If a matrix
+  still answers 404 for every role after the singleton fix, debug the route-key filter before
+  suspecting the plugin.
+- Route keys carry a leading slash: a substring filter anchored at position 0 on the bare
+  namespace matches nothing and silently empties the matrix — zero dispatch rows reads like
+  "no routes registered". Anchor on "/namespace" or use a plain substring test.
+- A REST response object exposes get_status() for success and error results alike; the error
+  status accessor exists only on the error class, and a fatal mid-matrix discards every row
+  printed before it.
+- A default-install surface can be smaller than the route inventory by design: feature-toggled
+  controllers register routes only when the feature's settings toggle is on. Read the
+  registration conditions before reading an empty matrix as "registers nothing", and matrix
+  the enabled state separately as an admin-configured precondition.
+
+## 2026-12-11 — CLI-side REST dispatch, part 3
+
+- `wp eval-file` positional arguments arrive as `$args`, not `$argv` — a script reading `$argv[1]`
+  silently runs with an empty value, and a per-case loop then produces twelve identical result
+  lines that look like twelve successful variants.
+- `array_filter($endpoint['methods'], fn ($m) => in_array($m, $list, true))` is always empty:
+  the callback receives the VALUE (`true`), never the method key. Filter on `array_keys()` or
+  iterate key/value pairs; a matrix built the first way dispatches zero rows and reads as
+  "no methods registered".
+- An option that gates plugin-load-time behavior needs a fresh `wp eval-file` PROCESS after the
+  write: setting the option and re-registering routes in the same process misses the feature
+  bootstraps that ran at load. Two calls, one to persist, one to exercise.
+- `is_wp_error()` is a function, not a method — calling it on a WP_REST_Response fatals and the
+  fatal kills every result row the run had already produced.
+- `var_export(null, true)` is `NULL` (uppercase); parsing it with a lowercase literal silently
+  turns an absent-option restore into a bogus value write.
+- Fixture role capability drift: a lab role user can carry non-stock capabilities (upload_files on
+  an editor). A driven row then passes a gate stock would refuse — record the capability set next
+  to the matrix and compare role rows with it in mind before judging a gate.
+- WP-CLI eval-file fatals repeat the whole stack trace twice; grep transcripts before storing them
+  as evidence, and never read an "empty result" off a transcript still carrying a fatal.
