@@ -354,3 +354,13 @@ artifacts out of /tmp rather than raising the tmpfs.
 - The disposition follows the writer: when the only save path is the core options handler behind the manage_options tier — no REST exposure, no import writer, no AJAX alternative — a raw echo of that value is an administrator-tier vendor note, not a finding. Enumerate the OTHER save paths (REST show_in_rest, import/export, option writes from other features) before concluding the tier.
 - The writer-tier conclusion is a claim about the save paths, so an inventory that stops at the settings page can miss an equal-tier or lower-tier writer; cross-check the option name across the whole tree (REST field registration, importers, CLI commands) before recording the tier.
 
+## Appended 2026-12-12
+- An advisory-database slug page can answer with a soft redirect (302 to the vulnerabilities
+  listing) while the page BODY renders the not-found state; canonical URLs and social-preview
+  metadata are built from the requested URL and prove nothing about whether the plugin exists
+  in the database. Read the body text before recording "in the database" or "never in the
+  database" — the HTTP status alone misclassifies both ways.
+- A results/probe table pasted into a hypotheses ledger file is ingested by the register
+  builder as hypothesis rows and lands as UNCLASSIFIED open rows that then haunt the
+  unresolved-hypotheses index. Evidence transcripts belong in an evidence/ file; the ledger
+  carries only decided rows, each with its own validity line.
