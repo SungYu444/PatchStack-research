@@ -415,3 +415,10 @@ The standing rule mitigates egress before activating a plugin with vendor teleme
   resolution site. Eligibility note: the leak is usually unpublished titles/heading text only -
   the held low-impact class - but the pattern applies to any walker that renders resolved
   object content.
+### 2026-12-12 - a slug-named activation check can disagree with the plugin list when the main file name differs (class-level)
+
+- A plugin archive whose main file carries a different filename than the slug installs and activates fine, but an is_plugin_active check built from the slug-named path answers INACTIVE while the plugin list says active - a false negative that reads like a failed activation. Resolve the real main file from the active_plugins option or the archive header file before recording plugin state, and when the list and the eval disagree, suspect the path you typed, not the install.
+
+### 2026-12-12 - an interpolated AJAX registration is invisible to a vendor-excluding literal grep (class-level)
+
+- An AJAX registration built by string interpolation inside a vendored library is invisible to a literal grep that excludes vendor directories - a plugin can have exactly one registration site and it can live entirely in the vendor copy. The census UNPARSED line is the pointer: read interpolated registration sites by hand, and when a vendor ships two namespaced copies of the same library, diff them; namespace-only differences are expected, anything else is a real divergence.
