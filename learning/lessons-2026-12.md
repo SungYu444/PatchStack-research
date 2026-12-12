@@ -364,7 +364,6 @@ artifacts out of /tmp rather than raising the tmpfs.
   builder as hypothesis rows and lands as UNCLASSIFIED open rows that then haunt the
   unresolved-hypotheses index. Evidence transcripts belong in an evidence/ file; the ledger
   carries only decided rows, each with its own validity line.
-
 - Unrestricted data-* kses whitelists store markup that only the plugin's own JavaScript executes.
   A `wp_kses_allowed_html` filter that adds `data-src => true` (unrestricted values) lets a low-tier
   author save `data-src="javascript:..."` - no bad-protocol check applies to unrestricted attributes.
