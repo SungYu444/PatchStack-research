@@ -387,3 +387,31 @@ The standing rule mitigates egress before activating a plugin with vendor teleme
 ## 2026-12-12 — a deletion surface guarded by scan-state, not only by capability (class-level)
 
 - A media/file cleanup plugin's destructive endpoint can be double-gated: capability at the router AND a completed-scan requirement inside the operation itself (refused unless the item was already set aside on purpose). When mapping such a plugin, record BOTH gates; a capability check alone in the inventory understates the guard, and a scan-state guard keyed on an internal analysis version can also strand legitimate deletions after an upgrade (fail-closed functional defect, not a hole).
+
+### 2026-12-12 - a render callback only sees schema-conformed block attributes (class-level)
+
+- A Gutenberg block's server-side render callback does not receive the raw attribute JSON a
+  post carries: values are coerced or validated against the block's declared schema (attribute
+  types in block.json plus the core supports enums) before the callback is called. An unescaped
+  interpolation in the callback can therefore be UNREACHABLE through the declared schema, and
+  the callback's missing escaping alone is not a finding. Rank it only after logging the
+  attributes the callback actually receives (a render_block filter on the lab install); a
+  negative render with crafted quote-bearing JSON is more often this control than a sanitiser.
+- Harness notes from the same investigation: calling a render callback from WP-CLI is often
+  EMPTY because there is no main query (the get_post() call returns null and the callback takes
+  an early empty return) - that run is an artifact, not a sanitiser result. And a
+  serialize_blocks round trip re-encodes quotes as unicode escapes while keeping the JSON
+  parseable, so quote-bearing attributes survive the the_content round trip; parse-failure
+  assumptions about such attributes are wrong at render time.
+
+### 2026-12-12 - block ref attributes feed content walkers without status or permission filters (class-level)
+
+- Any server-side walker that resolves a post object from a block attribute (the reusable-block
+  ref pattern: a numeric ID carried in the post's own block JSON) receives attacker-malleable
+  input. If the walker collects text from the resolved object and renders it in the embedding
+  page, a published post can surface another post's headings/titles regardless of that post's
+  status, with no read-permission check anywhere in the chain. Audit every get_post()/walker
+  call keyed on a block attribute; the fix is a status check or a read-permission check at the
+  resolution site. Eligibility note: the leak is usually unpublished titles/heading text only -
+  the held low-impact class - but the pattern applies to any walker that renders resolved
+  object content.
