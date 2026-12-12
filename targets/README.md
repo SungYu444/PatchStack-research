@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-12T09:21Z: 123 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending).
+As of 2026-12-12T10:57Z: 124 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending).
 
 | Target | Status |
 |---|---|
@@ -137,3 +137,4 @@ finding content stays out of this repository.
 | Smooth Back To Top Button (smooth-back-to-top-button) 1.3.3 | closed — no eligible finding (never-audited lane, never in the advisory database, control passed; zero request handlers of any kind — no AJAX, REST, admin_post, shortcode, block or Abilities registrations, zero superglobal reads; the single raw option echo in the footer markup caps at the administrator writer tier, vendor note; anonymous render, admin-ajax 400 and core-only REST index confirmed live on the stock install; static quick-negative + dynamic anonymous confirmation, worker-grade pending parent re-verification, local) |
 | SendWP (sendwp) 1.4.14 | closed — no eligible finding (never-audited lane, never in the advisory database, body-verified; connector plugin with a bundled TrustedLogin support-access client; server-request init handlers gated by a sha256 hash of the host and client secret, AJAX and TrustedLogin grant/revoke paths capability- and nonce-gated, TLS-verify bypass WP_DEBUG-gated; five hypothesis rows rejected as hardening/vendor notes — non-CSPRNG client secret, strict-compare hash gate, admin-tier secret display, WP_DEBUG-scoped TLS filters, client-controlled forwarded header; dynamic negative-confirmation on an egress-mitigated install live; worker-grade pending parent re-verification, local) |
 | a3 Lazy Load (a3-lazy-load) 2.8.1 | closed — no eligible finding (never-audited lane, 2 lifetime Contributor+ stored-XSS advisories newest 199d cooled, has_vdp false; front-end rewriters preserve the author's own quoting and insert plugin-controlled values only; contributor-tier kses strips event handlers before storage; the plugin's unrestricted data-src kses whitelist stores javascript: URIs that are inert at the img/video src sink; the single AJAX action and both settings save paths gate nonce then manage_options; anonymous admin-ajax refusal and core-only REST index confirmed live on the egress-mitigated install; worker-grade pending parent re-verification, local) |
+| Media File Renamer (media-file-renamer) 6.3.9 | closed — no eligible finding |
