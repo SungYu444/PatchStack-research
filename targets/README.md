@@ -131,3 +131,4 @@ Status key: "no reportable/eligible finding" = cycle completed with nothing to r
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
 but was not submitted under the bug-bounty program's current rules (kept local); all
 finding content stays out of this repository.
+| Sender.net email marketing (sender-net-automated-emails) 2.12.7 | closed — no eligible finding (advisory-history lane, 4 advisories newest 38d cooled, has_vdp false; visitor surface sits behind two option gates (api key + tracking opt-in) evaluated at load time, dead on a default install; webhook route fail-closed for every sensitive topic, only an informational version topic reachable without the key; order-confirmation and recovery surfaces recently swept by the vendor, excluded from scope; export-log artifact held as a vendor note, no finding; static + dynamic close, worker-grade pending parent re-verification, local) |
