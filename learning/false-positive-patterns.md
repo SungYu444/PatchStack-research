@@ -203,3 +203,11 @@ complete - the target closed "registered" while carrying no rows at all. Every h
 with a parser-format table (one row per hypothesis: ID, short verdict-first Status cell, Lead starting
 with a neutral noun), and after any new target closes compare the index row count with the previous
 run: an unchanged count after a target with hypotheses is the defect signal, not a clean run.
+
+## F-72 (2026-12-12, class-level) - a CLI-created canary does not run the role tier's save path
+A canary post created with a plain WP-CLI `post create` survived with event handlers and stripped-tag
+markup intact, so the front-end render showed the plugin "re-emitting" hostile attributes that the real
+role tier's save-time filtering actually removes - a false lead in both directions. Create role-tier
+canaries inside `wp eval-file` with `wp_set_current_user(<role user id>)` before `wp_insert_post`, print
+`current_user_can('unfiltered_html')` for the simulated user, and read back the STORED content before
+drawing any conclusion from the rendered page.
