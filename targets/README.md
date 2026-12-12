@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-12T10:57Z: 124 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending).
+As of 2026-12-12T14:25Z: 126 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending).
 
 | Target | Status |
 |---|---|
@@ -139,3 +139,4 @@ finding content stays out of this repository.
 | a3 Lazy Load (a3-lazy-load) 2.8.1 | closed — no eligible finding (never-audited lane, 2 lifetime Contributor+ stored-XSS advisories newest 199d cooled, has_vdp false; front-end rewriters preserve the author's own quoting and insert plugin-controlled values only; contributor-tier kses strips event handlers before storage; the plugin's unrestricted data-src kses whitelist stores javascript: URIs that are inert at the img/video src sink; the single AJAX action and both settings save paths gate nonce then manage_options; anonymous admin-ajax refusal and core-only REST index confirmed live on the egress-mitigated install; worker-grade pending parent re-verification, local) |
 | Media File Renamer (media-file-renamer) 6.3.9 | closed — no eligible finding |
 | Media Cleaner (media-cleaner) 7.4.0 | closed — no eligible finding (closed 2026-12-12; six hypotheses rejected, two recorded as vendor notes; worker-grade pass, local) |
+| SimpleTOC (simpletoc) 7.4.4 | closed - one reproduced finding recorded ineligible (unpublished-titles disclosure class; archived, no report); worker-grade pass, local |
