@@ -328,3 +328,11 @@ invalidate gate-order and validation-behaviour conclusions.
 WP-CLI extraction goes through /tmp; a near-full tmpfs fails core extraction mid-install with
 errno=28 and the site never boots. `df -h /tmp` before a fresh `ctl.sh install`; sweep stale pass
 artifacts out of /tmp rather than raising the tmpfs.
+
+## 2026-12-12 — doubled sanitization and by-design unauth handlers (guestbook-class audit)
+
+- A plugin that sanitizes at BOTH the setter and the getter (tag-strip + scalar-field sanitize on write, and again on every display getter) closes the whole stored-XSS class at the write site; when you find a "raw" getter echoed in a template, check whether the getter itself sanitizes before writing a hypothesis row — the echo site is often the sanitized accessor, not a raw property read.
+- An antispam chain that marks submissions 'spam' instead of refusing them keeps a full row with the payload: that is a stronger control (nothing renders), but it also means a misfiring harness check silently downgrades every probe to an invisible status — verify the created row's status and read the plugin's own spam log before interpreting "nothing rendered" as sanitization evidence. Honeypot fields with a magic default (a fixed small integer in a second hidden field) are part of the form contract: fetch their values the way the form does, not by guessing timestamps.
+- Obfuscated form field names (hash of the site URL) defeat naive HTML parsing, but the plugin resolves them through one helper - ask the server for the same names via its CLI before scripting a form POST, and treat the helper's output as the canonical field map.
+- Unauthenticated AJAX handlers that are by-design open (form submit, paginated reads, preview) still deserve a refusal matrix: option-disabled features must answer their disabled message, nonce-gated ones must refuse, reads must return only publish-status rows. A matrix of 15 consistent refusals plus a fully admin-gated remaining surface is an honest cheap close for a medium plugin - no MAP+DIFF worker pair needed.
+- A cross-status duplicate check (dedup comparing a new submission against rows in EVERY status, including spam) is worth noting as design: it lets one invisible spam row block a visible resubmission, and it is also the reason a stale fixture can masquerade as a broken endpoint.
