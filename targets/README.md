@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-12T16:00Z: 127 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending).
+As of 2026-12-12T17:45Z: 128 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending).
 
 | Target | Status |
 |---|---|
@@ -141,3 +141,4 @@ finding content stays out of this repository.
 | Media Cleaner (media-cleaner) 7.4.0 | closed — no eligible finding (closed 2026-12-12; six hypotheses rejected, two recorded as vendor notes; worker-grade pass, local) |
 | SimpleTOC (simpletoc) 7.4.4 | closed - one reproduced finding recorded ineligible (unpublished-titles disclosure class; archived, no report); worker-grade pass, local |
 | Weight-Based Shipping for WooCommerce (weight-based-shipping-for-woocommerce) 6.22.0 | closed — no eligible finding (closed 2026-12-12; 50k installs; quick-negative: 4 admin-ajax endpoints, 3 manage_woocommerce-gated plus 1 cosmetic authenticated option toggle; no visitor surface; zero telemetry; 5 hypotheses rejected; static quick-negative, local) |
+| WP Adminify (adminify) 4.3.6 | closed — no eligible finding (closed 2026-12-12; 6k installs, VDP yes, 11 lifetime advisories newest 109d cooled; zero visitor surface — no nopriv registrations and the only front-end shortcode override registers solely inside the admin context; the REST pair and all AJAX handlers gate capability plus user-bound nonce with gate-by-minting verified at every mint site; Contributor live canary: a search for admin-authored private/draft/pending content returns empty through the per-post read filter; 5 hypotheses rejected; static + dynamic close, worker-grade pending parent re-verification, local) |
