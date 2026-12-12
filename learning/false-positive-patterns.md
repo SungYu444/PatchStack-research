@@ -204,6 +204,106 @@ with a parser-format table (one row per hypothesis: ID, short verdict-first Stat
 with a neutral noun), and after any new target closes compare the index row count with the previous
 run: an unchanged count after a target with hypotheses is the defect signal, not a clean run.
 
+## F-38 (2026-12-11, class-level) - guard-order resolves a callback to a same-named private method
+The ordered-gate census flagged an admin_post handler as "NO GATE inside window" and cited a file whose
+`authorize()` was a PRIVATE JOB-REAUTHORIZATION HELPER, not the registered handler. The callback was
+registered as an array `[ Class::class, 'authorize' ]` and TWO classes in the plugin defined a method of
+that name; the resolver picked the wrong class and the flag pointed at code that legitimately has no
+HTTP gates. A "NO GATE" flag is only as good as the callback resolution behind it: before reading gates
+INTO a flag (or dismissing a handler as ungated), confirm the resolved file actually contains the
+method the registration names (array callbacks: check `add_action`'s class, not any same-named symbol).
+
+## F-60 (2026-12-11, class-level) - a live render sink does not validate the write path
+A stored-XSS hypothesis reproduced at the READ endpoint (anonymous feed returned the payload raw,
+byte-exact) and still died as a finding: the fixture order had been written server-side via the ORM,
+bypassing checkout, and every attacker-reachable write path (checkout form POST, Store API checkout,
+My Account address save) ran tag-stripping sanitizers that reduce any payload to `>`-free text - and
+the payload lands in element CONTENT, where a `<`-free string cannot inject. Reproducing the render
+side through a privileged fixture write is a SIMULATED PRECONDITION. Before calling a stored-input
+finding reproduced, drive the payload through the actor's REAL write flow (or read every write-path
+sanitizer statement-wise) and compare what survives; a sink that never receives attacker HTML is a
+hardening note, not a defect.
+
+## F-61 (2026-12-11, class-level) - a plugin's REST responses can be double-JSON-encoded
+A plugin route returned a JSON string containing JSON (the body was `"{\"status\":200,...}"`), so the
+first `json.loads` produced a STRING and a poll loop that indexed into dict fields crashed at its first
+iteration - reading exactly like a broken endpoint or a dead export. Parse twice when the decoded value
+is still a string; and when an export-style flow drives itself through a poll endpoint, keep the first
+failed run's transcript as the instrument-error record and re-run only the loop.
+
+- An empty CLI lookup that CONTRADICTS a just-observed write (a probe option created,
+  then `option_id=0`) is an instrument bug until proven otherwise: re-run a dedicated
+  write/read diagnostic and check the query's quoting — a single-quoted SQL string with
+  `{$var}` interpolates nothing. Fix the instrument, discard the failed run, never
+  record "no row" from a broken lookup.
+
+| F-62 | Relative require_once resolved against the probe cwd | A plugin using relative `require_once` paths fatals with "Cannot redeclare class" when a WP-CLI/eval probe runs with cwd inside the plugin source tree - PHP resolves the same file once from the install path and once from the cwd-relative path | Run eval probes from a neutral cwd; treat the redeclare fatal as a harness artifact, never a plugin defect |
+| F-63 | A descriptive cell hijacks the status-cell heuristic | A parser-table cell starting with a word the STATUS_START regex matches (e.g. a Lead cell reading "Lead ...") becomes the row's status cell and the row lands UNCLASSIFIED silently | Keep status-like words out of descriptive cells; after any row edit compare the register's state counts with the previous run |
+
+## F-64 (2026-12-11, class-level) - a "verified" nonce page can still yield a dead nonce
+The REST driver scraped a genuine createNonceMiddleware token from a page that provably
+enqueues wp-api-fetch, yet every authenticated call still answered rest_cookie_invalid_nonce.
+The pairing check (verify the session against a core route BEFORE probing plugin routes)
+fired and prevented a false "clean" read of the plugin rows. Fallback that works for
+capability-line questions: server-side dispatch (wp_set_current_user + rest_do_request)
+- permission callbacks run normally and the nonce layer stays untested by design (F-05).
+Record the driver path as unresolved rather than silently trusting the web path; any
+probe row measured through a nonce that never validated is an instrument row, not evidence.
+
+## F-65 (2026-12-11, class-level) - a PoC/fixture script that regenerates its secret on every run
+A control script wrote a fresh password into its 600 env file at startup, so the second run
+updated nothing and the third run's login failed against the FIRST run's stored credential -
+reading exactly like a broken harness or a plugin auth defect. Fixture scripts must be
+idempotent: reuse the stored secret if the env file exists, create only when absent, and
+update the user only when creation reports the account already registered.
+
+## F-66 (2026-12-11, class-level) - rest_do_request in CLI dispatches against a server with no routes
+A role-matrix probe answered 404 rest_no_route for EVERY route and EVERY user - which reads like
+the plugin registered nothing. Two stacked CLI-context facts: routes register on `rest_api_init`
+(never fired in wp-cli), and `rest_get_server()` caches the server instance in
+`$GLOBALS['wp_rest_server']`, so firing the action later still leaves a route-less cached server.
+Fix the instrument, not the read: `unset( $GLOBALS['wp_rest_server'] )` then
+`do_action( 'rest_api_init' )` before dispatching. Third trap in the same run: registered route
+keys have NO trailing slash (`/lazy-blocks/v1/block-render`), while the registration call uses
+one - a request string with the slash 404s as "no route". Re-run and discard the failed matrix;
+never record "all routes 404" from a CLI probe that skipped these steps.
+
+## F-67 (2026-12-11, class-level) - a quote-bearing PoC marker silently resets a block's attributes
+A canary label containing double quotes was written into a Gutenberg block-comment JSON
+attribute. The parser rejected the JSON and rendered the block from attribute DEFAULTS, so
+the probe page rendered "normally" - which reads exactly like "attribute not exploitable".
+A quote-free marker inside block-comment JSON is mandatory, and before reading any negative
+render result, verify the attributes actually parsed (the rendered data-wp-context JSON
+echoes the parsed values).
+
+## F-68 (2026-12-11, class-level) - a standalone block render is not the real render path
+Loop-style blocks exchange query state through block context (providesContext) and fall back
+to the GLOBAL query when no loop block surrounds them. A self-contained repro attempt then
+shows 0 pages and no pagination, "disproving" a live lead. Reproduce through the path a real
+page takes: outer loop block + inner template block with the outer attributes (perPage), or
+an archive where the global query has more than one page.
+## F-69 (2026-12-11, class-level) - a global WP-CLI flag in a driver wrapper fails half its calls
+WP-CLI 3.x rejects `--skip-update-check` as an unknown parameter on several commands (option
+update, eval, post create/update) while accepting it on plugin/theme list. A driver that
+appends the flag to EVERY call therefore makes option writes fail with a parameter error
+while post writes succeed - a mixed transcript that reads like partial success. Put
+command-specific flags on exactly the commands that accept them, and check the return code
+of every wrapped call instead of scanning the transcript.
+
+## F-70 (2026-12-11, class-level) - the CLI matrix dies in the harness, not the plugin
+A role-matrix pass over feature-gated REST routes produced three consecutive empty or
+near-empty results before a single real row was dispatched. The causes, in order: positional
+arguments read from `$argv` instead of WP-CLI's `$args`; an endpoint-method filter whose
+callback received the VALUE (`true`) instead of the method key; and an option that gates
+plugin-load-time behavior set in the same process that then re-registered routes. Each failure
+reads as "no routes" or "all variants identical", which sounds like a clean negative. Before
+reading an empty CLI matrix, echo one row of the raw route collection and one parsed method
+list, run the persisting write in a separate process, and print the dispatch count before
+concluding anything about the plugin's surface.
+
+## F-71 (2026-12-12, class-level) - a save() on an unloaded ORM-style object INSERTs a row
+A lab control step called load(<id>) on a plugin data object, ignored the false return, and called save() anyway: the object INSERTED a new EMPTY row with default state, which then (a) rendered as a published empty record - reading like a plugin defect or a data leak, and (b) satisfied the plugin's cross-status duplicate check, so the real resubmission was refused as a double post. A failing load is a precondition for every later call on the object: check the return before save(), and when a submission is refused as a duplicate, compare against rows in EVERY status, not just visible ones.
+
 ## F-72 (2026-12-12, class-level) - a CLI-created canary does not run the role tier's save path
 A canary post created with a plain WP-CLI `post create` survived with event handlers and stripped-tag
 markup intact, so the front-end render showed the plugin "re-emitting" hostile attributes that the real
