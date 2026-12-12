@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-12T14:25Z: 126 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending).
+As of 2026-12-12T16:00Z: 127 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending).
 
 | Target | Status |
 |---|---|
@@ -140,3 +140,4 @@ finding content stays out of this repository.
 | Media File Renamer (media-file-renamer) 6.3.9 | closed — no eligible finding |
 | Media Cleaner (media-cleaner) 7.4.0 | closed — no eligible finding (closed 2026-12-12; six hypotheses rejected, two recorded as vendor notes; worker-grade pass, local) |
 | SimpleTOC (simpletoc) 7.4.4 | closed - one reproduced finding recorded ineligible (unpublished-titles disclosure class; archived, no report); worker-grade pass, local |
+| Weight-Based Shipping for WooCommerce (weight-based-shipping-for-woocommerce) 6.22.0 | closed — no eligible finding (closed 2026-12-12; 50k installs; quick-negative: 4 admin-ajax endpoints, 3 manage_woocommerce-gated plus 1 cosmetic authenticated option toggle; no visitor surface; zero telemetry; 5 hypotheses rejected; static quick-negative, local) |
