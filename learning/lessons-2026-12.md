@@ -422,3 +422,27 @@ The standing rule mitigates egress before activating a plugin with vendor teleme
 ### 2026-12-12 - an interpolated AJAX registration is invisible to a vendor-excluding literal grep (class-level)
 
 - An AJAX registration built by string interpolation inside a vendored library is invisible to a literal grep that excludes vendor directories - a plugin can have exactly one registration site and it can live entirely in the vendor copy. The census UNPARSED line is the pointer: read interpolated registration sites by hand, and when a vendor ships two namespaced copies of the same library, diff them; namespace-only differences are expected, anything else is a real divergence.
+### 2026-12-12 - a handler registered only inside an admin-context branch is invisible to CLI probes (class-level)
+
+- An AJAX handler whose registration sits behind an admin-context conditional fires for real admin-ajax
+  requests but never registers under a CLI process, so a CLI dispatch is a silent no-op: no hook, no die,
+  no output - which reads like a refusal or a dead endpoint. Read the registration chain (constructor ->
+  initializer -> context branch) before any CLI-based dynamic test of a handler; test context-gated
+  handlers over live HTTP with a real session, or record the CLI result as an instrument artifact, never
+  as evidence of a gate.
+
+### 2026-12-12 - an output-buffer capture dies with the handler (class-level)
+
+- A probe that wraps a dispatch in an output-buffer capture loses the response when the handler ends in
+  the framework's JSON-and-exit helper, because the exit runs before the capture is read: the probe then
+  prints nothing and the emptiness reads like a silent refusal. Print markers to plain stdout around the
+  dispatch, or let the JSON reach stdout unbuffered, so a mid-handler process exit is distinguishable
+  from an empty handler body.
+
+### 2026-12-12 - the hypothesis index parses table rows only (class-level)
+
+- A program register that builds its hypothesis index from markdown table rows silently records zero
+  rows for a ledger written as prose bullets: the closure looks complete while the index carries nothing,
+  and the row count staying flat after a closure is the only visible signal. Write every ledger in the
+  row format the builder expects, and after closing a target verify its slug has rows in the generated
+  index before declaring the closure recorded.
