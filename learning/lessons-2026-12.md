@@ -364,3 +364,13 @@ artifacts out of /tmp rather than raising the tmpfs.
   builder as hypothesis rows and lands as UNCLASSIFIED open rows that then haunt the
   unresolved-hypotheses index. Evidence transcripts belong in an evidence/ file; the ledger
   carries only decided rows, each with its own validity line.
+
+- Unrestricted data-* kses whitelists store markup that only the plugin's own JavaScript executes.
+  A `wp_kses_allowed_html` filter that adds `data-src => true` (unrestricted values) lets a low-tier
+  author save `data-src="javascript:..."` - no bad-protocol check applies to unrestricted attributes.
+  Before ranking it, read the plugin's JS sink: assigning the attribute to `img`/`video`/`source`
+  `src`/`srcset` is inert in every modern browser (javascript: URLs do not execute there), and frame
+  or embed elements are usually stripped at save. It becomes a finding only when the sink element is a
+  navigation/frame context the save path permits, or when a lower tier can store what a higher tier's
+  markup readers will execute. Always pair the kses whitelist read with a dynamic save as the real
+  role, never as the CLI user.
