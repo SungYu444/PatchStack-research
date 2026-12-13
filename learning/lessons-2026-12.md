@@ -482,3 +482,8 @@ The standing rule mitigates egress before activating a plugin with vendor teleme
   code, not attack surface. Trace the loading chain before dynamic testing, and confirm any dead-code
   conclusion with a live refusal at the actor tier plus a database or filesystem absence check - reading
   alone is not the control.
+## F-81 extension (2026-12-13, class-level) - a second death mode before any verdict
+The invariants harness died differently this time: a PHP parse error inside its own embedded snippet on a newer PHP parser, again before any verdict line. The rule stands: a run with zero emitted verdict markers is a VOID RUN whatever the traceback says; fall back to the manual census and record the harness death honestly.
+
+## F-84 (2026-12-13, class-level) - a blanket route gate can hide the per-object filter that closes the class
+A route whose permission callback is a coarse capability next to a handler that maps arbitrary object IDs reads like an IDOR lead. Before spending a dynamic test, read the write function itself: if every incoming ID is filtered through the meta-capability check inside the creation routine, with the refused count returned to the caller, the route-level blanket gate is not the only gate and the lead dies at the statement read. Corollary: a write route gated by a view-named permission is style, not a boundary break, when the write path carries its own per-ID filter.
