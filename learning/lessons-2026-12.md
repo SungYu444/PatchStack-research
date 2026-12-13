@@ -496,3 +496,11 @@ A ledger row classified UNCLASSIFIED although its validity cell was clean - the 
 
 ## F-88 (2026-12-13, class-level) - eval-file argv
 A lab fixture passed arguments via argv and silently operated on ID 0 - negative results read like "post not found" and a control seemed to fail. wp eval-file exposes arguments as the $args array, not $argv; probe the plumbing with one echo of the received argument before trusting any negative result.
+
+## F-89 (2026-12-13, class-level) - a Validity cell longer than 140 characters is invisible to the status picker
+A ledger row stayed UNCLASSIFIED although its Validity cell began with a clean status word: the
+status-cell picker skips any cell over 140 characters (its length guard), then falls back to the
+first cell anywhere in the row that is 60 characters or shorter - which can be an
+attacker-prerequisites, impact or eligibility cell with no status meaning. After every closure,
+re-read the UNCLASSIFIED count AND the per-row status_raw of new rows; keep the validity cell
+under 140 characters and move qualifiers into the lesson column.
