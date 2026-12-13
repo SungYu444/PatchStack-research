@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-13T13:45Z: 140 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending). One reproduced finding pending independent review (details local-only).
+As of 2026-12-13T17:10Z: 141 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending). One reproduced finding pending independent review (details local-only).
 
 | Target | Status |
 |---|---|
@@ -148,6 +148,7 @@ As of 2026-12-13T13:45Z: 140 closed target cycles, 2 reopened (review pending, d
 | Tranzly (tranzly) 3.27.88 | closed clean, no finding, details local-only (closed 2026-12-13) |
 | Advanced Import (advanced-import) 2.0.1 | closed — no eligible finding (closed 2026-12-13; never-audited lane, 80k installs, no VDP, 2 lifetime advisories newest 178d cooled; the shipped archive is missing its own compiled build assets so the plugin's admin screens fail to render and the session token its handlers check is never issued anywhere, all ten AJAX handlers refusing for every actor — one functional availability defect reproduced live and recorded as a vendor functional note; the sweep-era package validator inspects only the archive's top level while extraction lands in a web-accessible working directory, recorded as a hardening note for future releases; static + dynamic close with a refusal matrix on an egress-mitigated install; worker-grade pending parent re-verification, local) |
 | bogo (bogo) 4.0.0 | closed clean — CLOSED-CLEAN (closed 2026-12-13; 1 lifetime advisory; 2 REPRODUCED rows — one archived HOLD finding (REST route returns password-protected post content anonymously; rules-fit: protected feature's own content, ineligible), one Contributor+-tier vendor note; 4 REJECTED) |
+| Premmerce Permalink Manager for WooCommerce (woo-permalink-manager) 2.4.5 | closed — no eligible finding (closed 2026-12-13; never-audited lane, 40k installs, has_vdp true, 6 advisories all patched newest 74d cooled; same-day 2.4.5 release cleared via the wp.org changelog — routine rewrite fix, not a security sweep; default state hooks zero frontend surfaces (live census), the only AJAX action is a self-scoped own-user-meta write with anonymous refusal confirmed live (400 "0"), the two code-derived leads closed by the core main-query post_status filter and sanitize_title; bundled Freemius SDK 2.13.5 current line; egress mitigation applied before activation; static + dynamic close, worker-grade pending parent re-verification, local) |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
