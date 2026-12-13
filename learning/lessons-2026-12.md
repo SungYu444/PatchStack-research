@@ -512,3 +512,13 @@ against the fixture read like a clean refusal and the negative results were prod
 that never existed. Register fixture abilities from a mu-plugin hooked on wp_abilities_api_init,
 and confirm the registry contents with a live census before trusting any refusal matrix, exposure
 list or role matrix built against them.
+
+### 2026-12-13 — F-91 (ability-registering-plugin pass)
+- Two callback classes sharing a method name make the guard-order census resolve the wrong
+  defining file; the "NO GATE" flag then points at code that is not the hook's handler. Read
+  the registration site, identify the bound instance, read that handler.
+- In the Abilities API REST run route, input validation runs BEFORE the permission callback:
+  a 400 "invalid input" response proves nothing about the gate. Feed the run route a valid
+  typed input (an actual array for GET, JSON body for POST) before reading the refusal code.
+- `mcp.public => true` in ability meta advertises the ability over MCP transports but does
+  not relax its permission callback - confirmed fail-closed live in a second plugin.
