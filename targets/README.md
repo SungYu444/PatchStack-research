@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-13T13:45Z: 139 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending). One reproduced finding pending independent review (details local-only).
+As of 2026-12-13T13:45Z: 140 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending). One reproduced finding pending independent review (details local-only).
 
 | Target | Status |
 |---|---|
@@ -147,6 +147,7 @@ As of 2026-12-13T13:45Z: 139 closed target cycles, 2 reopened (review pending, d
 | Send Users Email (send-users-email) 2.1 | closed — no eligible finding (closed 2026-12-13; secondary lane, 5k installs, has_vdp false, 4 advisories all patched newest 226d cooled; the post-advisory v2.0 external-list cluster is dead code in the free build — its registering class is never required and init never called, proven live by unregistered-action 400 "0" refusals and an absent DB table; a gate-less admin_post handler and three AND-inverted nonce predicates in front of an attacker-controlled file-read sink are latent defects behind those unreachable registrations; every live handler gates a nonce minted only on sue-capability/manage_options pages and the send capability defaults to administrator only, role matrix verified server-side; template-preview.php is inert (ABSPATH exit before wp-load) so the theme-preview iframe can never render, functional vendor note; anonymous admin-ajax refusal matrix 13 of 13 live; egress mitigation applied before activation; worker-grade pending parent re-verification, local) |
 | Tranzly (tranzly) 3.27.88 | closed clean, no finding, details local-only (closed 2026-12-13) |
 | Advanced Import (advanced-import) 2.0.1 | closed — no eligible finding (closed 2026-12-13; never-audited lane, 80k installs, no VDP, 2 lifetime advisories newest 178d cooled; the shipped archive is missing its own compiled build assets so the plugin's admin screens fail to render and the session token its handlers check is never issued anywhere, all ten AJAX handlers refusing for every actor — one functional availability defect reproduced live and recorded as a vendor functional note; the sweep-era package validator inspects only the archive's top level while extraction lands in a web-accessible working directory, recorded as a hardening note for future releases; static + dynamic close with a refusal matrix on an egress-mitigated install; worker-grade pending parent re-verification, local) |
+| bogo (bogo) 4.0.0 | closed clean — CLOSED-CLEAN (closed 2026-12-13; 1 lifetime advisory; 2 REPRODUCED rows — one archived HOLD finding (REST route returns password-protected post content anonymously; rules-fit: protected feature's own content, ineligible), one Contributor+-tier vendor note; 4 REJECTED) |
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
