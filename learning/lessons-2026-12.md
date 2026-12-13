@@ -313,7 +313,7 @@ matrix that skipped these steps.
 
 ## 2026-12-11 — Debug-module exposure decided by default-state evidence (class-level)
 A debug surface shaped as an ungated session flag plus a gated renderer/dump reads as exposure only
-when the gate fails open. When the gate is an administrator-set option that ships OFF and the vendor's
+when the gate is an administrator-set option that ships OFF and the vendor's
 own comment names the guest-debug intent, the anonymous probe at default state (option absent, request
 refused) decides the class before any debug-on testing: record the default-state evidence first, then
 treat the debug-on state as an administrator-configured precondition, not a vulnerability path.
@@ -504,3 +504,11 @@ first cell anywhere in the row that is 60 characters or shorter - which can be a
 attacker-prerequisites, impact or eligibility cell with no status meaning. After every closure,
 re-read the UNCLASSIFIED count AND the per-row status_raw of new rows; keep the validity cell
 under 140 characters and move qualifiers into the lesson column.
+
+## F-90 (2026-12-13, class-level) - an abilities-API fixture must register inside the registration hook
+A lab fixture registered its throwaway test abilities at plugin-load time and the registry stayed
+empty: wp_register_ability only takes effect during the wp_abilities_api_init hook, so every probe
+against the fixture read like a clean refusal and the negative results were produced by abilities
+that never existed. Register fixture abilities from a mu-plugin hooked on wp_abilities_api_init,
+and confirm the registry contents with a live census before trusting any refusal matrix, exposure
+list or role matrix built against them.
