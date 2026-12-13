@@ -449,3 +449,17 @@ The standing rule mitigates egress before activating a plugin with vendor teleme
 - A post type registered public with show_in_rest rides CORE's REST router, not the plugin's: per-route permission classes the plugin wrote for its own namespace never see requests on /wp/v2/<type>. Any postmeta it registers show_in_rest with only a write-side auth_callback is then readable by whoever core deems able to read the post - for a public type with published posts, that is everyone. Read side and write side of register_meta are separate decisions; the auth_callback argument gates only writes.
 - A vulnerability advisory fixed by restricting one read path can leave the sibling surface untouched: after a vendor closes the authenticated route that exposes an object, audit every OTHER route that serializes the same object - core REST routes created by post-type registration are the ones the fix never touches.
 - `publicly_queryable => false` removes front-end query vars, not REST reachability: the REST route is created by show_in_rest, and core's single-item read check keys on the public flag and post status. Treat the two flags as independent when estimating anonymous read exposure.
+
+## Update 2026-12-13 (T128, worker-grade)
+
+- Status-cell lesson reinforced from F-79 in practice: the rewritten wpzoom-portfolio ledger keeps every
+  Validity cell as a bare vocabulary token in the template's column 10; prose cells around it carry the detail.
+- Family-signature yield, generalised: when a reproduced signature (public CPT + show_in_rest metas) reproduces
+  again in a sibling, check the object's default significance BEFORE celebrating — attachment URLs and layout
+  markup reproduce the exposure but not the eligibility; record the sibling closure separately from the seed
+  finding so the lane's real yield stays visible.
+- Shortcode render-block pattern: any code path that runs get_post(id) -> parse_blocks -> render_block without a
+  status/cap check turns ID-known unpublished content into anonymous full-content disclosure; the null-id case
+  (PHP 8 warning, not a fatal) is NOT an availability finding when display_errors is off.
+- register_post_type public=false with show_in_rest=true is a public read route for collection and single items
+  (check_is_post_type_allowed passes on show_in_rest alone) — inventory tools that key on `public` alone miss it.
