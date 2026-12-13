@@ -468,3 +468,17 @@ The standing rule mitigates egress before activating a plugin with vendor teleme
 - A harness that dies before its first verdict line is a void run: exit 1 with only a traceback reads like a completed clean sweep, and recording "no flags" from it is an invented negative. Require at least one emitted verdict marker before trusting any instrument output, fall back to the manual per-handler census, and disclose the crash in the closing record as the reason the manual result stands in.
 
 - An OAuth dynamic-client-registration surface with an opt-in approval toggle is not a defect by itself: the consent screen, PKCE and redirect binding are the designed controls, and a victim clicking Approve on the designed screen is a social-engineering class, not a code flaw. Record the default-off approval toggle as a hardening note instead of a hypothesis hit.
+## Added 2026-12-13 (second batch, worker-grade)
+
+- A fresh-install failure that blames the plugin can be disk exhaustion: a shared small tmpfill of scratch
+  from earlier passes leaves the core archive plus its extracted tree without headroom, and the extraction
+  dies mid-copy while the archive itself passes every integrity check. Check scratch-filesystem space and
+  prune stale artifacts before any core download or install, and set the diagnostic order to capacity first,
+  archive integrity second - a partial tree is a capacity signal, not a broken package.
+
+- A census counts registrations, not surfaces: hook registrations that live in a class which is never
+  required and never initialised do not exist at runtime, and the defects inside them (a gate-less form
+  handler, an inverted nonce predicate in front of an attacker-controlled file-read argument) are latent
+  code, not attack surface. Trace the loading chain before dynamic testing, and confirm any dead-code
+  conclusion with a live refusal at the actor tier plus a database or filesystem absence check - reading
+  alone is not the control.
