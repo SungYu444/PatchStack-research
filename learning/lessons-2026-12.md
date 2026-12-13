@@ -313,7 +313,7 @@ matrix that skipped these steps.
 
 ## 2026-12-11 — Debug-module exposure decided by default-state evidence (class-level)
 A debug surface shaped as an ungated session flag plus a gated renderer/dump reads as exposure only
-when the gate is an administrator-set option that ships OFF and the vendor's
+when the gate fails open. When the gate is an administrator-set option that ships OFF and the vendor's
 own comment names the guest-debug intent, the anonymous probe at default state (option absent, request
 refused) decides the class before any debug-on testing: record the default-state evidence first, then
 treat the debug-on state as an administrator-configured precondition, not a vulnerability path.
