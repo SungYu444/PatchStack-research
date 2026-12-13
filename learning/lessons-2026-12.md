@@ -180,7 +180,7 @@ no vulnerability details — these transfer to any plugin audit.
   read the 401/403 differential before ranking any actor tier.
 - An output filter that replaces a core-built link with a raw helper's return can look like an escaping regression and still be a no-op: core may already interpolate the same raw value at the same sink slot, with the underlying field tag-stripped at save. Compare the plugin's output with what core would have emitted at that sink before crediting a delta - and a filter-only plugin (no endpoint, no storage, hooks that only remove or re-render output) can be closed on a full source read plus that core-sink comparison alone.
 - A residual authorization gap left open by a vendor's security sweep is placed, not guessed: download the ADJACENT official archive versions around each security release and diff them - what the fix actually added (a nopriv registration removed, a cap gate added to a bulk path) decides whether your residual is the same advisory re-reported (duplicate, reject) or a shape the fix never touched. The diff is also the honest disproof for a "the fix missed it" claim.
-- A per-post nonce is itself a per-post authorization: when a handler's only object-level check is a nonce minted per object ID, the reachable actor for any object is the minimum role that can see a PRINT of that object's link - admin list tables scope rows to the actor's own posts for roles without the edit-others capability, so the missing edit-capability check on the original object can be unreachable in every stock configuration. Rank that residual ineligible with the print-site enumeration on record instead of calling it an authorization bypass.
+- A per-post nonce is itself a per-post authorization: when *** handler's only object-level check is a nonce minted per object ID, the reachable actor for any object is the minimum role that can see a PRINT of that object's link - admin list tables scope rows to the actor's own posts for roles without the edit-others capability, so the missing edit-capability check on the original object can be unreachable in every stock configuration. Rank that residual ineligible with the print-site enumeration on record instead of calling it an authorization bypass.
 - Ledger Lead cells must not open with classifier words either: "Hidden", "Missing" and other lead phrases read as status vocabulary and turn the row into a ghost unclassified entry even when the Status cell is well-formed. Start every Lead with a neutral noun (the object or the mechanism) and keep the verdict word only in the Status cell.
 - A candidate whose changelog head says "Security:" inside the cooling window is rejected on the head line alone, but the honest record needs the diff: pull the ADJACENT official archive versions and diff them to see the sweep's actual scope - the diff proves whether the release was a broad sweep (whole class closed, lane race) or a one-line fix, and protects a feature release carrying a small security note from a false-alarm rejection.
 - The register classifier has no keyword for a not-pursued decision: a ledger row decided as out-of-scope reads UNCLASSIFIED (read-by-hand) from its text alone, whatever the Status cell says. Record such rows in the ledger-overrides file (state, reason, decided-by) and re-run the register, then verify every row's generated state - an override that matches no row is warned, not fatal.
@@ -512,3 +512,13 @@ against the fixture read like a clean refusal and the negative results were prod
 that never existed. Register fixture abilities from a mu-plugin hooked on wp_abilities_api_init,
 and confirm the registry contents with a live census before trusting any refusal matrix, exposure
 list or role matrix built against them.
+
+### 2026-12-13 — F-91 (ability-registering-plugin pass)
+- Two callback classes sharing a method name make the guard-order census resolve the wrong
+  defining file; the "NO GATE" flag then points at code that is not the hook's handler. Read
+  the registration site, identify the bound instance, read that handler.
+- In the Abilities API REST run route, input validation runs BEFORE the permission callback:
+  a 400 "invalid input" response proves nothing about the gate. Feed the run route a valid
+  typed input (an actual array for GET, JSON body for POST) before reading the refusal code.
+- `mcp.public => true` in ability meta advertises the ability over MCP transports but does
+  not relax its permission callback - confirmed fail-closed live in a second plugin.
