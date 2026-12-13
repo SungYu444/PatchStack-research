@@ -463,3 +463,8 @@ The standing rule mitigates egress before activating a plugin with vendor teleme
   (PHP 8 warning, not a fatal) is NOT an availability finding when display_errors is off.
 - register_post_type public=false with show_in_rest=true is a public read route for collection and single items
   (check_is_post_type_allowed passes on show_in_rest alone) — inventory tools that key on `public` alone miss it.
+## Added 2026-12-13
+
+- A harness that dies before its first verdict line is a void run: exit 1 with only a traceback reads like a completed clean sweep, and recording "no flags" from it is an invented negative. Require at least one emitted verdict marker before trusting any instrument output, fall back to the manual per-handler census, and disclose the crash in the closing record as the reason the manual result stands in.
+
+- An OAuth dynamic-client-registration surface with an opt-in approval toggle is not a defect by itself: the consent screen, PKCE and redirect binding are the designed controls, and a victim clicking Approve on the designed screen is a social-engineering class, not a code flaw. Record the default-off approval toggle as a hardening note instead of a hypothesis hit.
