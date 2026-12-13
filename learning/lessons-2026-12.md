@@ -490,3 +490,9 @@ A route whose permission callback is a coarse capability next to a handler that 
 
 ## F-85 (2026-12-13, class-level) - a shipped archive can be missing the assets its own gate depends on
 A plugin's admin screens returned 500s because the distributed archive lacked the compiled asset manifest its enqueue code requires - and that same function was the only place the plugin issued the session token its AJAX handlers check, so the entire handler surface refused every actor. Two general rules: (1) before ranking in-handler capability checks as the effective gate, verify the shipped archive can actually render the page that issues the token - a broken UI can silently close a security surface, and a functional defect found this way is recorded as a functional note, never as a vulnerability; (2) a handler whose checks sit inside an input-isset branch answers with the handler's own error message before any gate when the input is absent - read what an empty-input request returns before recording an action as refused in a census.
+
+## F-87 (2026-12-13, class-level) - status-cell heuristic hijack
+A ledger row classified UNCLASSIFIED although its validity cell was clean - the status-cell heuristic scans cells in order and picks the first short cell starting with a status word; a supporting-evidence cell beginning with a common verdict-shaped word won over the real status cell. Fix: read status_raw for the misclassified row, reword the hijacking cell so it neither starts with a status word nor is short enough to match, then re-verify row count and per-row states.
+
+## F-88 (2026-12-13, class-level) - eval-file argv
+A lab fixture passed arguments via argv and silently operated on ID 0 - negative results read like "post not found" and a control seemed to fail. wp eval-file exposes arguments as the $args array, not $argv; probe the plumbing with one echo of the received argument before trusting any negative result.
