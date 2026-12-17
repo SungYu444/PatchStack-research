@@ -541,13 +541,17 @@ list or role matrix built against them.
 - A nonce minted to every visitor (wp_localize_script on a front-end-everyone enqueue)
   cannot gate anything against any visitor - treat all checks built on it as decorative
   and grade the boundary by the handler's own checks.
-## 2026-12-17 (class-level): a feed-supplied changelog head can truncate before the security wording
-- A cooling filter is only as good as the text it searches. When a discovery feed supplies a
-  truncated changelog head and the vendor buries that day's security sweep below feature
-  entries, the row passes the filter at draw time and only the decision-time full-changelog
-  search catches it. Run security-word filters over the FULL changelog text at draw time,
-  and have the draw report per-row whether the searched text was truncated - the
-  decision-time re-check is the backstop, not the primary control.
-- When an advisory database's control lookup fails mid-batch, every subsequent 404 from that
-  site is unverified: record "unverified", never "never in the database", and stop fetching
-  until a fresh control answers.
+
+## 2026-12-17 (compressx, class-level)
+- A central AJAX guard whose per-handler role parameter is only forwarded to a filter
+  makes every named per-feature role decorative: the effective gate is the guard's
+  default check (manage_options), so per-feature role keys may never be read as
+  narrower authorization. Read the guard's default branch first; a feature-key gate
+  exists only where an installed filter consumes the key. This shape fails closed -
+  the inverse (a filter-widened default, or role keys checked without a default
+  administrator branch) is where role-widening defects hide.
+- An entry-point coverage script must tolerate every registration shape before its
+  "0 ungated handlers" is trusted: array( $this, ... ), [ $this, ... ],
+  [ __CLASS__, ... ], and trailing priority/args (add_action(..., callback, 20)).
+  One missed shape hid the only ungated handler on the first pass; the cross-check
+  that caught it was the census count (76) against the script count (72).
