@@ -573,3 +573,15 @@ list or role matrix built against them.
 - A plugin metadata API response can omit a field (e.g. the active-install count) without any
   request flag causing it. A prior pass's value is a claim, not a measurement: carry it in the
   record labelled as prior-value and re-verify before any write-up that depends on the number.
+
+## Client-side DOM-copy sinks (2026-12-17, class-level)
+- A client-side library that copies an ALREADY-RENDERED DOM node into new markup (a lightbox
+  overlay, a preview pane) adds no capability: the node is live in the same document, same origin,
+  and its content is governed by the write site (save-time filtering), not by the copy. Before
+  calling an `innerHTML = node.innerHTML` shape a stored-XSS sink, ask what could be inert in place
+  yet active on copy within one document — for save-time-filtered content the answer is almost
+  always nothing; record the sink as hardening context, not a finding.
+- A plugin whose only extension points are developer-side `apply_filters` calls with hardcoded
+  defaults has no user-reachable input path even when those values are interpolated unescaped into
+  inline JavaScript; record it as a lineage watch-item (the injection path would live in whichever
+  OTHER plugin wires request data into the filter), never as a finding against the target itself.
