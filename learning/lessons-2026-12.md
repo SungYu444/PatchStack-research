@@ -612,3 +612,4 @@ list or role matrix built against them.
   (wp_localize_script objects nest): parse the whole var block, then read the nonce field. An
   empty nonce reads as "-1" — identical to a tampered-nonce refusal — and silently turns the
   battery into a no-op run; discard the whole run, fix the instrument, re-run.
+- A 'drag and drop builder API' in a plugin description can resolve to a nonce-gated save_post metabox chain rather than a reachable AJAX surface: before spending a lab cycle, resolve who can mint the nonce - the CPT's capability_type decides the writer tier, and a nonce that exists only on an Editor-tier edit screen needs no capability check inside the save handler.
