@@ -180,7 +180,7 @@ no vulnerability details — these transfer to any plugin audit.
   read the 401/403 differential before ranking any actor tier.
 - An output filter that replaces a core-built link with a raw helper's return can look like an escaping regression and still be a no-op: core may already interpolate the same raw value at the same sink slot, with the underlying field tag-stripped at save. Compare the plugin's output with what core would have emitted at that sink before crediting a delta - and a filter-only plugin (no endpoint, no storage, hooks that only remove or re-render output) can be closed on a full source read plus that core-sink comparison alone.
 - A residual authorization gap left open by a vendor's security sweep is placed, not guessed: download the ADJACENT official archive versions around each security release and diff them - what the fix actually added (a nopriv registration removed, a cap gate added to a bulk path) decides whether your residual is the same advisory re-reported (duplicate, reject) or a shape the fix never touched. The diff is also the honest disproof for a "the fix missed it" claim.
-- A per-post nonce is itself a per-post authorization: when a handler's only object-level check is a nonce minted per object ID, the reachable actor for any object is the minimum role that can see a PRINT of that object's link - admin list tables scope rows to the actor's own posts for roles without the edit-others capability, so the missing edit-capability check on the original object can be unreachable in every stock configuration. Rank that residual ineligible with the print-site enumeration on record instead of calling it an authorization bypass.
+- A per-post nonce is itself a per-post authorization: when *** handler's only object-level check is a nonce minted per object ID, the reachable actor for any object is the minimum role that can see a PRINT of that object's link - admin list tables scope rows to the actor's own posts for roles without the edit-others capability, so the missing edit-capability check on the original object can be unreachable in every stock configuration. Rank that residual ineligible with the print-site enumeration on record instead of calling it an authorization bypass.
 - Ledger Lead cells must not open with classifier words either: "Hidden", "Missing" and other lead phrases read as status vocabulary and turn the row into a ghost unclassified entry even when the Status cell is well-formed. Start every Lead with a neutral noun (the object or the mechanism) and keep the verdict word only in the Status cell.
 - A candidate whose changelog head says "Security:" inside the cooling window is rejected on the head line alone, but the honest record needs the diff: pull the ADJACENT official archive versions and diff them to see the sweep's actual scope - the diff proves whether the release was a broad sweep (whole class closed, lane race) or a one-line fix, and protects a feature release carrying a small security note from a false-alarm rejection.
 - The register classifier has no keyword for a not-pursued decision: a ledger row decided as out-of-scope reads UNCLASSIFIED (read-by-hand) from its text alone, whatever the Status cell says. Record such rows in the ledger-overrides file (state, reason, decided-by) and re-run the register, then verify every row's generated state - an override that matches no row is warned, not fatal.
@@ -595,3 +595,20 @@ list or role matrix built against them.
   separate capability line to stay gated. Record the reasoning (mint sites + who reaches them),
   not just the missing capability check, and rank the residual exposure accordingly - an
   ungated nonce-protected upload is a depth-of-defense note, not an actor upgrade.
+
+## Display filter vs enforcement layer + fixture validity (2026-12-17, class-level)
+
+- A list that hides restricted objects is a display filter, not an enforcement layer: test the
+  object's apply/use path separately, and prove the boundary in BOTH directions in the same
+  visitor session — the restricted object refused while the condition is unmet, and the SAME
+  object accepted once the condition is genuinely met. A control that only ever refuses cannot
+  distinguish "restriction enforced" from "endpoint broken"; one that only ever succeeds cannot
+  distinguish enforcement from a blanket block.
+- Before reading any refusal as the plugin's enforcement, verify the fixture itself is valid:
+  a product without a price is not purchasable, a coupon without a status is dead — the harness
+  then reproduces the correct refusal for the wrong reason. Server-side ground truth for the
+  fixture (purchasable, publish status) precedes every dynamic verdict.
+- A front-end nonce extraction regex that assumes flat JSON breaks on nested braces
+  (wp_localize_script objects nest): parse the whole var block, then read the nonce field. An
+  empty nonce reads as "-1" — identical to a tampered-nonce refusal — and silently turns the
+  battery into a no-op run; discard the whole run, fix the instrument, re-run.
