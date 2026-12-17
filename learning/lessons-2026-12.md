@@ -595,3 +595,20 @@ list or role matrix built against them.
   separate capability line to stay gated. Record the reasoning (mint sites + who reaches them),
   not just the missing capability check, and rank the residual exposure accordingly - an
   ungated nonce-protected upload is a depth-of-defense note, not an actor upgrade.
+
+## Display filter vs enforcement layer + fixture validity (2026-12-17, class-level)
+
+- A list that hides restricted objects is a display filter, not an enforcement layer: test the
+  object's apply/use path separately, and prove the boundary in BOTH directions in the same
+  visitor session — the restricted object refused while the condition is unmet, and the SAME
+  object accepted once the condition is genuinely met. A control that only ever refuses cannot
+  distinguish "restriction enforced" from "endpoint broken"; one that only ever succeeds cannot
+  distinguish enforcement from a blanket block.
+- Before reading any refusal as the plugin's enforcement, verify the fixture itself is valid:
+  a product without a price is not purchasable, a coupon without a status is dead — the harness
+  then reproduces the correct refusal for the wrong reason. Server-side ground truth for the
+  fixture (purchasable, publish status) precedes every dynamic verdict.
+- A front-end nonce extraction regex that assumes flat JSON breaks on nested braces
+  (wp_localize_script objects nest): parse the whole var block, then read the nonce field. An
+  empty nonce reads as "-1" — identical to a tampered-nonce refusal — and silently turns the
+  battery into a no-op run; discard the whole run, fix the instrument, re-run.
