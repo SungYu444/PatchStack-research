@@ -613,3 +613,14 @@ list or role matrix built against them.
   empty nonce reads as "-1" — identical to a tampered-nonce refusal — and silently turns the
   battery into a no-op run; discard the whole run, fix the instrument, re-run.
 - A 'drag and drop builder API' in a plugin description can resolve to a nonce-gated save_post metabox chain rather than a reachable AJAX surface: before spending a lab cycle, resolve who can mint the nonce - the CPT's capability_type decides the writer tier, and a nonce that exists only on an Editor-tier edit screen needs no capability check inside the save handler.
+## 2026-12-17 (T214, class-level)
+- A vendor site can start 302-redirecting a known database page to a plain-http URL; a fetch
+  wrapper pinned to https by policy refuses the redirect and the failure reads as a lookup
+  refusal or a site block. Read the redirect target first, then fetch the destination directly
+  over https and re-run the control on the NEW page format before trusting any 404 verdict.
+- A register/ledger builder that picks the "status" cell by scanning columns left-to-right can
+  grade the validation-plan or prerequisites cell instead of the verdict: a plan cell beginning
+  with a status word ("Closed statically...", bare "None") wins, and a verdict cell longer than
+  the builder's per-cell cap is skipped, so a REJECTED row can be recorded REPRODUCED. Diff the
+  per-row (id, state) list after every ledger edit, keep verdict cells under the cap, start the
+  other cells with non-status words, and never leave a bare "None" in a scanned column.
