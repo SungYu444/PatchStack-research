@@ -585,3 +585,13 @@ list or role matrix built against them.
   defaults has no user-reachable input path even when those values are interpolated unescaped into
   inline JavaScript; record it as a lineage watch-item (the injection path would live in whichever
   OTHER plugin wires request data into the filter), never as a finding against the target itself.
+
+## Nonce-mint-site census (2026-12-17, class-level)
+- A privileged AJAX handler gated by a nonce but with no capability check is only as strong as
+  the set of screens that MINT that nonce. Before ranking it Subscriber-reachable, enumerate
+  every wp_create_nonce call site for the action string and read who can load each screen: a
+  nonce minted only inside a metabox on a custom-post-type edit screen whose capability map
+  requires an editor-level cap is editor-reachable by construction, and the handler needs no
+  separate capability line to stay gated. Record the reasoning (mint sites + who reaches them),
+  not just the missing capability check, and rank the residual exposure accordingly - an
+  ungated nonce-protected upload is a depth-of-defense note, not an actor upgrade.
