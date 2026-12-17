@@ -562,3 +562,14 @@ list or role matrix built against them.
   handler logic built from request data (status lists, post types, search terms) -
   the fallback then becomes privilege-tier enumeration with no credential at all.
   Read what the failure branch DOES, not just whether a check exists at the top.
+
+## 2026-12-17 (lab-environment, class-level)
+- A sandbox /tmp on a small tmpfs (512 MiB) accumulates pass debris (old target archives,
+  discovery JSONs, extracted trees) until wp-cli's core extraction fails with errno=28
+  "No space left on device" while the real disk still has gigabytes free. The truncated
+  install (core tree stops at a few hundred fewer files than expected) reads like a broken
+  archive or lab. Before any install, and at cycle start, sweep /tmp of scratch from earlier
+  passes; diagnose errno=28 by checking tmpfs usage first, not the disk.
+- A plugin metadata API response can omit a field (e.g. the active-install count) without any
+  request flag causing it. A prior pass's value is a claim, not a measurement: carry it in the
+  record labelled as prior-value and re-verify before any write-up that depends on the number.
