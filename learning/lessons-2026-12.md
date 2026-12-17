@@ -541,3 +541,17 @@ list or role matrix built against them.
 - A nonce minted to every visitor (wp_localize_script on a front-end-everyone enqueue)
   cannot gate anything against any visitor - treat all checks built on it as decorative
   and grade the boundary by the handler's own checks.
+
+## 2026-12-17 (compressx, class-level)
+- A central AJAX guard whose per-handler role parameter is only forwarded to a filter
+  makes every named per-feature role decorative: the effective gate is the guard's
+  default check (manage_options), so per-feature role keys may never be read as
+  narrower authorization. Read the guard's default branch first; a feature-key gate
+  exists only where an installed filter consumes the key. This shape fails closed -
+  the inverse (a filter-widened default, or role keys checked without a default
+  administrator branch) is where role-widening defects hide.
+- An entry-point coverage script must tolerate every registration shape before its
+  "0 ungated handlers" is trusted: array( $this, ... ), [ $this, ... ],
+  [ __CLASS__, ... ], and trailing priority/args (add_action(..., callback, 20)).
+  One missed shape hid the only ungated handler on the first pass; the cross-check
+  that caught it was the census count (76) against the script count (72).
