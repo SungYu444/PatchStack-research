@@ -170,4 +170,4 @@ As of 2026-12-17T08:45Z: 209 closed target cycles, 2 reopened (review pending, d
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
 but was not submitted under the bug-bounty program's current rules (kept local); all
-finding content stays out of this repository.
+finding content stays out of this repository.| CompressX - AVIF & WebP Converter (compressx) 0.9.40 | closed — no eligible finding (closed 2026-12-17; never-audited lane, ~40k installs, never in the Patchstack database (verified 404 after a passing control), ~70d release quiet; static triage quick-close - central ajax guard is nonce + manage_options with the per-handler role keys inert (filter input only, fails closed), 75/76 handlers gated, one ungated handler writes an admin-notice boolean (integrity-only hardening note), zero unauthenticated surface (no nopriv, REST, admin_post, shortcode; front-end filters read no superglobals), media-replace upload policy and log filename params administrator-only vendor notes; no lab install, details local-only) |
