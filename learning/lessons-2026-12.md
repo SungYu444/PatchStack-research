@@ -624,3 +624,15 @@ list or role matrix built against them.
   the builder's per-cell cap is skipped, so a REJECTED row can be recorded REPRODUCED. Diff the
   per-row (id, state) list after every ledger edit, keep verdict cells under the cap, start the
   other cells with non-status words, and never leave a bare "None" in a scanned column.
+## 2026-12-17 (T215, class-level)
+- An unescaped concatenation of author-controlled values into a block renderer's class/style
+  attributes is not automatically injectable: the core wrapper-attributes helper esc_attr's
+  every merged value and filters style values through the safe-CSS list before output. Verify
+  the escape chain at the OUTPUT helper, not at the plugin source, before writing the
+  hypothesis - and confirm the kill by rendering both a low-role-stored and an admin-stored
+  payload and reading the actual attribute bytes.
+- A save-path control that rewrites raw quotes inside block-comment attribute JSON to unicode
+  escapes does NOT stop the payload (the escapes decode back at parse); the harness trap is the
+  fixture: passing unslashed content to the post-insertion call silently strips backslash
+  escapes and masquerades as "the payload was stripped on save". Slash the fixture content,
+  discard the wrong run's conclusion, and re-run from scratch.
