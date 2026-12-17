@@ -180,7 +180,7 @@ no vulnerability details — these transfer to any plugin audit.
   read the 401/403 differential before ranking any actor tier.
 - An output filter that replaces a core-built link with a raw helper's return can look like an escaping regression and still be a no-op: core may already interpolate the same raw value at the same sink slot, with the underlying field tag-stripped at save. Compare the plugin's output with what core would have emitted at that sink before crediting a delta - and a filter-only plugin (no endpoint, no storage, hooks that only remove or re-render output) can be closed on a full source read plus that core-sink comparison alone.
 - A residual authorization gap left open by a vendor's security sweep is placed, not guessed: download the ADJACENT official archive versions around each security release and diff them - what the fix actually added (a nopriv registration removed, a cap gate added to a bulk path) decides whether your residual is the same advisory re-reported (duplicate, reject) or a shape the fix never touched. The diff is also the honest disproof for a "the fix missed it" claim.
-- A per-post nonce is itself a per-post authorization: when a handler's only object-level check is a nonce minted per object ID, the reachable actor for any object is the minimum role that can see a PRINT of that object's link - admin list tables scope rows to the actor's own posts for roles without the edit-others capability, so the missing edit-capability check on the original object can be unreachable in every stock configuration. Rank that residual ineligible with the print-site enumeration on record instead of calling it an authorization bypass.
+- A per-post nonce is itself a per-post authorization: when *** handler's only object-level check is a nonce minted per object ID, the reachable actor for any object is the minimum role that can see a PRINT of that object's link - admin list tables scope rows to the actor's own posts for roles without the edit-others capability, so the missing edit-capability check on the original object can be unreachable in every stock configuration. Rank that residual ineligible with the print-site enumeration on record instead of calling it an authorization bypass.
 - Ledger Lead cells must not open with classifier words either: "Hidden", "Missing" and other lead phrases read as status vocabulary and turn the row into a ghost unclassified entry even when the Status cell is well-formed. Start every Lead with a neutral noun (the object or the mechanism) and keep the verdict word only in the Status cell.
 - A candidate whose changelog head says "Security:" inside the cooling window is rejected on the head line alone, but the honest record needs the diff: pull the ADJACENT official archive versions and diff them to see the sweep's actual scope - the diff proves whether the release was a broad sweep (whole class closed, lane race) or a one-line fix, and protects a feature release carrying a small security note from a false-alarm rejection.
 - The register classifier has no keyword for a not-pursued decision: a ledger row decided as out-of-scope reads UNCLASSIFIED (read-by-hand) from its text alone, whatever the Status cell says. Record such rows in the ledger-overrides file (state, reason, decided-by) and re-run the register, then verify every row's generated state - an override that matches no row is warned, not fatal.
@@ -522,3 +522,22 @@ list or role matrix built against them.
   typed input (an actual array for GET, JSON body for POST) before reading the refusal code.
 - `mcp.public => true` in ability meta advertises the ability over MCP transports but does
   not relax its permission callback - confirmed fail-closed live in a second plugin.
+
+## 2026-12-17 (pw-woocommerce-gift-cards): nonce-mint-site census
+- For nonce-only admin AJAX handlers, the gate question is not "is there a capability check"
+  but "who can mint the nonce". Enumerate every wp_create_nonce site for each action name
+  before ranking: when all mint sites live on pages a low role cannot load, the missing
+  capability check is defense-in-depth, not a vulnerability - record a hardening note keyed
+  to the mint sites (any future localization of those nonces into a lower-privilege page
+  opens the whole surface). Pair with the anonymous dynamic refusal as the second half of
+  the evidence.
+
+## 2026-12-17 (wpb-popup-for-contact-form-7, class-level)
+- A nonce check commented out "for caching" (a vendor-removed gate) usually signals a
+  deliberately unauthenticated endpoint, not a missing check: audit what survives between
+  the request and the side effect instead of reporting the absent nonce. When the surviving
+  path only renders a public-by-design object (form markup), the surface is disclosure-class
+  and closes at triage without a lab install.
+- A nonce minted to every visitor (wp_localize_script on a front-end-everyone enqueue)
+  cannot gate anything against any visitor - treat all checks built on it as decorative
+  and grade the boundary by the handler's own checks.
