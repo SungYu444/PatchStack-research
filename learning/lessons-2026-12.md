@@ -522,3 +522,22 @@ list or role matrix built against them.
   typed input (an actual array for GET, JSON body for POST) before reading the refusal code.
 - `mcp.public => true` in ability meta advertises the ability over MCP transports but does
   not relax its permission callback - confirmed fail-closed live in a second plugin.
+
+## 2026-12-17 (pw-woocommerce-gift-cards): nonce-mint-site census
+- For nonce-only admin AJAX handlers, the gate question is not "is there a capability check"
+  but "who can mint the nonce". Enumerate every wp_create_nonce site for each action name
+  before ranking: when all mint sites live on pages a low role cannot load, the missing
+  capability check is defense-in-depth, not a vulnerability - record a hardening note keyed
+  to the mint sites (any future localization of those nonces into a lower-privilege page
+  opens the whole surface). Pair with the anonymous dynamic refusal as the second half of
+  the evidence.
+
+## 2026-12-17 (wpb-popup-for-contact-form-7, class-level)
+- A nonce check commented out "for caching" (a vendor-removed gate) usually signals a
+  deliberately unauthenticated endpoint, not a missing check: audit what survives between
+  the request and the side effect instead of reporting the absent nonce. When the surviving
+  path only renders a public-by-design object (form markup), the surface is disclosure-class
+  and closes at triage without a lab install.
+- A nonce minted to every visitor (wp_localize_script on a front-end-everyone enqueue)
+  cannot gate anything against any visitor - treat all checks built on it as decorative
+  and grade the boundary by the handler's own checks.
