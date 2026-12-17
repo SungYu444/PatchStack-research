@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-14T03:52Z: 148 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending). Two reproduced findings pending independent review (details local-only).
+As of 2026-12-17T08:45Z: 209 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending). Two reproduced findings pending independent review (details local-only).
 
 | Target | Status |
 |---|---|
@@ -164,6 +164,8 @@ As of 2026-12-14T03:52Z: 148 closed target cycles, 2 reopened (review pending, d
 | Cyrlitera - Cyrillic/Georgian Transliteration (cyrlitera) 1.3.11 | closed — no eligible finding (closed 2026-12-17; never-audited lane, 40k installs; quick-negative - six hypotheses rejected, five code-derived with live confirmation of the anonymous surface, one design note; worker-grade pending parent re-verification, details local-only) |
 | Gutenslider - Image & Video Slider Block (gutenslider) 7.3.9 | closed — no eligible finding (closed 2026-12-17; never-audited lane, 10k installs, no VDP, 3 lifetime advisories newest 1246d cooled; full own-code read; worker-grade pending parent re-verification, details local-only) |
 | CodeKit - Custom Codes Editor (custom-codes) 3.0.1 | closed — no eligible finding (closed 2026-12-17; ~7k installs, no VDP; one code-derived functional defect recorded ineligible (administrator-only actor); anonymous surface empty live; worker-grade pending parent re-verification, details local-only) |
+| Enable Virtual Card Upload - Vcard,Vcf (enable-virtual-card-upload-vcardvcf) 2.3.1 | closed — no eligible finding (closed 2026-12-17; never-audited lane, 7k installs, no VDP, zero lifetime advisories (payload-verified); tiny-plugin static quick-close at triage — single 106-line file, zero entry points of any kind, upload_mimes widening does not lift the core upload_files actor gate, real-MIME override extension ceiling holds at vcf/vcard; the caller-whitelist-ignoring override recorded as a hardening note (dependent precondition); no lab install, details local-only) |
+
 
 Status key: "no reportable/eligible finding" = cycle completed with nothing to report;
 "finding(s) reviewed; not submitted" = a finding was validated in the lab and reviewed,
