@@ -555,3 +555,10 @@ list or role matrix built against them.
   [ __CLASS__, ... ], and trailing priority/args (add_action(..., callback, 20)).
   One missed shape hid the only ungated handler on the first pass; the cross-check
   that caught it was the census count (76) against the script count (72).
+
+- A nonce check whose failure branch only prints an error and falls through (no
+  return/exit after the check) is decoration, not a gate: the handler stays fully
+  reachable without any nonce. The dangerous pairing is a fall-through check with
+  handler logic built from request data (status lists, post types, search terms) -
+  the fallback then becomes privilege-tier enumeration with no credential at all.
+  Read what the failure branch DOES, not just whether a check exists at the top.
