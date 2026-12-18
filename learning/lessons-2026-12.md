@@ -688,3 +688,20 @@ list or role matrix built against them.
   when the whole downstream render is escaped, an access-control lead collapses to integrity-only
   and dies at the eligibility gate instead of costing a reproduction. The census that finds the
   lead and the escape trace that kills it are both one file read each — do the second first.
+
+## Update 2026-12-18 (T219 cycle, class-level)
+- An AJAX bundle carrying a silent-plugin-upgrader copy reads high-value at first sight (arbitrary
+  package to download_url, activate_plugins from a POST field); the census kills it in one read:
+  nonce-FIRST registration + install_plugins/activate_plugins + file-mod-allowed makes the whole
+  bundle administrator-equivalent. Run the census before spending any thought on the sink.
+- A front-end redirect hook on init is a pointer to the rule engine, not a reachable sink: when the
+  redirect TARGET is admin-configured and every request-supplied candidate passes
+  wp_validate_redirect, the actor below administrator cannot move it. The one raw path in the same
+  class sat behind a default-off administrator setting - the precondition clause closes it before a
+  lab cycle.
+- Verify the ACTUAL constant-derived table name (not the plausible slug) before reading an empty
+  query as "activation failed": a wrong LIKE pattern in SHOW TABLES reads exactly like a missing
+  table. One wp eval of the constant settles it.
+- WP-CLI 3.x user rows can carry roles as a string or null; a role-simulation loop that
+  implode()s roles must tolerate both or it dies mid-loop after printing the rows that matter -
+  the error is the loop's, not the plugin's, and the printed rows still stand.
