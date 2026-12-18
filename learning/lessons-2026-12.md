@@ -720,3 +720,29 @@ list or role matrix built against them.
 - This WP-CLI build rejects `--skip-update-check` on several subcommands (unknown parameter):
   when a determinism MU-plugin already blocks update pings, drop the flag instead of hunting
   per-command support; a parameter error aborts the whole script mid-sequence.
+
+## Update 2026-12-18 (T221 cycle, class-level)
+
+**Self-minted nonces are not a gate — test the capability layer with the nonce PASSES.**
+When an AJAX handler's nonce action is a fixed string known from source, any logged-in user
+can mint a VALID nonce for it in WP-CLI (`wp_set_current_user(low_role); wp_create_nonce(action)`).
+That converts the test from "does the nonce refuse" (it always does for a forged token) into
+"does the capability gate catch the request with a VALID nonce" — the strongest dynamic shape
+for the write tier, because it exercises the actual gate that stands between a Subscriber and
+the side effect. Pair it with a before/after read of the exact option or meta row the handler
+would write; a refusal JSON plus an unchanged store is the full evidence pair. Harness note:
+handlers that read `$_POST` directly need `$_POST` populated too — a test script that fills
+only `$_REQUEST` silently starves every handler whose first `$_POST` read precedes its gate,
+and the resulting early exit reads like a gate verdict when it is actually a missing-argument
+failure. Fill both superglobals, and read the refusal's own message ("Invalid order." vs
+"Permission denied.") to know which check fired.
+
+**A vendor's own security sweep closes the tier it touched — rank the untouched siblings up.**
+This target's advisory history (three reflected-XSS advisories fixed in one 4.3.10 release)
+predicted exactly what was found: the option-write tier every advisory pointed at is uniformly
+nonce+capability gated with strict key allowlists, while residual weaknesses cluster in code
+the sweep never had a reason to visit — an unescaped render of an administrator-authored
+option, an unvalidated post-id in a high-priv handler, and a configuration-toggle delta on a
+mirrored core flow. When the changelog or advisory list names the swept class, read the
+handlers of that class FIRST as likely-closed, and spend the budget on registered-but-unswept
+surfaces (front-end mirrors of core flows, order/meta writers, render paths of stored values).
