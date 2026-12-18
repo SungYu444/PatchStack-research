@@ -652,3 +652,27 @@ list or role matrix built against them.
   argument error swallowed by the same capture); confirm active state with the runtime check
   (is_plugin_active eval) before any dynamic conclusion drawn from an endpoint that answers the
   anonymous and authenticated worlds identically.
+## Update 2026-12-18 (T217 cycle, class-level)
+
+- A site-wide guard hooked at a single request-lifecycle action is not site-wide. In WordPress,
+  `parse_request` does not fire for direct PHP entry points (admin-ajax.php, xmlrpc.php,
+  wp-cron.php), and the REST API dispatches through the SAME action via a core callback that is
+  registered before any plugin code loads - so at equal priority the API answers before the guard
+  runs. When a product's whole function is "hide/lock X", test X against every entry-point class
+  with canary content, not just the front door; gate each surface at its own authentication layer
+  (for REST, the `rest_authentication_errors` filter). A regression test for such a guard is a
+  matrix (front-end, REST rewrite and `?rest_route=` shapes, XML-RPC, admin-ajax), never a single
+  front-end request.
+- Measure what is actually exposed before ranking a gate bypass. Core's own authorization gates
+  usually still hold behind the bypassed layer: drafts answer 401, pending comments stay unlisted,
+  settings and user listings stay forbidden. If the only objects served were public anyway once
+  the window ends, the defect is real but its impact is a timing/integrity gap, and several
+  programs will classify it as general information disclosure - write that rejection vector down
+  at triage instead of discovering it in triage feedback.
+- Page caches bypass ANY PHP-layer guard: a "hidden" page can sit in a page cache from before the
+  guard was activated. Purge-on-state-change (as some plugins do on activation) narrows but does
+  not close this; note it as a residual in any guard analysis.
+- An activation hook that demands a plugins-screen nonce breaks every nonce-less activation path
+  (WP-CLI, core REST plugin activation, some bulk flows). This fails closed - a functional defect,
+  never report it as a vulnerability; work around it in the lab by toggling `active_plugins`
+  directly and disclose the workaround in the harness notes.
