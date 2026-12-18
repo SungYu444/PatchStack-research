@@ -705,3 +705,18 @@ list or role matrix built against them.
 - WP-CLI 3.x user rows can carry roles as a string or null; a role-simulation loop that
   implode()s roles must tolerate both or it dies mid-loop after printing the rows that matter -
   the error is the loop's, not the plugin's, and the printed rows still stand.
+
+## Update 2026-12-18 (T220 cycle)
+
+- A core hook signature recalled from memory is a hypothesis, not evidence: the generic
+  `edited_terms` hook was remembered as passing the taxonomy and would have produced a false
+  functional-defect note (a handler reading `$term_id` from it). The installed core's
+  `do_action` line plus one live dispatch settled it (term_id-first). Verify every hook
+  signature from the installed core source before writing a defect claim.
+- A GraphQL extension whose entire surface is field registration over public data (zero
+  update_option/meta/file/unserialize sinks anywhere in the tree) offers only a disclosure-class
+  surface: the write-sink grep at triage closes it without a lab install. One 10k-install
+  candidate died in minutes this way; the download + grep cost less than a map worker.
+- This WP-CLI build rejects `--skip-update-check` on several subcommands (unknown parameter):
+  when a determinism MU-plugin already blocks update pings, drop the flag instead of hunting
+  per-command support; a parameter error aborts the whole script mid-sequence.
