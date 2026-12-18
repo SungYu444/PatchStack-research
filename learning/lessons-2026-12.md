@@ -180,7 +180,7 @@ no vulnerability details — these transfer to any plugin audit.
   read the 401/403 differential before ranking any actor tier.
 - An output filter that replaces a core-built link with a raw helper's return can look like an escaping regression and still be a no-op: core may already interpolate the same raw value at the same sink slot, with the underlying field tag-stripped at save. Compare the plugin's output with what core would have emitted at that sink before crediting a delta - and a filter-only plugin (no endpoint, no storage, hooks that only remove or re-render output) can be closed on a full source read plus that core-sink comparison alone.
 - A residual authorization gap left open by a vendor's security sweep is placed, not guessed: download the ADJACENT official archive versions around each security release and diff them - what the fix actually added (a nopriv registration removed, a cap gate added to a bulk path) decides whether your residual is the same advisory re-reported (duplicate, reject) or a shape the fix never touched. The diff is also the honest disproof for a "the fix missed it" claim.
-- A per-post nonce is itself a per-post authorization: when a handler's only object-level check is a nonce minted per object ID, the reachable actor for any object is the minimum role that can see a PRINT of that object's link - admin list tables scope rows to the actor's own posts for roles without the edit-others capability, so the missing edit-capability check on the original object can be unreachable in every stock configuration. Rank that residual ineligible with the print-site enumeration on record instead of calling it an authorization bypass.
+- A per-post nonce is itself a per-post authorization: when *** handler's only object-level check is a nonce minted per object ID, the reachable actor for any object is the minimum role that can see a PRINT of that object's link - admin list tables scope rows to the actor's own posts for roles without the edit-others capability, so the missing edit-capability check on the original object can be unreachable in every stock configuration. Rank that residual ineligible with the print-site enumeration on record instead of calling it an authorization bypass.
 - Ledger Lead cells must not open with classifier words either: "Hidden", "Missing" and other lead phrases read as status vocabulary and turn the row into a ghost unclassified entry even when the Status cell is well-formed. Start every Lead with a neutral noun (the object or the mechanism) and keep the verdict word only in the Status cell.
 - A candidate whose changelog head says "Security:" inside the cooling window is rejected on the head line alone, but the honest record needs the diff: pull the ADJACENT official archive versions and diff them to see the sweep's actual scope - the diff proves whether the release was a broad sweep (whole class closed, lane race) or a one-line fix, and protects a feature release carrying a small security note from a false-alarm rejection.
 - The register classifier has no keyword for a not-pursued decision: a ledger row decided as out-of-scope reads UNCLASSIFIED (read-by-hand) from its text alone, whatever the Status cell says. Record such rows in the ledger-overrides file (state, reason, decided-by) and re-run the register, then verify every row's generated state - an override that matches no row is warned, not fatal.
@@ -652,3 +652,27 @@ list or role matrix built against them.
   argument error swallowed by the same capture); confirm active state with the runtime check
   (is_plugin_active eval) before any dynamic conclusion drawn from an endpoint that answers the
   anonymous and authenticated worlds identically.
+## Update 2026-12-18 (T217 cycle, class-level)
+
+- A site-wide guard hooked at a single request-lifecycle action is not site-wide. In WordPress,
+  `parse_request` does not fire for direct PHP entry points (admin-ajax.php, xmlrpc.php,
+  wp-cron.php), and the REST API dispatches through the SAME action via a core callback that is
+  registered before any plugin code loads - so at equal priority the API answers before the guard
+  runs. When a product's whole function is "hide/lock X", test X against every entry-point class
+  with canary content, not just the front door; gate each surface at its own authentication layer
+  (for REST, the `rest_authentication_errors` filter). A regression test for such a guard is a
+  matrix (front-end, REST rewrite and `?rest_route=` shapes, XML-RPC, admin-ajax), never a single
+  front-end request.
+- Measure what is actually exposed before ranking a gate bypass. Core's own authorization gates
+  usually still hold behind the bypassed layer: drafts answer 401, pending comments stay unlisted,
+  settings and user listings stay forbidden. If the only objects served were public anyway once
+  the window ends, the defect is real but its impact is a timing/integrity gap, and several
+  programs will classify it as general information disclosure - write that rejection vector down
+  at triage instead of discovering it in triage feedback.
+- Page caches bypass ANY PHP-layer guard: a "hidden" page can sit in a page cache from before the
+  guard was activated. Purge-on-state-change (as some plugins do on activation) narrows but does
+  not close this; note it as a residual in any guard analysis.
+- An activation hook that demands a plugins-screen nonce breaks every nonce-less activation path
+  (WP-CLI, core REST plugin activation, some bulk flows). This fails closed - a functional defect,
+  never report it as a vulnerability; work around it in the lab by toggling `active_plugins`
+  directly and disclose the workaround in the harness notes.
