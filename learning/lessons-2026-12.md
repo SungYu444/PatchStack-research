@@ -746,3 +746,12 @@ option, an unvalidated post-id in a high-priv handler, and a configuration-toggl
 mirrored core flow. When the changelog or advisory list names the swept class, read the
 handlers of that class FIRST as likely-closed, and spend the budget on registered-but-unswept
 surfaces (front-end mirrors of core flows, order/meta writers, render paths of stored values).
+
+## 2026-12-18 additions (T222 pass, class-level)
+
+| F | Lesson |
+|---|---|
+| F-99 | A metabox-minted AJAX nonce lowers the actor bar to ANY role that can load the editor page for that post type, even when the handler acts on arbitrary objects: `wp_nonce_field` in a `capability_type => 'post'` editor page is mintable by a Contributor (own draft), so a nonce-only AJAX handler that writes by request-supplied IDs/keys is Contributor-reachable despite looking admin-flavored. Before ranking a nonce-gated handler, find WHERE the nonce is minted and who can load that page — not merely whether the check exists. |
+| F-100 | The nonce FIELD name is the custom field name (`edit-<field>-nonce`), not the action name — scraping a minted nonce by guessing `edit-rating-nonce` from the AJAX verification parameter failed once (0 occurrences, request ran with the literal string, control and attack both read as refusals). Read the `wp_nonce_field( $action, $name )` call and build the field id from `$name`; a NOT-FOUND scrape must abort the attack, never send the marker string. |
+| F-101 | An int-coercion rewrite placed BEFORE an if/else (`if ($rating == 0) { $rating = 5; } if ($rating) update else delete`) makes the delete branch dead code: record it — a hypothesis that lists "write or delete" overclaims by one half. |
+| F-102 | On api.wordpress.org, adding ANY `request[...]` subkey beyond the minimum (including `request[per_page]`) switches query_plugins responses to a filtered field set with `active_installs` absent; plain slug-only `plugin_information` responses ALSO omit `active_installs`. The reliable shape is `plugin_information` with `request[fields][active_installs]=1` — which returns installs plus a small field set (fine for decision-time rechecks; fetch changelog separately when needed). An install-band filter silently keeping zero rows from a parsed 200 response is this trap, not a thin market. |
