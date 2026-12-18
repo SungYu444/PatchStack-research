@@ -598,7 +598,7 @@ list or role matrix built against them.
 
 ## Display filter vs enforcement layer + fixture validity (2026-12-17, class-level)
 
-- A list that hides restricted objects is a display layer, not an enforcement layer: test the
+- A list that hides restricted objects is a display filter, not an enforcement layer: test the
   object's apply/use path separately, and prove the boundary in BOTH directions in the same
   visitor session — the restricted object refused while the condition is unmet, and the SAME
   object accepted once the condition is genuinely met. A control that only ever refuses cannot
