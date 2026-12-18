@@ -636,3 +636,19 @@ list or role matrix built against them.
   fixture: passing unslashed content to the post-insertion call silently strips backslash
   escapes and masquerades as "the payload was stripped on save". Slash the fixture content,
   discard the wrong run's conclusion, and re-run from scratch.
+
+## Update 2026-12-18 (T216 cycle)
+
+- A handler that reads only the POST superglobal answers a GET-shaped probe with HTTP 200 and an
+  empty body while the registration is live and the handler ran; an empty 200 is NOT evidence the
+  handler is dead or unregistered. Send the request in the shape the code reads before concluding
+  anything about reachability.
+- A redirect-following login client can complete the login (302 plus auth cookies issued) yet carry
+  no valid session on the next request, so every "authenticated" row it produces is actually the
+  anonymous result. Verify authenticated state on a control endpoint that only works logged in
+  before recording any role matrix from such a client; prefer a two-step cookie-jar client that
+  takes the session cookie, posts credentials once, and never follows the redirect.
+- An activation step whose success line is read from a truncated log can be silently failed (an
+  argument error swallowed by the same capture); confirm active state with the runtime check
+  (is_plugin_active eval) before any dynamic conclusion drawn from an endpoint that answers the
+  anonymous and authenticated worlds identically.
