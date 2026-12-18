@@ -180,7 +180,7 @@ no vulnerability details — these transfer to any plugin audit.
   read the 401/403 differential before ranking any actor tier.
 - An output filter that replaces a core-built link with a raw helper's return can look like an escaping regression and still be a no-op: core may already interpolate the same raw value at the same sink slot, with the underlying field tag-stripped at save. Compare the plugin's output with what core would have emitted at that sink before crediting a delta - and a filter-only plugin (no endpoint, no storage, hooks that only remove or re-render output) can be closed on a full source read plus that core-sink comparison alone.
 - A residual authorization gap left open by a vendor's security sweep is placed, not guessed: download the ADJACENT official archive versions around each security release and diff them - what the fix actually added (a nopriv registration removed, a cap gate added to a bulk path) decides whether your residual is the same advisory re-reported (duplicate, reject) or a shape the fix never touched. The diff is also the honest disproof for a "the fix missed it" claim.
-- A per-post nonce is itself a per-post authorization: when a handler's only object-level check is a nonce minted per object ID, the reachable actor for any object is the minimum role that can see a PRINT of that object's link - admin list tables scope rows to the actor's own posts for roles without the edit-others capability, so the missing edit-capability check on the original object can be unreachable in every stock configuration. Rank that residual ineligible with the print-site enumeration on record instead of calling it an authorization bypass.
+- A per-post nonce is itself a per-post authorization: when *** handler's only object-level check is a nonce minted per object ID, the reachable actor for any object is the minimum role that can see a PRINT of that object's link - admin list tables scope rows to the actor's own posts for roles without the edit-others capability, so the missing edit-capability check on the original object can be unreachable in every stock configuration. Rank that residual ineligible with the print-site enumeration on record instead of calling it an authorization bypass.
 - Ledger Lead cells must not open with classifier words either: "Hidden", "Missing" and other lead phrases read as status vocabulary and turn the row into a ghost unclassified entry even when the Status cell is well-formed. Start every Lead with a neutral noun (the object or the mechanism) and keep the verdict word only in the Status cell.
 - A candidate whose changelog head says "Security:" inside the cooling window is rejected on the head line alone, but the honest record needs the diff: pull the ADJACENT official archive versions and diff them to see the sweep's actual scope - the diff proves whether the release was a broad sweep (whole class closed, lane race) or a one-line fix, and protects a feature release carrying a small security note from a false-alarm rejection.
 - The register classifier has no keyword for a not-pursued decision: a ledger row decided as out-of-scope reads UNCLASSIFIED (read-by-hand) from its text alone, whatever the Status cell says. Record such rows in the ledger-overrides file (state, reason, decided-by) and re-run the register, then verify every row's generated state - an override that matches no row is warned, not fatal.
@@ -636,3 +636,19 @@ list or role matrix built against them.
   fixture: passing unslashed content to the post-insertion call silently strips backslash
   escapes and masquerades as "the payload was stripped on save". Slash the fixture content,
   discard the wrong run's conclusion, and re-run from scratch.
+
+## Update 2026-12-18 (T216 cycle)
+
+- A handler that reads only the POST superglobal answers a GET-shaped probe with HTTP 200 and an
+  empty body while the registration is live and the handler ran; an empty 200 is NOT evidence the
+  handler is dead or unregistered. Send the request in the shape the code reads before concluding
+  anything about reachability.
+- A redirect-following login client can complete the login (302 plus auth cookies issued) yet carry
+  no valid session on the next request, so every "authenticated" row it produces is actually the
+  anonymous result. Verify authenticated state on a control endpoint that only works logged in
+  before recording any role matrix from such a client; prefer a two-step cookie-jar client that
+  takes the session cookie, posts credentials once, and never follows the redirect.
+- An activation step whose success line is read from a truncated log can be silently failed (an
+  argument error swallowed by the same capture); confirm active state with the runtime check
+  (is_plugin_active eval) before any dynamic conclusion drawn from an endpoint that answers the
+  anonymous and authenticated worlds identically.
