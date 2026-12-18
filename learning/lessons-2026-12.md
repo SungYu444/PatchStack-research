@@ -459,4 +459,336 @@ The standing rule mitigates egress before activating a plugin with vendor teleme
   markup reproduce the exposure but not the eligibility; record the sibling closure separately from the seed
   finding so the lane's real yield stays visible.
 - Shortcode render-block pattern: any code path that runs get_post(id) -> parse_blocks -> render_block without a
-  status/cap check turns ID-known unpublished content into anonymous full-content disc
+  status/cap check turns ID-known unpublished content into anonymous full-content disclosure; the null-id case
+  (PHP 8 warning, not a fatal) is NOT an availability finding when display_errors is off.
+- register_post_type public=false with show_in_rest=true is a public read route for collection and single items
+  (check_is_post_type_allowed passes on show_in_rest alone) — inventory tools that key on `public` alone miss it.
+## Added 2026-12-13
+
+- A harness that dies before its first verdict line is a void run: exit 1 with only a traceback reads like a completed clean sweep, and recording "no flags" from it is an invented negative. Require at least one emitted verdict marker before trusting any instrument output, fall back to the manual per-handler census, and disclose the crash in the closing record as the reason the manual result stands in.
+
+- An OAuth dynamic-client-registration surface with an opt-in approval toggle is not a defect by itself: the consent screen, PKCE and redirect binding are the designed controls, and a victim clicking Approve on the designed screen is a social-engineering class, not a code flaw. Record the default-off approval toggle as a hardening note instead of a hypothesis hit.
+## Added 2026-12-13 (second batch, worker-grade)
+
+- A fresh-install failure that blames the plugin can be disk exhaustion: a shared small tmpfill of scratch
+  from earlier passes leaves the core archive plus its extracted tree without headroom, and the extraction
+  dies mid-copy while the archive itself passes every integrity check. Check scratch-filesystem space and
+  prune stale artifacts before any core download or install, and set the diagnostic order to capacity first,
+  archive integrity second - a partial tree is a capacity signal, not a broken package.
+
+- A census counts registrations, not surfaces: hook registrations that live in a class which is never
+  required and never initialised do not exist at runtime, and the defects inside them (a gate-less form
+  handler, an inverted nonce predicate in front of an attacker-controlled file-read argument) are latent
+  code, not attack surface. Trace the loading chain before dynamic testing, and confirm any dead-code
+  conclusion with a live refusal at the actor tier plus a database or filesystem absence check - reading
+  alone is not the control.
+## F-81 extension (2026-12-13, class-level) - a second death mode before any verdict
+The invariants harness died differently this time: a PHP parse error inside its own embedded snippet on a newer PHP parser, again before any verdict line. The rule stands: a run with zero emitted verdict markers is a VOID RUN whatever the traceback says; fall back to the manual census and record the harness death honestly.
+
+## F-84 (2026-12-13, class-level) - a blanket route gate can hide the per-object filter that closes the class
+A route whose permission callback is a coarse capability next to a handler that maps arbitrary object IDs reads like an IDOR lead. Before spending a dynamic test, read the write function itself: if every incoming ID is filtered through the meta-capability check inside the creation routine, with the refused count returned to the caller, the route-level blanket gate is not the only gate and the lead dies at the statement read. Corollary: a write route gated by a view-named permission is style, not a boundary break, when the write path carries its own per-ID filter.
+
+## F-85 (2026-12-13, class-level) - a shipped archive can be missing the assets its own gate depends on
+A plugin's admin screens returned 500s because the distributed archive lacked the compiled asset manifest its enqueue code requires - and that same function was the only place the plugin issued the session token its AJAX handlers check, so the entire handler surface refused every actor. Two general rules: (1) before ranking in-handler capability checks as the effective gate, verify the shipped archive can actually render the page that issues the token - a broken UI can silently close a security surface, and a functional defect found this way is recorded as a functional note, never as a vulnerability; (2) a handler whose checks sit inside an input-isset branch answers with the handler's own error message before any gate when the input is absent - read what an empty-input request returns before recording an action as refused in a census.
+
+## F-87 (2026-12-13, class-level) - status-cell heuristic hijack
+A ledger row classified UNCLASSIFIED although its validity cell was clean - the status-cell heuristic scans cells in order and picks the first short cell starting with a status word; a supporting-evidence cell beginning with a common verdict-shaped word won over the real status cell. Fix: read status_raw for the misclassified row, reword the hijacking cell so it neither starts with a status word nor is short enough to match, then re-verify row count and per-row states.
+
+## F-88 (2026-12-13, class-level) - eval-file argv
+A lab fixture passed arguments via argv and silently operated on ID 0 - negative results read like "post not found" and a control seemed to fail. wp eval-file exposes arguments as the $args array, not $argv; probe the plumbing with one echo of the received argument before trusting any negative result.
+
+## F-89 (2026-12-13, class-level) - a Validity cell longer than 140 characters is invisible to the status picker
+A ledger row stayed UNCLASSIFIED although its Validity cell began with a clean status word: the
+status-cell picker skips any cell over 140 characters (its length guard), then falls back to the
+first cell anywhere in the row that is 60 characters or shorter - which can be an
+attacker-prerequisites, impact or eligibility cell with no status meaning. After every closure,
+re-read the UNCLASSIFIED count AND the per-row status_raw of new rows; keep the validity cell
+under 140 characters and move qualifiers into the lesson column.
+
+## F-90 (2026-12-13, class-level) - an abilities-API fixture must register inside the registration hook
+A lab fixture registered its throwaway test abilities at plugin-load time and the registry stayed
+empty: wp_register_ability only takes effect during the wp_abilities_api_init hook, so every probe
+against the fixture read like a clean refusal and the negative results were produced by abilities
+that never existed. Register fixture abilities from a mu-plugin hooked on wp_abilities_api_init,
+and confirm the registry contents with a live census before trusting any refusal matrix, exposure
+list or role matrix built against them.
+
+### 2026-12-13 — F-91 (ability-registering-plugin pass)
+- Two callback classes sharing a method name make the guard-order census resolve the wrong
+  defining file; the "NO GATE" flag then points at code that is not the hook's handler. Read
+  the registration site, identify the bound instance, read that handler.
+- In the Abilities API REST run route, input validation runs BEFORE the permission callback:
+  a 400 "invalid input" response proves nothing about the gate. Feed the run route a valid
+  typed input (an actual array for GET, JSON body for POST) before reading the refusal code.
+- `mcp.public => true` in ability meta advertises the ability over MCP transports but does
+  not relax its permission callback - confirmed fail-closed live in a second plugin.
+
+## 2026-12-17 (pw-woocommerce-gift-cards): nonce-mint-site census
+- For nonce-only admin AJAX handlers, the gate question is not "is there a capability check"
+  but "who can mint the nonce". Enumerate every wp_create_nonce site for each action name
+  before ranking: when all mint sites live on pages a low role cannot load, the missing
+  capability check is defense-in-depth, not a vulnerability - record a hardening note keyed
+  to the mint sites (any future localization of those nonces into a lower-privilege page
+  opens the whole surface). Pair with the anonymous dynamic refusal as the second half of
+  the evidence.
+
+## 2026-12-17 (wpb-popup-for-contact-form-7, class-level)
+- A nonce check commented out "for caching" (a vendor-removed gate) usually signals a
+  deliberately unauthenticated endpoint, not a missing check: audit what survives between
+  the request and the side effect instead of reporting the absent nonce. When the surviving
+  path only renders a public-by-design object (form markup), the surface is disclosure-class
+  and closes at triage without a lab install.
+- A nonce minted to every visitor (wp_localize_script on a front-end-everyone enqueue)
+  cannot gate anything against any visitor - treat all checks built on it as decorative
+  and grade the boundary by the handler's own checks.
+
+## 2026-12-17 (compressx, class-level)
+- A central AJAX guard whose per-handler role parameter is only forwarded to a filter
+  makes every named per-feature role decorative: the effective gate is the guard's
+  default check (manage_options), so per-feature role keys may never be read as
+  narrower authorization. Read the guard's default branch first; a feature-key gate
+  exists only where an installed filter consumes the key. This shape fails closed -
+  the inverse (a filter-widened default, or role keys checked without a default
+  administrator branch) is where role-widening defects hide.
+- An entry-point coverage script must tolerate every registration shape before its
+  "0 ungated handlers" is trusted: array( $this, ... ), [ $this, ... ],
+  [ __CLASS__, ... ], and trailing priority/args (add_action(..., callback, 20)).
+  One missed shape hid the only ungated handler on the first pass; the cross-check
+  that caught it was the census count (76) against the script count (72).
+
+- A nonce check whose failure branch only prints an error and falls through (no
+  return/exit after the check) is decoration, not a gate: the handler stays fully
+  reachable without any nonce. The dangerous pairing is a fall-through check with
+  handler logic built from request data (status lists, post types, search terms) -
+  the fallback then becomes privilege-tier enumeration with no credential at all.
+  Read what the failure branch DOES, not just whether a check exists at the top.
+
+## 2026-12-17 (lab-environment, class-level)
+- A sandbox /tmp on a small tmpfs (512 MiB) accumulates pass debris (old target archives,
+  discovery JSONs, extracted trees) until wp-cli's core extraction fails with errno=28
+  "No space left on device" while the real disk still has gigabytes free. The truncated
+  install (core tree stops at a few hundred fewer files than expected) reads like a broken
+  archive or lab. Before any install, and at cycle start, sweep /tmp of scratch from earlier
+  passes; diagnose errno=28 by checking tmpfs usage first, not the disk.
+- A plugin metadata API response can omit a field (e.g. the active-install count) without any
+  request flag causing it. A prior pass's value is a claim, not a measurement: carry it in the
+  record labelled as prior-value and re-verify before any write-up that depends on the number.
+
+## Client-side DOM-copy sinks (2026-12-17, class-level)
+- A client-side library that copies an ALREADY-RENDERED DOM node into new markup (a lightbox
+  overlay, a preview pane) adds no capability: the node is live in the same document, same origin,
+  and its content is governed by the write site (save-time filtering), not by the copy. Before
+  calling an `innerHTML = node.innerHTML` shape a stored-XSS sink, ask what could be inert in place
+  yet active on copy within one document — for save-time-filtered content the answer is almost
+  always nothing; record the sink as hardening context, not a finding.
+- A plugin whose only extension points are developer-side `apply_filters` calls with hardcoded
+  defaults has no user-reachable input path even when those values are interpolated unescaped into
+  inline JavaScript; record it as a lineage watch-item (the injection path would live in whichever
+  OTHER plugin wires request data into the filter), never as a finding against the target itself.
+
+## Nonce-mint-site census (2026-12-17, class-level)
+- A privileged AJAX handler gated by a nonce but with no capability check is only as strong as
+  the set of screens that MINT that nonce. Before ranking it Subscriber-reachable, enumerate
+  every wp_create_nonce call site for the action string and read who can load each screen: a
+  nonce minted only inside a metabox on a custom-post-type edit screen whose capability map
+  requires an editor-level cap is editor-reachable by construction, and the handler needs no
+  separate capability line to stay gated. Record the reasoning (mint sites + who reaches them),
+  not just the missing capability check, and rank the residual exposure accordingly - an
+  ungated nonce-protected upload is a depth-of-defense note, not an actor upgrade.
+
+## Display filter vs enforcement layer + fixture validity (2026-12-17, class-level)
+
+- A list that hides restricted objects is a display filter, not an enforcement layer: test the
+  object's apply/use path separately, and prove the boundary in BOTH directions in the same
+  visitor session — the restricted object refused while the condition is unmet, and the SAME
+  object accepted once the condition is genuinely met. A control that only ever refuses cannot
+  distinguish "restriction enforced" from "endpoint broken"; one that only ever succeeds cannot
+  distinguish enforcement from a blanket block.
+- Before reading any refusal as the plugin's enforcement, verify the fixture itself is valid:
+  a product without a price is not purchasable, a coupon without a status is dead — the harness
+  then reproduces the correct refusal for the wrong reason. Server-side ground truth for the
+  fixture (purchasable, publish status) precedes every dynamic verdict.
+- A front-end nonce extraction regex that assumes flat JSON breaks on nested braces
+  (wp_localize_script objects nest): parse the whole var block, then read the nonce field. An
+  empty nonce reads as "-1" — identical to a tampered-nonce refusal — and silently turns the
+  battery into a no-op run; discard the whole run, fix the instrument, re-run.
+- A 'drag and drop builder API' in a plugin description can resolve to a nonce-gated save_post metabox chain rather than a reachable AJAX surface: before spending a lab cycle, resolve who can mint the nonce - the CPT's capability_type decides the writer tier, and a nonce that exists only on an Editor-tier edit screen needs no capability check inside the save handler.
+## 2026-12-17 (T214, class-level)
+- A vendor site can start 302-redirecting a known database page to a plain-http URL; a fetch
+  wrapper pinned to https by policy refuses the redirect and the failure reads as a lookup
+  refusal or a site block. Read the redirect target first, then fetch the destination directly
+  over https and re-run the control on the NEW page format before trusting any 404 verdict.
+- A register/ledger builder that picks the "status" cell by scanning columns left-to-right can
+  grade the validation-plan or prerequisites cell instead of the verdict: a plan cell beginning
+  with a status word ("Closed statically...", bare "None") wins, and a verdict cell longer than
+  the builder's per-cell cap is skipped, so a REJECTED row can be recorded REPRODUCED. Diff the
+  per-row (id, state) list after every ledger edit, keep verdict cells under the cap, start the
+  other cells with non-status words, and never leave a bare "None" in a scanned column.
+## 2026-12-17 (T215, class-level)
+- An unescaped concatenation of author-controlled values into a block renderer's class/style
+  attributes is not automatically injectable: the core wrapper-attributes helper esc_attr's
+  every merged value and filters style values through the safe-CSS list before output. Verify
+  the escape chain at the OUTPUT helper, not at the plugin source, before writing the
+  hypothesis - and confirm the kill by rendering both a low-role-stored and an admin-stored
+  payload and reading the actual attribute bytes.
+- A save-path control that rewrites raw quotes inside block-comment attribute JSON to unicode
+  escapes does NOT stop the payload (the escapes decode back at parse); the harness trap is the
+  fixture: passing unslashed content to the post-insertion call silently strips backslash
+  escapes and masquerades as "the payload was stripped on save". Slash the fixture content,
+  discard the wrong run's conclusion, and re-run from scratch.
+
+## Update 2026-12-18 (T216 cycle)
+
+- A handler that reads only the POST superglobal answers a GET-shaped probe with HTTP 200 and an
+  empty body while the registration is live and the handler ran; an empty 200 is NOT evidence the
+  handler is dead or unregistered. Send the request in the shape the code reads before concluding
+  anything about reachability.
+- A redirect-following login client can complete the login (302 plus auth cookies issued) yet carry
+  no valid session on the next request, so every "authenticated" row it produces is actually the
+  anonymous result. Verify authenticated state on a control endpoint that only works logged in
+  before recording any role matrix from such a client; prefer a two-step cookie-jar client that
+  takes the session cookie, posts credentials once, and never follows the redirect.
+- An activation step whose success line is read from a truncated log can be silently failed (an
+  argument error swallowed by the same capture); confirm active state with the runtime check
+  (is_plugin_active eval) before any dynamic conclusion drawn from an endpoint that answers the
+  anonymous and authenticated worlds identically.
+## Update 2026-12-18 (T217 cycle, class-level)
+
+- A site-wide guard hooked at a single request-lifecycle action is not site-wide. In WordPress,
+  `parse_request` does not fire for direct PHP entry points (admin-ajax.php, xmlrpc.php,
+  wp-cron.php), and the REST API dispatches through the SAME action via a core callback that is
+  registered before any plugin code loads - so at equal priority the API answers before the guard
+  runs. When a product's whole function is "hide/lock X", test X against every entry-point class
+  with canary content, not just the front door; gate each surface at its own authentication layer
+  (for REST, the `rest_authentication_errors` filter). A regression test for such a guard is a
+  matrix (front-end, REST rewrite and `?rest_route=` shapes, XML-RPC, admin-ajax), never a single
+  front-end request.
+- Measure what is actually exposed before ranking a gate bypass. Core's own authorization gates
+  usually still hold behind the bypassed layer: drafts answer 401, pending comments stay unlisted,
+  settings and user listings stay forbidden. If the only objects served were public anyway once
+  the window ends, the defect is real but its impact is a timing/integrity gap, and several
+  programs will classify it as general information disclosure - write that rejection vector down
+  at triage instead of discovering it in triage feedback.
+- Page caches bypass ANY PHP-layer guard: a "hidden" page can sit in a page cache from before the
+  guard was activated. Purge-on-state-change (as some plugins do on activation) narrows but does
+  not close this; note it as a residual in any guard analysis.
+- An activation hook that demands a plugins-screen nonce breaks every nonce-less activation path
+  (WP-CLI, core REST plugin activation, some bulk flows). This fails closed - a functional defect,
+  never report it as a vulnerability; work around it in the lab by toggling `active_plugins`
+  directly and disclose the workaround in the harness notes.
+
+## Update 2026-12-18 (T218 cycle, class-level)
+- A gate that ANSWERS with a redirect but does not TERMINATE is fail-open: on admin-post hooks,
+  `wp_safe_redirect()` sends a Location header and execution continues to the side effect below.
+  A bare `return` is safe inside an AJAX callback (it ends the handler) but a redirect is not an
+  exit — read the statements AFTER every gate line, and treat each redirect-without-exit as an
+  unguarded write until traced. The same shape defeats nonces: a failed nonce check that only
+  redirects leaves the write reachable, which also turns the endpoint CSRF-able against admins.
+- Before spending a lab cycle, trace EVERY output echo of every value the suspected write reaches:
+  when the whole downstream render is escaped, an access-control lead collapses to integrity-only
+  and dies at the eligibility gate instead of costing a reproduction. The census that finds the
+  lead and the escape trace that kills it are both one file read each — do the second first.
+
+## Update 2026-12-18 (T219 cycle, class-level)
+- An AJAX bundle carrying a silent-plugin-upgrader copy reads high-value at first sight (arbitrary
+  package to download_url, activate_plugins from a POST field); the census kills it in one read:
+  nonce-FIRST registration + install_plugins/activate_plugins + file-mod-allowed makes the whole
+  bundle administrator-equivalent. Run the census before spending any thought on the sink.
+- A front-end redirect hook on init is a pointer to the rule engine, not a reachable sink: when the
+  redirect TARGET is admin-configured and every request-supplied candidate passes
+  wp_validate_redirect, the actor below administrator cannot move it. The one raw path in the same
+  class sat behind a default-off administrator setting - the precondition clause closes it before a
+  lab cycle.
+- Verify the ACTUAL constant-derived table name (not the plausible slug) before reading an empty
+  query as "activation failed": a wrong LIKE pattern in SHOW TABLES reads exactly like a missing
+  table. One wp eval of the constant settles it.
+- WP-CLI 3.x user rows can carry roles as a string or null; a role-simulation loop that
+  implode()s roles must tolerate both or it dies mid-loop after printing the rows that matter -
+  the error is the loop's, not the plugin's, and the printed rows still stand.
+
+## Update 2026-12-18 (T220 cycle)
+
+- A core hook signature recalled from memory is a hypothesis, not evidence: the generic
+  `edited_terms` hook was remembered as passing the taxonomy and would have produced a false
+  functional-defect note (a handler reading `$term_id` from it). The installed core's
+  `do_action` line plus one live dispatch settled it (term_id-first). Verify every hook
+  signature from the installed core source before writing a defect claim.
+- A GraphQL extension whose entire surface is field registration over public data (zero
+  update_option/meta/file/unserialize sinks anywhere in the tree) offers only a disclosure-class
+  surface: the write-sink grep at triage closes it without a lab install. One 10k-install
+  candidate died in minutes this way; the download + grep cost less than a map worker.
+- This WP-CLI build rejects `--skip-update-check` on several subcommands (unknown parameter):
+  when a determinism MU-plugin already blocks update pings, drop the flag instead of hunting
+  per-command support; a parameter error aborts the whole script mid-sequence.
+
+## Update 2026-12-18 (T221 cycle, class-level)
+
+**Self-minted nonces are not a gate — test the capability layer with the nonce PASSES.**
+When an AJAX handler's nonce action is a fixed string known from source, any logged-in user
+can mint a VALID nonce for it in WP-CLI (`wp_set_current_user(low_role); wp_create_nonce(action)`).
+That converts the test from "does the nonce refuse" (it always does for a forged token) into
+"does the capability gate catch the request with a VALID nonce" — the strongest dynamic shape
+for the write tier, because it exercises the actual gate that stands between a Subscriber and
+the side effect. Pair it with a before/after read of the exact option or meta row the handler
+would write; a refusal JSON plus an unchanged store is the full evidence pair. Harness note:
+handlers that read `$_POST` directly need `$_POST` populated too — a test script that fills
+only `$_REQUEST` silently starves every handler whose first `$_POST` read precedes its gate,
+and the resulting early exit reads like a gate verdict when it is actually a missing-argument
+failure. Fill both superglobals, and read the refusal's own message ("Invalid order." vs
+"Permission denied.") to know which check fired.
+
+**A vendor's own security sweep closes the tier it touched — rank the untouched siblings up.**
+This target's advisory history (three reflected-XSS advisories fixed in one 4.3.10 release)
+predicted exactly what was found: the option-write tier every advisory pointed at is uniformly
+nonce+capability gated with strict key allowlists, while residual weaknesses cluster in code
+the sweep never had a reason to visit — an unescaped render of an administrator-authored
+option, an unvalidated post-id in a high-priv handler, and a configuration-toggle delta on a
+mirrored core flow. When the changelog or advisory list names the swept class, read the
+handlers of that class FIRST as likely-closed, and spend the budget on registered-but-unswept
+surfaces (front-end mirrors of core flows, order/meta writers, render paths of stored values).
+
+## 2026-12-18 additions (T222 pass, class-level)
+
+| F | Lesson |
+|---|---|
+| F-99 | A metabox-minted AJAX nonce lowers the actor bar to ANY role that can load the editor page for that post type, even when the handler acts on arbitrary objects: `wp_nonce_field` in a `capability_type => 'post'` editor page is mintable by a Contributor (own draft), so a nonce-only AJAX handler that writes by request-supplied IDs/keys is Contributor-reachable despite looking admin-flavored. Before ranking a nonce-gated handler, find WHERE the nonce is minted and who can load that page — not merely whether the check exists. |
+| F-100 | The nonce FIELD name is the custom field name (`edit-<field>-nonce`), not the action name — scraping a minted nonce by guessing `edit-rating-nonce` from the AJAX verification parameter failed once (0 occurrences, request ran with the literal string, control and attack both read as refusals). Read the `wp_nonce_field( $action, $name )` call and build the field id from `$name`; a NOT-FOUND scrape must abort the attack, never send the marker string. |
+| F-101 | An int-coercion rewrite placed BEFORE an if/else (`if ($rating == 0) { $rating = 5; } if ($rating) update else delete`) makes the delete branch dead code: record it — a hypothesis that lists "write or delete" overclaims by one half. |
+| F-102 | On api.wordpress.org, adding ANY `request[...]` subkey beyond the minimum (including `request[per_page]`) switches query_plugins responses to a filtered field set with `active_installs` absent; plain slug-only `plugin_information` responses ALSO omit `active_installs`. The reliable shape is `plugin_information` with `request[fields][active_installs]=1` — which returns installs plus a small field set (fine for decision-time rechecks; fetch changelog separately when needed). An install-band filter silently keeping zero rows from a parsed 200 response is this trap, not a thin market. |
+| F-103 | An ownership gate that compares a request-supplied object identifier against the SAME identifier echoed back from a client-side store (cookie, local storage) is not an authorization check when that store is unsigned and unauthenticated: possession of the identifier alone satisfies it. Real ownership needs a second, row-bound secret issued only to the legitimate client and compared constant-time. Audit a vendor fix for this shape by reading not only the new gate but the storage layer beneath it: token/row ADOPTION paths that reuse an existing server-side key from request data can migrate an authorized-looking write into another actor's row, silently re-opening the class the fix closed. |
+
+## 2026-12-18 additions (T224 pass, class-level)
+
+| F | Lesson |
+|---|---|
+| F-104 | A handler's registered AJAX action does not fix the channel its gate reads: when the callback reads `$_GET`, a probe that sends parameters in a POST body never reaches the nonce or capability check — admin-ajax answers a bare `0` and the run records as a refusal that never touched plugin code. Match the probe channel to the superglobal the callback actually reads before recording any gate result, and treat a bare `0` on a wp_ajax_ handler as "may not have entered the handler" until the channel is confirmed. |
+| F-105 | A verified remote push does not update the local working copies: a pass can stage its repository additions, push, read-back verify — and still leave the local files at the previous content, so the next pass builds "new" rows on a stale base and duplicates content. Before any repository append, hash the local file against the branch tip's raw.githubusercontent SHA-256; when they differ, the remote wins and the local copy is replaced from it before editing. |
+
+## 2026-12-18 additions (T225 pass, class-level)
+
+| F | Lesson |
+|---|---|
+| F-106 | When a plugin's wp.org changelog section (and readme) is only a link to the vendor's own site, the sweep signal is not unreadable — it is in the diff: download the last advisory-fixed version tag and the current one from wordpress.org and diff them. Sanitizer functions introduced at save paths, SELECTs narrowed to the columns a renderer reads, and capability filters threaded into new APIs are the vendor sweep's fingerprint and extend the effective cooling window past what the advisory dates alone suggest; the diff also points the sibling-sink hunt at exactly the files the sweep touched. |
+| F-107 | A credential of (sequential row id + the row's own email) looks like an authorization boundary but is a design choice with a fixed reach: before ranking it, enumerate what a holder can actually DO — if every write credits the row's owner, reads return counts only, and no delete/alter path exists, the reach is integrity-only and the id+email validity oracle is an excluded status-flag class. Confirm the reach empirically (mint the token, run the write, diff the rows) so the disproof is evidence, not an argument. |
+
+## 2026-12-18 additions (T226 pass, class-level)
+
+| F | Lesson |
+|---|---|
+| F-108 | A wp_mail capture harness that short-circuits delivery must still model recipient validity: returning unconditional success for an empty recipient made the default-config state read as 'enquiry sent successfully' when a real stack refuses the empty address and the plugin shows its failure message. Filter captured calls on recipient plausibility and return the real failure for invalid ones; also expect plugins to call wp_mail with an EMPTY recipient on unset settings (explode on null yields array('')) - that call is the default-state evidence, not noise. |
+| F-109 | A plugin's front-end form can be gated not by a setting but by a GLOBAL variable that only its own other hook sets (a footer-rendered template checking the flag that the button renderer sets on a classic-theme hook): on block themes the form never renders, which is a configuration state, not a missing surface. When a rendered fixture must be exercised, a test-only shim that replicates the plugin's own global-set is legitimate harness work - record it as a harness detail and never as a plugin defect. |
+
+## 2026-12-18 additions (T227 pass, class-level)
+
+| F | Lesson |
+|---|---|
+| F-110 | An SQL string-interpolation in a query FILTER is actor-bound to the context where the filter actually fires: resolve the hook's construction site (which admin page, which REST namespace, whose permission callback) before ranking - a missing prepare() reachable only through reports/Analytics pages gated by view_woocommerce_reports or manage_woocommerce is an administrator-only defect (hardening note), not a bounty-class SQLi, no matter how raw the concatenation looks. The same question flips the verdict the other way if any lower-role route can construct the query. |
+| F-111 | A save_post handler without its own nonce/capability check is not automatically cross-role reachable: the handler fires only inside request paths that already carry core's own CSRF gates (the editpost nonce on post.php, the shop-order meta path in WooCommerce), which a forged or low-role request cannot pass. Bound the actor set by enumerating every path that can fire the hook BEFORE spending a dynamic cycle; the missing plugin nonce is defense-in-depth, and a finding needs a path that avoids the core gate. |
+| F-112 | An ungated nopriv AJAX handler whose echo passes through unconditional numeric coercion (floatval inside number_format before echo) has no content channel: reflected-XSS over it is closed even though the handler itself never checks anything. Verify the coercion covers EVERY return path including error strings from the remote-fetch helpers, then spend one anonymous probe with hostile parameters and one bogus-action control - not a full hypothesis cycle. |
+
+## 2026-12-18 additions (T228 pass, class-level)
+
+| F | Lesson |
+|---|---|
+| F-113 | Nonce-mint surface analysis: a nonce-only handler is as strong as the set of pages that mint the nonce; grep every wp_create_nonce site and check each minting page capability before judging the handler; a capability-mapping function (read -> custom cap) quietly widens who holds a cap, so verify effective caps per role at runtime instead of reading menu registrations. |
+| F-114 | Python urllib login harness in a lab: a redirect-following opener loses the WordPress session (bounce back to wp-login.php, no auth cookies kept); use a no-redirect opener, GET wp-login.php first so the cookie jar receives the server-issued test cookie, POST credentials, then GET the target explicitly, and verify a session marker in the page before trusting any authenticated result. Also: JSON-escaped settings URLs hide tokens from suffix-requiring regexes, which then match unrelated per-feature tokens and make valid tokens fail as invalid. |
