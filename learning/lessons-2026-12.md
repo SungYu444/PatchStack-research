@@ -598,7 +598,7 @@ list or role matrix built against them.
 
 ## Display filter vs enforcement layer + fixture validity (2026-12-17, class-level)
 
-- A list that hides restricted objects is a display filter, not an enforcement layer: test the
+- A list that hides restricted objects is a display layer, not an enforcement layer: test the
   object's apply/use path separately, and prove the boundary in BOTH directions in the same
   visitor session — the restricted object refused while the condition is unmet, and the SAME
   object accepted once the condition is genuinely met. A control that only ever refuses cannot
@@ -676,3 +676,15 @@ list or role matrix built against them.
   (WP-CLI, core REST plugin activation, some bulk flows). This fails closed - a functional defect,
   never report it as a vulnerability; work around it in the lab by toggling `active_plugins`
   directly and disclose the workaround in the harness notes.
+
+## Update 2026-12-18 (T218 cycle, class-level)
+- A gate that ANSWERS with a redirect but does not TERMINATE is fail-open: on admin-post hooks,
+  `wp_safe_redirect()` sends a Location header and execution continues to the side effect below.
+  A bare `return` is safe inside an AJAX callback (it ends the handler) but a redirect is not an
+  exit — read the statements AFTER every gate line, and treat each redirect-without-exit as an
+  unguarded write until traced. The same shape defeats nonces: a failed nonce check that only
+  redirects leaves the write reachable, which also turns the endpoint CSRF-able against admins.
+- Before spending a lab cycle, trace EVERY output echo of every value the suspected write reaches:
+  when the whole downstream render is escaped, an access-control lead collapses to integrity-only
+  and dies at the eligibility gate instead of costing a reproduction. The census that finds the
+  lead and the escape trace that kills it are both one file read each — do the second first.
