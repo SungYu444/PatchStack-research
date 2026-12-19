@@ -853,3 +853,19 @@ surfaces (front-end mirrors of core flows, order/meta writers, render paths of s
 - A role-admission option that names lower roles ("allow editors/authors") is fail-closed whenever the menu page capability is hardcoded in the add_submenu_page call: the option can toggle menu DISPLAY only, never the capability core enforces on the URL. Read the capability argument, not the display condition, before writing a privilege-escalation hypothesis.
 - A batch of changelog lines reading "Fix: Harden X with nonce and capability checks" IS a security release without a "Security:" prefix - apply the same ~2-week cooling rejection as a labeled one. The filter that keys on the Security word alone lets a just-audited plugin through on a technicality.
 - An undefined-variable function call sitting in front of a sensitive sink (a config-file rewriter) is a functional defect, not a vulnerability, when it fails closed: the sink never executes. Record it as a functional note for the vendor and spend no lab cycle on it.
+
+## Update 2026-12-19 (II)
+- A form template that returns early on an unconfigured data state (no field definitions yet) can
+  exit BEFORE its own hidden nonce/action inputs render - the endpoint then reads as "no nonce
+  minted anywhere" when the real state is "the mint site needs the feature configured first".
+  Flip the state through the product's normal configuration and re-run before recording the
+  mint-site conclusion.
+- Form field NAMES are a write channel of their own: values may pass a tag-stripping sanitizer
+  while the POST key names become meta keys stored verbatim. Audit stored keys as attacker-chosen
+  strings - they re-enter HTML as form field names and list headers - and check every key echo
+  site for escaping, separately from the value escaping.
+- A shortcode that accepts an object-ID attribute and re-points the global post must apply the
+  same status and password checks as the canonical template it mimics; the low-level content
+  getter bypasses the password form by design. Read what the canonical template checks, then
+  verify the shortcode checks it before the first echo - and identify the lowest actor that can
+  place the attribute before ranking the lead.
