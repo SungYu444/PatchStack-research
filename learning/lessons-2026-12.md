@@ -817,3 +817,11 @@ surfaces (front-end mirrors of core flows, order/meta writers, render paths of s
   requires an attribute or tag boundary at the render position, and a tag-stripping
   sanitizer removes exactly those characters. Map the precise output position (text node
   vs attribute) of every echo of the stored value before rating the lead.
+- A destructive handler with no in-handler capability check is closed by its nonce mint site, not by
+  the absence of a check: trace WHERE the nonce is minted and who can render that page before rating
+  the lead. Verify live that the low role cannot obtain it (page 403, nonce string absent from the
+  page HTML, handler refusal) and that an administrator control with the page-minted nonce executes.
+- A vendor's hardening fix marks the CLASS, not the file: sibling unsafe sinks in files the fix never
+  touched are real only if an attacker-controllable write path feeds them. Enumerate every writer of
+  the sink's input bytes; a sink fed solely by the plugin's own serialize() of internal values is a
+  dead end, and the census of writers outranks the sink's rawness.
