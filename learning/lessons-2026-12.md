@@ -835,3 +835,18 @@ surfaces (front-end mirrors of core flows, order/meta writers, render paths of s
   invisible to a role-matrix harness that enumerates literal register_rest_route calls: its per-route
   rows come back as bare-namespace 404s for every role. Treat such a matrix as uninformative rather
   than clean, and dispatch the requests yourself.
+
+## Update 2026-12-19
+- A changelog line that reads only "security update" can cover nothing but a bundled
+  vendor SDK version bump. Diff the adjacent release pair before treating a head release
+  as the vendor's own security sweep: if the plugin-owned files did not change, the
+  feature code shipped in the same window has never been audited by anyone - which makes
+  it the interesting surface, not a cooled one.
+- A front-end endpoint pair that looks like a gift (a nopriv writer plus a nopriv endpoint
+  that mints the very nonce the writer checks) is a pointer, not a surface: read the first
+  statement of the shared handler before spending a lab cycle. A premium/license gate
+  placed ahead of everything else makes the whole chain dead on a stock free install, and
+  one anonymous request with a fully valid-shaped body confirms it for good.
+- A lab probe against a REST route on a plain-permalink install must use the
+  ?rest_route= form: the /wp-json/ path form answers the theme's 404 page and can be
+  misread as "route not registered". Discard the mis-shaped run and say so.
