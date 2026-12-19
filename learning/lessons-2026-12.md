@@ -792,3 +792,28 @@ surfaces (front-end mirrors of core flows, order/meta writers, render paths of s
 |---|---|
 | F-113 | Nonce-mint surface analysis: a nonce-only handler is as strong as the set of pages that mint the nonce; grep every wp_create_nonce site and check each minting page capability before judging the handler; a capability-mapping function (read -> custom cap) quietly widens who holds a cap, so verify effective caps per role at runtime instead of reading menu registrations. |
 | F-114 | Python urllib login harness in a lab: a redirect-following opener loses the WordPress session (bounce back to wp-login.php, no auth cookies kept); use a no-redirect opener, GET wp-login.php first so the cookie jar receives the server-issued test cookie, POST credentials, then GET the target explicitly, and verify a session marker in the page before trusting any authenticated result. Also: JSON-escaped settings URLs hide tokens from suffix-requiring regexes, which then match unrelated per-feature tokens and make valid tokens fail as invalid. |
+
+## 2026-12-19 additions (T229 pass, class-level)
+
+- An allowed-tags "widening" line in a content sanitizer can be inert: a kses entry whose
+  attribute spec is malformed does not actually admit the tag. The tag name appearing in
+  the allow array is not proof - send a canary through the real submission path and read
+  the stored bytes before concluding that a sanitizer widened anything.
+- An upload write that bypasses the core upload handler can still be self-cleaning: a
+  post-write attachment-type check that deletes the attachment and its parent post on
+  failure turns a successful write into zero artifacts. Read every check AFTER the write,
+  not only the gates before it; an upload verdict stops at the sniff only once the
+  post-write validation is accounted for.
+- An extension whitelist that admits a markup format behind image-content sniffing is
+  closed by the sniff, not by the whitelist: genuine markup dies at the sniff, signature
+  polyglots die at the attachment-type check, and image-signed executables store only
+  under a non-executable extension. Name the control that closed the class, not the one
+  that looks weakest.
+- An endpoint that echoes an anti-spam challenge answer under a nonce minted in the page
+  footer makes the challenge decorative: any visitor can mint that nonce, so a "protected"
+  value the page itself distributes is public. Establish who can mint the token before
+  rating a nonce gate as a control.
+- Quotes surviving a write-side text sanitizer do not make a stored echo XSS: break-out
+  requires an attribute or tag boundary at the render position, and a tag-stripping
+  sanitizer removes exactly those characters. Map the precise output position (text node
+  vs attribute) of every echo of the stored value before rating the lead.
