@@ -850,3 +850,6 @@ surfaces (front-end mirrors of core flows, order/meta writers, render paths of s
 - A lab probe against a REST route on a plain-permalink install must use the
   ?rest_route= form: the /wp-json/ path form answers the theme's 404 page and can be
   misread as "route not registered". Discard the mis-shaped run and say so.
+- A role-admission option that names lower roles ("allow editors/authors") is fail-closed whenever the menu page capability is hardcoded in the add_submenu_page call: the option can toggle menu DISPLAY only, never the capability core enforces on the URL. Read the capability argument, not the display condition, before writing a privilege-escalation hypothesis.
+- A batch of changelog lines reading "Fix: Harden X with nonce and capability checks" IS a security release without a "Security:" prefix - apply the same ~2-week cooling rejection as a labeled one. The filter that keys on the Security word alone lets a just-audited plugin through on a technicality.
+- An undefined-variable function call sitting in front of a sensitive sink (a config-file rewriter) is a functional defect, not a vulnerability, when it fails closed: the sink never executes. Record it as a functional note for the vendor and spend no lab cycle on it.
