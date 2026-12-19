@@ -571,7 +571,7 @@ list or role matrix built against them.
   archive or lab. Before any install, and at cycle start, sweep /tmp of scratch from earlier
   passes; diagnose errno=28 by checking tmpfs usage first, not the disk.
 - A plugin metadata API response can omit a field (e.g. the active-install count) without any
-  request flag causing it. A prior pass's value is a claim, not a measurement: carry it in the
+  response flag causing it. A prior pass's value is a claim, not a measurement: carry it in the
   record labelled as prior-value and re-verify before any write-up that depends on the number.
 
 ## Client-side DOM-copy sinks (2026-12-17, class-level)
@@ -825,3 +825,13 @@ surfaces (front-end mirrors of core flows, order/meta writers, render paths of s
   touched are real only if an attacker-controllable write path feeds them. Enumerate every writer of
   the sink's input bytes; a sink fed solely by the plugin's own serialize() of internal values is a
   dead end, and the census of writers outranks the sink's rawness.
+- A create-route permission guard of the shape `$object && 0 !== $object->get_id() && !cap(...)` is
+  NOT ungated when the model's id property is uninitialized (`protected $id;` with no default): for a
+  new object `get_id()` returns null, `0 !== null` is TRUE under strict comparison, and the capability
+  branch runs for every caller. The intended "skip the gate on create" branch fires only on an exact
+  int 0, which never occurs. Read the property declaration next to the guard and test create routes by
+  dispatch, never by reading the TRUE branch.
+- Routes registered through a parent controller's register_routes (a WC CRUD subclass, for example) are
+  invisible to a role-matrix harness that enumerates literal register_rest_route calls: its per-route
+  rows come back as bare-namespace 404s for every role. Treat such a matrix as uninformative rather
+  than clean, and dispatch the requests yourself.
