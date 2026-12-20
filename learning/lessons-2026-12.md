@@ -869,3 +869,76 @@ surfaces (front-end mirrors of core flows, order/meta writers, render paths of s
   getter bypasses the password form by design. Read what the canonical template checks, then
   verify the shortcode checks it before the first echo - and identify the lowest actor that can
   place the attribute before ranking the lead.
+## 2026-12-19 addendum 7 (class-level)
+- A plugin's REST submit route can enforce a media type: a 415 "unsupported media type" is a
+  content-type guard, not an auth wall. Browsers always submit multipart/form-data; a lab client
+  that sends urlencoded bodies gets the guard's error and can misread it as a closed route. Send
+  the request in the shape the code reads (F-97 family), and when the real form carries no nonce
+  field for anonymous visitors, do not POST an empty nonce parameter either - a present-but-empty
+  token can trip the framework's cookie-nonce check on a request that would otherwise pass.
+- A "link you followed has expired" reply right after extracting a fresh token means the
+  extraction, not the session: check the extracted token's LENGTH against the format before
+  reusing it, and never reconstruct a token from displayed output - capture the full match into
+  the variable and print only a length. Discard the failed run's output rather than counting it.
+- Target hypothesis ledgers must be written in the register builder's table format; prose-format
+  rows are silently not indexed and the register then undercounts (verify the index row count
+  grows by exactly the number of rows written after every ledger change).
+
+## 2026-12-20 addendum 19 (class-level)
+- A UA-string bot-detection gate silently voids every automated write test: stock curl UA
+  reads as a crawler, handler returns success, table stays empty. Send a browser-shaped UA;
+  an empty result that should have rows is the signature.
+- Fresh-install option read through a defaults-merge may not exist: get_option returns false;
+  array_merge over it fatals. Build the full default array explicitly when flipping one option.
+- A role-matrix harness including a destructive route executes it at every passing role: the
+  admin-row reset truncated the table mid-run. Sequence destructive calls LAST or exclude them.
+- Plain-permalink lab: path-form REST URLs canonicalize to home (301/200 HTML) — always use
+  ?rest_route=; a 200 on a POSTed REST path can be the front page, not the handler.
+- esc_url with an explicit protocol allowlist strips angle brackets and double quotes at
+  write: URL-shaped storage fields cannot carry tag payloads. Verify with HEX() byte reads.
+
+## Update 2026-12-20 (III)
+- A gate plugin whose guarded object is enforced by core anyway cannot yield an
+  accepted-class finding from a gate bypass: check WHO owns the real boundary before
+  spending a hypothesis. A WooCommerce checkout-forcing plugin's gate is a UX funnel;
+  core's own guest-checkout setting rejects anonymous orders at process_checkout()
+  whenever guest checkout is disabled, so a wc-ajax bypass equals core default
+  behavior, not a crossing. Triage question: "if this plugin vanished, would the
+  boundary still hold?" — if yes, the bypass is a functional note for the vendor.
+
+## Update 2026-12-20 (IV)
+- Advisory-history lane closure rule (L-047): a consecutive sweep of one
+  defect class in the changelog head plus a frozen lineage means the
+  sibling-sink census decides — map each nonce's MINT SURFACE (who can open
+  the page that prints it) and each unescaped sink's author role; bundled
+  library REST surfaces behind default-off flags are dead code. Close at
+  triage when every remaining sink fails the accepted-actor clause.
+- A stale "404 UNVERIFIED" advisory record converts to verified
+  never-in-database at one request per row, only under a control that
+  passes in the same batch (L-048): the control is a per-batch property.
+
+## Update 2026-12-20 (V)
+- L-049: A recency-biased listing draw (browse=updated) returns ONLY plugins
+  updated within the last day, so a dormancy floor (45d no-release) filters
+  that draw to zero rows by construction — the floor is undefinable on the
+  draw, not violated per row. Apply lane floors only to draws that carry
+  release age, or compute release age in the decision-time re-check.
+- L-050: The Patchstack DB page and the wp.org plugin API can disagree by
+  one release (DB shows the previous head). Take wp.org as authoritative for
+  version identity; the DB page answers installs/VDP/advisories only.
+
+## Update 2026-12-20 (VI)
+- L-051: Block-attribute to generated-CSS pipelines are their own injection
+  context. The selector position usually carries NO escaper while value
+  positions carry HTML escapers (esc_attr leaves the whole CSS breakout set
+  intact), so the strongest-looking defense in the file can be the wrong
+  grammar entirely. Signature: a class attribute concatenated into a selector
+  inside a style builder reached from wp_head/wp_footer via parse_blocks().
+  Reproduce with one anonymous GET reading the plugin's own style tag; name
+  the emission branch conditions - a payload in a block whose attributes the
+  builder ignores emits nothing and reads as "no sink".
+- L-052: An HTML-tag breakout payload dying at save-time kses is a finding
+  boundary, not a failed exploit: for roles without unfiltered_html the
+  stored bytes can never contain the tag sequence, so the class is CSS-only
+  and the impact claim must say so. Record the control that stripped it - a
+  defensible ceiling beats an implied one.
