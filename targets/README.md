@@ -6,8 +6,7 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-21T20:15Z: 278 closed target cycles; 2 reopened (review pending); 2 open (easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
-(easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
+As of 2026-12-21T21:31Z: 279 closed target cycles; 2 reopened (review pending); 2 open (easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
 
 | Target | Status |
 |---|---|
@@ -247,6 +246,7 @@ As of 2026-12-21T20:15Z: 278 closed target cycles; 2 reopened (review pending); 
 | varnish-http-purge | closed — no eligible finding |
 | visa-acceptance-solutions | closed — finding(s) recorded (HOLD), details local-only |
 | wc-quantity-plus-minus-button | status not recorded |
+| wcboost-products-compare | closed 2026-12-21 — no eligible finding; static quick-negative (22 files), 7 hypotheses rejected; login-merge pivot closed by server-side session binding + publish-validated items; render gates exclude non-public products (hardening notes 3) |
 | weather-effect | closed — no eligible finding |
 | website-article-monetization-by-magenet | closed — no eligible finding |
 | wedevs-project-manager | reopened — review pending (details local-only) |
