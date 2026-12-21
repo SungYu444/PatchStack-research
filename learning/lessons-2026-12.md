@@ -676,6 +676,7 @@ list or role matrix built against them.
   (WP-CLI, core REST plugin activation, some bulk flows). This fails closed - a functional defect,
   never report it as a vulnerability; work around it in the lab by toggling `active_plugins`
   directly and disclose the workaround in the harness notes.
+
 ## Update 2026-12-18 (T218 cycle, class-level)
 - A gate that ANSWERS with a redirect but does not TERMINATE is fail-open: on admin-post hooks,
   `wp_safe_redirect()` sends a Location header and execution continues to the side effect below.
