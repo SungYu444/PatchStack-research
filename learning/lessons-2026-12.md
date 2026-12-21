@@ -942,3 +942,4 @@ surfaces (front-end mirrors of core flows, order/meta writers, render paths of s
   stored bytes can never contain the tag sequence, so the class is CSS-only
   and the impact claim must say so. Record the control that stripped it - a
   defensible ceiling beats an implied one.
+- L-053: When a security fix rewrites a template loader, diff the loader against the pre-fix code and re-run the feature end-to-end, not only the fixed boundary: setup_postdata() does not assign the global post variable, so a fix that stops assigning it silently re-keys every gate evaluated through the content template to whatever post the main query resolved - a gate the visitor can steer with a public post id. The observed shape was a security function whose new permission branch missed one parent state while the refactor broke the feature's own context; both shipped in the same release.
