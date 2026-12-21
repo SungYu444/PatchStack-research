@@ -6,7 +6,7 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-21T11:40Z: 271 closed target cycles; 2 reopened (review pending); 2 open
+As of 2026-12-21T12:41Z: 272 closed target cycles; 2 reopened (review pending); 2 open
 (easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
 
 | Target | Status |
@@ -104,6 +104,7 @@ As of 2026-12-21T11:40Z: 271 closed target cycles; 2 reopened (review pending); 
 | fluent-crm | closed — no eligible finding |
 | fluent-smtp | closed — no eligible finding |
 | fluent-support | closed — no eligible finding |
+| fluentforms-pdf | closed 2026-12-21 — no eligible finding; public PDF-download endpoint token-gated (authenticated encryption), remaining classes VDP-only/excluded |
 | folders | closed — no eligible finding |
 | forget-spam-comment | closed — no eligible finding |
 | gallery-block-lightbox | closed — no eligible finding |
