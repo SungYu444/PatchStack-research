@@ -6,7 +6,7 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-21T15:19Z: 274 closed target cycles; 2 reopened (review pending); 2 open
+As of 2026-12-21T16:38Z: 275 closed target cycles; 2 reopened (review pending); 2 open
 (easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
 
 | Target | Status |
@@ -217,6 +217,7 @@ As of 2026-12-21T15:19Z: 274 closed target cycles; 2 reopened (review pending); 
 | simple-social-icons | closed — no eligible finding |
 | simple-user-avatar | closed — no eligible finding |
 | simpletoc | closed — finding(s) recorded (INELIGIBLE), details local-only |
+| slicewp | closed 2026-12-21 — no eligible finding; 9 hypotheses rejected statically; per-object affiliate ownership checks verified in code; wp_redirect hardening note |
 | simply-static | closed — finding(s) recorded (INELIGIBLE), details local-only |
 | simplybook | closed — no eligible finding |
 | slim-maintenance-mode | closed — finding(s) recorded (HOLD), details local-only |
