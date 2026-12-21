@@ -4,7 +4,7 @@ Sanitized progress index only. No findings, no attack-surface details, no hypoth
 One row per completed target cycle; "details local-only" rows have closing reports kept
 in the private local research tree (never published here).
 
-As of 2026-12-20T23:5xZ: 265 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending). Five reproduced findings pending independent review (details local-only).
+As of 2026-12-21T05:3xZ: 268 closed target cycles, 2 reopened (review pending, details local-only), and 2 open (easy-mcp-ai dynamic pass pending; spectra-blocks independent review pending). Five reproduced findings pending independent review (details local-only).
 
 | Target | Status |
 |---|---|
@@ -40,6 +40,7 @@ As of 2026-12-20T23:5xZ: 265 closed target cycles, 2 reopened (review pending, d
 | JobWP - Job Board Plugin for WordPress | closed — no eligible finding |
 | Koko Analytics | closed — no eligible finding |
 | Majestic Support | closed (details local-only) |
+| My Agile Privacy (myagileprivacy) 3.4.2 | closed — no eligible finding (details local-only) |
 | New User Approve | closed — no eligible finding |
 | NS Cloner - Site Cloner and Multisite Duplicator (ns-cloner-site-copier) 4.4.9.2 | closed — no eligible finding |
 | Notes | closed — no eligible finding |
