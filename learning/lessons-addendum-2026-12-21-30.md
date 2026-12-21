@@ -17,3 +17,14 @@
   design flaw as a hardening note, state both the crossing and the ceiling, and spend no dynamic
   cycle — especially when the reachable state additionally depends on a license/activation state
   the stock lab cannot reach without vendor contact.
+- L-060: When both install-count sources die together (the plugins API search response returns
+  zero/absent active_installs and the new wordpress.org page markup no longer server-renders the
+  count), the directory's own REST endpoint still carries both fields: GET
+  https://wordpress.org/plugins/wp-json/plugins/v1/plugin/<slug> returns active_installs and
+  last_updated for any listed slug. Re-verify one known slug against a second source before
+  trusting a batch, same as any scraped figure.
+- L-061: A sandboxed WP-CLI core download that dies with ZipArchive errno=28 while df shows gigabytes
+  free is a /tmp tmpfs exhaustion signature: the extractor stages under sys_get_temp_dir (a 512 MB
+  tmpfs here), not on the big bind mount. Check `df -h /tmp` first, clear stale per-pass scratch
+  dirs from /tmp, and only then suspect the research volume; a 400 MB dd write into the bind mount
+  succeeding is the control that separates a tmpfs limit from a real disk-full.
