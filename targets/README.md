@@ -6,7 +6,7 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-21T08:5xZ: 269 closed target cycles; 2 reopened (review pending); 2 open
+As of 2026-12-21T10:0xZ: 270 closed target cycles; 2 reopened (review pending); 2 open
 (easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
 
 | Target | Status |
@@ -167,6 +167,7 @@ As of 2026-12-21T08:5xZ: 269 closed target cycles; 2 reopened (review pending); 
 | open-user-map | closed — no eligible finding |
 | paypal-donations | closed — no eligible finding |
 | pdf-embed | closed — no eligible finding |
+| pdf-embed-block | closed 2026-12-21 — no eligible finding |
 | pdf-embedder | closed — no eligible finding |
 | permalink-manager | closed — no eligible finding |
 | peters-login-redirect | closed — no eligible finding |
