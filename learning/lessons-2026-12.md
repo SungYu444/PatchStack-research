@@ -676,6 +676,17 @@ list or role matrix built against them.
   (WP-CLI, core REST plugin activation, some bulk flows). This fails closed - a functional defect,
   never report it as a vulnerability; work around it in the lab by toggling `active_plugins`
   directly and disclose the workaround in the harness notes.
+## Update 2026-12-18 (T218 cycle, class-level)
+- A gate that ANSWERS with a redirect but does not TERMINATE is fail-open: on admin-post hooks,
+  `wp_safe_redirect()` sends a Location header and execution continues to the side effect below.
+  A bare `return` is safe inside an AJAX callback (it ends the handler) but a redirect is not an
+  exit — read the statements AFTER every gate line, and treat each redirect-without-exit as an
+  unguarded write until traced. The same shape defeats nonces: a failed nonce check that only
+  redirects leaves the write reachable, which also turns the endpoint CSRF-able against admins.
+- Before spending a lab cycle, trace EVERY output echo of every value the suspected write reaches:
+  when the whole downstream render is escaped, an access-control lead collapses to integrity-only
+  and dies at the eligibility gate instead of costing a reproduction. The census that finds the
+  lead and the escape trace that kills it are both one file read each — do the second first.
 
 ## Update 2026-12-18 (T219 cycle, class-level)
 - An AJAX bundle carrying a silent-plugin-upgrader copy reads high-value at first sight (arbitrary
