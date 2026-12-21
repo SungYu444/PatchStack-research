@@ -1,5 +1,4 @@
 # Targets
-
 Sanitized progress index (COMPACT FORM). No findings, no attack-surface details, no hypotheses.
 NOTE 2026-12-21T07:2xZ: the long-form index (one descriptive row per target cycle) was replaced by this
 compact index after a partial write truncated the file on the research branch. The full long-form index
