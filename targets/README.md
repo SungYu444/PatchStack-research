@@ -6,7 +6,7 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-21T21:31Z: 279 closed target cycles; 2 reopened (review pending); 2 open (easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
+As of 2026-12-21T23:05Z: 280 closed target cycles; 2 reopened (review pending); 2 open (easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
 
 | Target | Status |
 |---|---|
@@ -129,6 +129,7 @@ As of 2026-12-21T21:31Z: 279 closed target cycles; 2 reopened (review pending); 
 | heartbeat-control | closed — no eligible finding |
 | hivepress | closed — finding(s) recorded (INELIGIBLE), details local-only |
 | html-sitemap | closed — finding(s) recorded (INELIGIBLE), details local-only |
+| ht-slider-for-elementor | closed 2026-12-21 — no eligible finding; static quick-negative (19 files, no lab install), 7 hypotheses rejected; nopriv template-import handler closed by its own nonce+manage_options gate; CSRF-activation handler now nonce+install_plugins; render repeater fields fully wp_kses_post (prior 1.6.6/1.7.5 XSS class) |
 | hyve-lite | closed — no eligible finding |
 | image-converter-webp | closed — no eligible finding |
 | imagemagick-engine | closed — no eligible finding |
