@@ -6,7 +6,7 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-21T12:41Z: 272 closed target cycles; 2 reopened (review pending); 2 open
+As of 2026-12-21T14:05Z: 273 closed target cycles; 2 reopened (review pending); 2 open
 (easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
 
 | Target | Status |
@@ -163,6 +163,7 @@ As of 2026-12-21T12:41Z: 272 closed target cycles; 2 reopened (review pending); 
 | nav-menu-roles | closed — no eligible finding |
 | new-user-approve | closed — no eligible finding |
 | newsletter-block-by-gutena | closed — no eligible finding |
+| ninjascanner | closed 2026-12-21 — no eligible finding; anonymous scan-worker entry key-gated fail-closed (CSPRNG key, 10-min window); Apache-only artifact rule recorded as vendor note (excluded class) |
 | notes | closed — no eligible finding |
 | ns-cloner-site-copier | closed — no eligible finding |
 | ollie-menu-designer | closed — no eligible finding |
