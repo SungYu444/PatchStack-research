@@ -6,14 +6,14 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-21T07:2xZ: 268 closed target cycles; 2 reopened (review pending); 3 open
-(easy-mcp-ai, spectra-blocks, logo-showcase-ultimate). Five reproduced findings pending independent review.
+As of 2026-12-21T08:5xZ: 269 closed target cycles; 2 reopened (review pending); 2 open
+(easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
 
 | Target | Status |
 |---|---|
 | easy-mcp-ai | OPEN — dynamic pass pending |
 | spectra-blocks | OPEN — independent review pending |
-| logo-showcase-ultimate | OPEN — static mapping done, dynamic pass pending |
+| logo-showcase-ultimate | closed 2026-12-21 — one defect reproduced (limited traversal image write, extension/content-restricted, hardening-note class), not bounty-eligible; 4 hypotheses rejected |
 | 404-to-301 | closed — no eligible finding |
 | a3-lazy-load | closed — no eligible finding |
 | absolute-reviews | closed — no eligible finding |
