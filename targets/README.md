@@ -6,7 +6,7 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-21T17:58Z: 276 closed target cycles; 2 reopened (review pending); 2 open
+As of 2026-12-21T19:12Z: 277 closed target cycles; 2 reopened (review pending); 2 open
 (easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
 
 | Target | Status |
@@ -17,6 +17,7 @@ As of 2026-12-21T17:58Z: 276 closed target cycles; 2 reopened (review pending); 
 | logo-showcase-ultimate | closed 2026-12-21 — one defect reproduced (limited traversal image write, extension/content-restricted, hardening-note class), not bounty-eligible; 4 hypotheses rejected |
 | digital-signature-for-contact-form-7 | closed 2026-12-21 — no eligible finding; anonymous signature-file write sink closed statically (extension forced .png, no overwrite); submitters' signature images web-readable with guessable names recorded as vendor note (excluded PII class) |
 | wp-gpx-maps | closed 2026-12-21 — no eligible finding; 12 hypotheses rejected on static review (attribute/output escaping verified statement by statement); REST track-inventory doc-mismatch recorded as vendor note (excluded class) |
+| text-to-audio | closed 2026-12-21 — no eligible finding; static quick-negative: visitor-called MP3-generation write surface swept by a dedicated server-side gate (names/paths server-decided); Contributor-tier upload byte-sniffed with server-side name+dir; unsanitized analytics storage renders as escaped numeric aggregates (code-derived closure, dynamic spot-check optional) |
 | 404-to-301 | closed — no eligible finding |
 | a3-lazy-load | closed — no eligible finding |
 | absolute-reviews | closed — no eligible finding |
