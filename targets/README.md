@@ -6,7 +6,7 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-22T15:20Z: 286 closed target cycles; 2 reopened (review pending); 3 open (easy-mcp-ai, spectra-blocks, cf7-redirect-thank-you-page). Six reproduced findings pending independent review. T289 username-changer 3.3.2 closed clean this pass (full census + live role matrix on the lab: subscriber/anonymous probes all denied with lifted nonces, administrator positive control succeeded; a hardcoded dev/test license key in a never-loaded Pro class recorded as vendor code-hygiene note); T288 form-vibes closed clean the prior pass.
+As of 2026-12-22T16:20Z: 287 closed target cycles; 2 reopened (review pending); 3 open (easy-mcp-ai, spectra-blocks, cf7-redirect-thank-you-page). Six reproduced findings pending independent review. T290 feed-them-social 4.4.3 closed clean this pass (full in-session review of 46 PHP files, no lab install: every admin-ajax handler nonce+capability or nonce+edit_posts-in-writer gated, the single nopriv pagination handler renders only the public feed shortcode with host-allowlisted next URLs; token-encryption IDOR fix verified present in HEAD; is_admin() registration gate recorded as vacuous-for-ajax hardening note).
 
 | Target | Status |
 |---|---|
@@ -100,6 +100,7 @@ As of 2026-12-22T15:20Z: 286 closed target cycles; 2 reopened (review pending); 
 | export-all-urls | closed — no eligible finding |
 | export-media-as-zip | closed — no eligible finding |
 | fastdup | closed — no eligible finding |
+| feed-them-social | closed 2026-12-22 — no eligible finding; static quick-negative (46 PHP files, no lab install), 7 hypotheses rejected; the vendor's 4.4.3 token-encryption IDOR fix verified in HEAD; one nonce-only AJAX handler closed in code — its writes pass an edit_posts gate (Contributor+ actor, out of scope); nopriv pagination handler renders only public feed output behind a page-minted nonce |
 | file-manager | closed — no eligible finding |
 | file-manager-advanced | reopened — review pending (details local-only) |
 | filebird-document-library | closed — no eligible finding |
