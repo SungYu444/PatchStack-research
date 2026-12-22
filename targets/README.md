@@ -6,7 +6,7 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-22T16:20Z: 287 closed target cycles; 2 reopened (review pending); 3 open (easy-mcp-ai, spectra-blocks, cf7-redirect-thank-you-page). Six reproduced findings pending independent review. T290 feed-them-social 4.4.3 closed clean this pass (full in-session review of 46 PHP files, no lab install: every admin-ajax handler nonce+capability or nonce+edit_posts-in-writer gated, the single nopriv pagination handler renders only the public feed shortcode with host-allowlisted next URLs; token-encryption IDOR fix verified present in HEAD; is_admin() registration gate recorded as vacuous-for-ajax hardening note).
+As of 2026-12-22T17:15Z: 288 closed target cycles; 2 reopened (review pending); 3 open (easy-mcp-ai, spectra-blocks, cf7-redirect-thank-you-page). Six reproduced findings pending independent review. T290 feed-them-social 4.4.3 closed clean this pass (full in-session review of 46 PHP files, no lab install: every admin-ajax handler nonce+capability or nonce+edit_posts-in-writer gated, the single nopriv pagination handler renders only the public feed shortcode with host-allowlisted next URLs; token-encryption IDOR fix verified present in HEAD; is_admin() registration gate recorded as vacuous-for-ajax hardening note). T291 xcloner-backup-and-restore 4.9.0 closed clean this pass (static triage closure, no lab install: zero in-scope-actor surface - no nopriv/REST/shortcode/front-end hook; all 20 admin-ajax + 1 admin-post handlers open with a delegated nonce+manage_options gate helper that throws uncaught; artifact-exposure and raw-SQL leads closed by triage clauses - disclosure class routes VDP-only and the software has no program, admin-only actors, int-sanitized callers).
 
 | Target | Status |
 |---|---|
@@ -299,6 +299,7 @@ As of 2026-12-22T16:20Z: 287 closed target cycles; 2 reopened (review pending); 
 | wpb-popup-for-contact-form-7 | closed — no eligible finding |
 | wpzoom-forms | closed — finding(s) recorded (VDP_ONLY), details local-only |
 | wpzoom-portfolio | closed — finding(s) recorded (HOLD/INELIGIBLE), details local-only |
+| xcloner-backup-and-restore | closed 2026-12-22 — no eligible finding; static triage closure (46 first-party PHP files, no lab install: zero visitor/Subscriber surface), 5 hypotheses rejected at triage clauses (disclosure-class artifact exposure = VDP-only with no program; remaining sinks administrator-gated); census-excludes-lib limitation and delegated-gate-helper pattern recorded as generic lessons |
 | xml-sitemap-generator-for-google | closed — no eligible finding |
 | xo-featured-image-tools | closed — no eligible finding |
 | yith-woocommerce-affiliates | closed — no eligible finding |
