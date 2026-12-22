@@ -6,7 +6,7 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-22T08:15Z: 283 closed target cycles; 2 reopened (review pending); 3 open (easy-mcp-ai, spectra-blocks, cf7-redirect-thank-you-page). Six reproduced findings pending independent review.
+As of 2026-12-22T10:10Z: 284 closed target cycles; 2 reopened (review pending); 3 open (easy-mcp-ai, spectra-blocks, cf7-redirect-thank-you-page). Six reproduced findings pending independent review. T284 woocommerce-exporter 2.8.3 closed clean this pass (full census + live role differential, no eligible finding); a selection made from a stale discovery remainder was withdrawn and disclosed (see learning addendum).
 
 | Target | Status |
 |---|---|
@@ -267,6 +267,7 @@ As of 2026-12-22T08:15Z: 283 closed target cycles; 2 reopened (review pending); 
 | woo-rfq-for-woocommerce | closed — no eligible finding |
 | woo-usps-simple-shipping | closed — no eligible finding |
 | woocommerce-auto-added-coupons | closed — no eligible finding |
+| woocommerce-exporter | closed — no eligible finding |
 | woocommerce-sendinblue-newsletter-subscription | closed — no eligible finding |
 | wp-accessibility | closed — finding(s) recorded (HOLD), details local-only |
 | wp-clone-by-wp-academy | closed — no eligible finding |
