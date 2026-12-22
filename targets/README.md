@@ -1,1 +1,306 @@
-# placeholder
+# Targets
+Sanitized progress index (COMPACT FORM). No findings, no attack-surface details, no hypotheses.
+NOTE 2026-12-21T07:2xZ: the long-form index (one descriptive row per target cycle) was replaced by this
+compact index after a partial write truncated the file on the research branch. The full long-form index
+is intact in the main branch history and as staged local copies; restoring it here is queued as the next
+parent action. Rows below are regenerated from the local research registers and are truthful but
+abbreviated; per-cycle detail lives in the local research tree.
+
+As of 2026-12-22T16:20Z: 287 closed target cycles; 2 reopened (review pending); 3 open (easy-mcp-ai, spectra-blocks, cf7-redirect-thank-you-page). Six reproduced findings pending independent review. T290 feed-them-social 4.4.3 closed clean this pass (full in-session review of 46 PHP files, no lab install: every admin-ajax handler nonce+capability or nonce+edit_posts-in-writer gated, the single nopriv pagination handler renders only the public feed shortcode with host-allowlisted next URLs; token-encryption IDOR fix verified present in HEAD; is_admin() registration gate recorded as vacuous-for-ajax hardening note).
+
+| Target | Status |
+|---|---|
+| easy-mcp-ai | OPEN — dynamic pass pending |
+| spectra-blocks | OPEN — independent review pending |
+| cf7-redirect-thank-you-page | OPEN 2026-12-22 — one reproduced finding pending independent review; rules-fit HOLD (class-limited object); fail-closed remediation proposal with regression pair completed on the lab copy (details local-only) |
+| wcboost-wishlist | closed 2026-12-22 — no eligible finding; static quick-negative (46 PHP files, WooCommerce wishlist plugin, no lab install), 4 hypotheses rejected; entry points registered through the WooCommerce wc_ajax_ hook family (invisible to wp_ajax_ greps); strongest lead (trashed-wishlist restore action lacking an ownership gate) closed in code: the 64-bit random wishlist token is never disclosed off-owner |
+| enable-abilities-for-mcp | closed 2026-12-22 — no eligible finding; static closure (worker pass, no lab install: WP 6.9 core requirement unmet), 6 hypotheses rejected; strongest lead (OAuth consent CSRF / one-click victim approval) closed in code: consent POST carries a session-bound nonce re-checked before the one-time state transient is consumed, deliberate Allow click required, auth code binds PKCE challenge + server-side redirect_uri, token exchange atomic with exact redirect_uri match |
+| image-watermark | closed 2026-12-21 — no eligible finding; clean-copy backups behind an Apache-only rule recorded as vendor note (excluded class) |
+| logo-showcase-ultimate | closed 2026-12-21 — one defect reproduced (limited traversal image write, extension/content-restricted, hardening-note class), not bounty-eligible; 4 hypotheses rejected |
+| digital-signature-for-contact-form-7 | closed 2026-12-21 — no eligible finding; anonymous signature-file write sink closed statically (extension forced .png, no overwrite); submitters' signature images web-readable with guessable names recorded as vendor note (excluded PII class) |
+| wp-gpx-maps | closed 2026-12-21 — no eligible finding; 12 hypotheses rejected on static review (attribute/output escaping verified statement by statement); REST track-inventory doc-mismatch recorded as vendor note (excluded class) |
+| text-to-audio | closed 2026-12-21 — no eligible finding; static quick-negative: visitor-called MP3-generation write surface swept by a dedicated server-side gate (names/paths server-decided); Contributor-tier upload byte-sniffed with server-side name+dir; unsanitized analytics storage renders as escaped numeric aggregates (code-derived closure, dynamic spot-check optional) |
+| embed-form | closed 2026-12-21 — no eligible finding; static quick-negative (23 files, no lab install: vendor telemetry present): all REST routes capability-gated; embed renderer funnels shortcode+block through ctype_digit form ID, host allowlist and esc_url/esc_attr; API key encrypted at rest and stripped from every read path; unauthenticated GET theme-styles route returns only the site's own public theme styles (hardening note); arbitrary-host Enterprise bind requires admin consent (design note on hostname check) |
+| 404-to-301 | closed — no eligible finding |
+| a3-lazy-load | closed — no eligible finding |
+| absolute-reviews | closed — no eligible finding |
+| activelayer-anti-spam-spam-protection-for-forms-comments | closed — no eligible finding |
+| add-search-to-menu | closed — no eligible finding |
+| addonskit-for-elementor | closed — no eligible finding |
+| adminify | closed — no eligible finding |
+| advanced-database-cleaner | closed — no eligible finding |
+| advanced-import | closed — no eligible finding |
+| advanced-media-offloader | closed — no eligible finding |
+| apply-online | closed — no eligible finding |
+| arconix-faq | closed — no eligible finding |
+| atum-stock-manager-for-woocommerce | closed — no eligible finding |
+| auto-post-thumbnail | closed — no eligible finding |
+| automatic-translations-for-polylang | closed — no eligible finding |
+| automatic-translator-addon-for-loco-translate | closed — no eligible finding |
+| awesome-support | closed — finding(s) recorded (INELIGIBLE), details local-only |
+| backup-backup | closed — no eligible finding |
+| backuply | closed — no eligible finding |
+| backupwordpress | closed — no eligible finding |
+| backwpup | closed — no eligible finding |
+| beautiful-and-responsive-cookie-consent | closed — no eligible finding |
+| bit-social | closed — no eligible finding |
+| bogo | closed — finding(s) recorded (HOLD), details local-only |
+| brave-popup-builder | closed — no eligible finding |
+| button-contact-vr | closed — no eligible finding |
+| buttonizer-multifunctional-button | closed — no eligible finding |
+| canvas | closed — finding(s) recorded (HOLD), details local-only |
+| captcha-for-contact-form-7 | closed — no eligible finding |
+| carousel-block | closed — no eligible finding |
+| category-ajax-filter | closed — no eligible finding |
+| catfolders | closed — no eligible finding |
+| cf7-cost-calculator-price-calculation | closed — no eligible finding |
+| cf7-submissions | closed — no eligible finding |
+| clever-fox | closed — no eligible finding |
+| cmp-coming-soon-maintenance | closed — no eligible finding |
+| comments-plus | closed — no eligible finding |
+| companion-auto-update | closed — no eligible finding |
+| compressx | closed — no eligible finding |
+| conditional-payments-for-woocommerce | closed — no eligible finding |
+| contact-form-to-email | closed — no eligible finding |
+| contact-forms-anti-spam | closed — no eligible finding |
+| content-control | closed — finding(s) recorded (VDP_ONLY), details local-only |
+| cookiez | closed — no eligible finding |
+| cool-timeline | closed — no eligible finding |
+| cost-calculator-builder | closed — no eligible finding |
+| country-phone-field-contact-form-7 | status not recorded |
+| currency-switcher-woocommerce | closed — no eligible finding |
+| custom-404-pro | closed — no eligible finding |
+| custom-codes | closed — no eligible finding |
+| custom-order-numbers-for-woocommerce | closed — no eligible finding |
+| customize-my-account-for-woocommerce | closed — no eligible finding |
+| cyrlitera | closed — no eligible finding |
+| data-tables-generator-by-supsystic | closed — no eligible finding |
+| database-for-wpforms | closed — no eligible finding |
+| debug-log-manager | closed — no eligible finding |
+| default-featured-image | closed — no eligible finding |
+| democracy-poll | closed — no eligible finding |
+| disable-admin-notices | closed — no eligible finding |
+| disable-author-archives | closed — no eligible finding |
+| disable-emails | closed — no eligible finding |
+| docket-cache | closed — no eligible finding |
+| download-plugin | closed — no eligible finding |
+| draw-attention | closed — no eligible finding |
+| dynamic-month-year-into-posts | closed — no eligible finding |
+| easy-demo-importer | closed — no eligible finding |
+| easy-notification-bar | closed — no eligible finding |
+| easy-paypal-donation | closed — no eligible finding |
+| easy-product-bundles-for-woocommerce | closed — no eligible finding |
+| easy-wp-smtp | closed — no eligible finding |
+| echo-knowledge-base | closed — no eligible finding |
+| enable-virtual-card-upload-vcardvcf | closed — no eligible finding |
+| eps-301-redirects | closed — no eligible finding |
+| erecht24 | closed — no eligible finding |
+| events-manager | closed — no eligible finding |
+| exmage-wp-image-links | closed — no eligible finding |
+| export-all-urls | closed — no eligible finding |
+| export-media-as-zip | closed — no eligible finding |
+| fastdup | closed — no eligible finding |
+| feed-them-social | closed 2026-12-22 — no eligible finding; static quick-negative (46 PHP files, no lab install), 7 hypotheses rejected; the vendor's 4.4.3 token-encryption IDOR fix verified in HEAD; one nonce-only AJAX handler closed in code — its writes pass an edit_posts gate (Contributor+ actor, out of scope); nopriv pagination handler renders only public feed output behind a page-minted nonce |
+| file-manager | closed — no eligible finding |
+| file-manager-advanced | reopened — review pending (details local-only) |
+| filebird-document-library | closed — no eligible finding |
+| fileorganizer | closed — no eligible finding |
+| filter-everything | closed — no eligible finding |
+| flexible-shipping | closed — no eligible finding |
+| fluent-booking | closed — no eligible finding |
+| fluent-crm | closed — no eligible finding |
+| fluent-smtp | closed — no eligible finding |
+| fluent-support | closed — no eligible finding |
+| fluentforms-pdf | closed 2026-12-21 — no eligible finding; public PDF-download endpoint token-gated (authenticated encryption), remaining classes VDP-only/excluded |
+| folders | closed — no eligible finding |
+| forget-spam-comment | closed — no eligible finding |
+| form-vibes | closed — no eligible finding |
+| gallery-block-lightbox | closed — no eligible finding |
+| gd-bbpress-attachments | closed — no eligible finding |
+| genesis-portfolio-pro | closed — no eligible finding |
+| gmap-block | closed — no eligible finding |
+| gn-publisher | closed — no eligible finding |
+| google-captcha | closed — finding(s) recorded (HOLD), details local-only |
+| google-maps-widget | closed — no eligible finding |
+| gosmtp | closed — no eligible finding |
+| groups | closed — no eligible finding |
+| guest-author | closed — no eligible finding |
+| gutena-accordion | closed — no eligible finding |
+| gutenslider | closed — no eligible finding |
+| gwolle-gb | closed — no eligible finding |
+| h5p | closed — no eligible finding |
+| handl-utm-grabber | closed — no eligible finding |
+| happyforms | closed — no eligible finding |
+| heartbeat-control | closed — no eligible finding |
+| hivepress | closed — finding(s) recorded (INELIGIBLE), details local-only |
+| html-sitemap | closed — finding(s) recorded (INELIGIBLE), details local-only |
+| ht-slider-for-elementor | closed 2026-12-21 — no eligible finding; static quick-negative (19 files, no lab install), 7 hypotheses rejected; nopriv template-import handler closed by its own nonce+manage_options gate; CSRF-activation handler now nonce+install_plugins; render repeater fields fully wp_kses_post (prior 1.6.6/1.7.5 XSS class) |
+| hyve-lite | closed — no eligible finding |
+| image-converter-webp | closed — no eligible finding |
+| imagemagick-engine | closed — no eligible finding |
+| instant-images | closed — no eligible finding |
+| intelly-countdown | closed — no eligible finding |
+| interactive-3d-flipbook-powered-physics-engine | closed — no eligible finding |
+| internal-linking-of-related-contents | closed — finding(s) recorded (INELIGIBLE), details local-only |
+| ip2location-redirection | closed — finding(s) recorded (UNKNOWN), details local-only |
+| italy-cookie-choices | closed — no eligible finding |
+| jf3-maintenance-mode | closed — no eligible finding |
+| jobwp | closed — no eligible finding |
+| jotform-ai-chatbot | closed — no eligible finding |
+| koko-analytics | closed — no eligible finding |
+| lazy-blocks | closed — finding(s) recorded (INELIGIBLE), details local-only |
+| lead-form-builder | closed — no eligible finding |
+| learnpress-import-export | closed — no eligible finding |
+| license-manager-for-woocommerce | closed — no eligible finding |
+| live-sales-notifications-for-woocommerce | closed — no eligible finding |
+| log-emails | closed — no eligible finding |
+| login-as-user | closed — no eligible finding |
+| majestic-support | closed — no eligible finding |
+| manage-notification-emails | status not recorded |
+| mappress-google-maps-for-wordpress | closed — no eligible finding |
+| master-addons | closed — no eligible finding |
+| mcp-adapter | closed — no eligible finding |
+| media-cleaner | closed — no eligible finding |
+| media-file-renamer | closed — no eligible finding |
+| metronet-profile-picture | closed — no eligible finding |
+| missed-scheduled-posts-publisher | closed — no eligible finding |
+| modern-footnotes | closed — no eligible finding |
+| mp-timetable | closed — no eligible finding |
+| motopress-hotel-booking-lite | closed 2026-12-22 — no eligible finding; static quick-negative, 7 hypotheses rejected (client-amount payment class VDP-only without a program; admin-configured IPN precondition; notes lineage re-gated; REST caps admin+staff-roles only; 51 raw query sites prepared; XSS render sites escaped, unescaped echoes self-record only) |
+| music-player-for-elementor | closed — no eligible finding |
+| myagileprivacy | closed — no eligible finding |
+| mystickyelements | closed — no eligible finding |
+| nav-menu-roles | closed — no eligible finding |
+| new-user-approve | closed — no eligible finding |
+| newsletter-block-by-gutena | closed — no eligible finding |
+| ninjascanner | closed 2026-12-21 — no eligible finding; anonymous scan-worker entry key-gated fail-closed (CSPRNG key, 10-min window); Apache-only artifact rule recorded as vendor note (excluded class) |
+| notes | closed — no eligible finding |
+| ns-cloner-site-copier | closed — no eligible finding |
+| ollie-menu-designer | closed — no eligible finding |
+| open-user-map | closed — no eligible finding |
+| paypal-donations | closed — no eligible finding |
+| pdf-embed | closed — no eligible finding |
+| pdf-embed-block | closed 2026-12-21 — no eligible finding |
+| pdf-embedder | closed — no eligible finding |
+| permalink-manager | closed — no eligible finding |
+| peters-login-redirect | closed — no eligible finding |
+| poll-maker | closed — finding(s) recorded (HOLD/INELIGIBLE), details local-only |
+| post-smtp | closed — no eligible finding |
+| post-views-counter | closed — no eligible finding |
+| power-coupons | closed — no eligible finding |
+| powerkit | closed — no eligible finding |
+| pretty-link | closed — no eligible finding |
+| print-invoices-packing-slip-labels-for-woocommerce | closed — no eligible finding |
+| print-my-blog | closed — no eligible finding |
+| product-enquiry-for-woocommerce | closed — no eligible finding |
+| product-variations-swatches-for-woocommerce | closed — no eligible finding |
+| pw-woocommerce-gift-cards | closed — no eligible finding |
+| pz-linkcard | closed — no eligible finding |
+| qode-wishlist-for-woocommerce | closed — finding(s) recorded (HOLD), details local-only |
+| quick-adsense | closed — no eligible finding |
+| rafflepress | closed — no eligible finding |
+| real-time-auto-find-and-replace | closed — finding(s) recorded (HOLD), details local-only |
+| regenerate-thumbnails-advanced | closed — no eligible finding |
+| registrations-for-the-events-calendar | closed — no eligible finding |
+| related-posts-thumbnails | closed — no eligible finding |
+| responsive-accordion-and-collapse | closed — no eligible finding |
+| reviews-feed | closed — no eligible finding |
+| robin-image-optimizer | closed — no eligible finding |
+| rox-dynamic-cpt-fields-engine | closed — finding(s) recorded (INELIGIBLE), details local-only |
+| royal-backup-reset | closed — no eligible finding |
+| royal-mcp | closed — no eligible finding |
+| safe-redirect-manager | closed — no eligible finding |
+| security-malware-firewall | closed — no eligible finding |
+| selection-lite | closed — no eligible finding |
+| send-emails-with-mandrill | closed — no eligible finding |
+| send-users-email | closed — no eligible finding |
+| sender-net-automated-emails | closed — no eligible finding |
+| sendwp | closed — no eligible finding |
+| seo-simple-pack | closed — no eligible finding |
+| server-side-cache-autopurge | closed — no eligible finding |
+| shared-files | closed — no eligible finding |
+| shipping-simulator-for-woocommerce | closed — no eligible finding |
+| simple-job-board | closed — no eligible finding |
+| simple-link-directory | closed — no eligible finding |
+| simple-sitemap | closed — no eligible finding |
+| simple-social-icons | closed — no eligible finding |
+| simple-user-avatar | closed — no eligible finding |
+| simpletoc | closed — finding(s) recorded (INELIGIBLE), details local-only |
+| slicewp | closed 2026-12-21 — no eligible finding; 9 hypotheses rejected statically; per-object affiliate ownership checks verified in code; wp_redirect hardening note |
+| simply-static | closed — finding(s) recorded (INELIGIBLE), details local-only |
+| simplybook | closed — no eligible finding |
+| slim-maintenance-mode | closed — finding(s) recorded (HOLD), details local-only |
+| smooth-back-to-top-button | closed — no eligible finding |
+| snow-monkey-forms | closed — no eligible finding |
+| social-icons-widget-by-wpzoom | closed — no eligible finding |
+| social-sharing-block | closed — no eligible finding |
+| statify | closed — no eligible finding |
+| super-testimonial | closed — no eligible finding |
+| surveyx-builder | closed — no eligible finding |
+| tablesome | closed — no eligible finding |
+| team-builder | closed — no eligible finding |
+| temporary-login | closed — no eligible finding |
+| testimonial-widgets | closed — finding(s) recorded (HOLD), details local-only |
+| the-post-grid | closed — no eligible finding |
+| theme-my-login | closed — no eligible finding |
+| tmp-t215-unpack | status not recorded |
+| tranzly | closed — no eligible finding |
+| tuxedo-big-file-uploads | closed — no eligible finding |
+| ultimate-faqs | closed — no eligible finding |
+| update-urls | closed — no eligible finding |
+| username-changer | closed 2026-12-22 — no eligible finding; live lab quick-negative (15 PHP files, single AJAX surface): anonymous probes 0/400, subscriber with own valid nonce denied on rename-other and rename-self (allowed_roles defaults empty), administrator positive control succeeded; hardcoded dev/test Pro license key sits in a never-loaded class — vendor code-hygiene note (dead code, admin-gated downstream) |
+| updraftplus | closed — no eligible finding |
+| user-submitted-posts | closed — no eligible finding |
+| varnish-http-purge | closed — no eligible finding |
+| visa-acceptance-solutions | closed — finding(s) recorded (HOLD), details local-only |
+| wc-quantity-plus-minus-button | status not recorded |
+| wcboost-products-compare | closed 2026-12-21 — no eligible finding; static quick-negative (22 files), 7 hypotheses rejected; login-merge pivot closed by server-side session binding + publish-validated items; render gates exclude non-public products (hardening notes 3) |
+| weather-effect | closed — no eligible finding |
+| website-article-monetization-by-magenet | closed — no eligible finding |
+| wedevs-project-manager | reopened — review pending (details local-only) |
+| weight-based-shipping-for-woocommerce | closed — no eligible finding |
+| widget-importer-exporter | closed — no eligible finding |
+| wk-google-analytics | closed — no eligible finding |
+| wonderplugin-pdf-embed | closed — no eligible finding |
+| woo-cart-all-in-one | closed — no eligible finding |
+| woo-custom-stock-status | closed — no eligible finding |
+| woo-force-authentification-before-checkout | closed — no eligible finding |
+| woo-orders-tracking | closed — no eligible finding |
+| woo-permalink-manager | closed — no eligible finding |
+| woo-rfq-for-woocommerce | closed — no eligible finding |
+| woo-usps-simple-shipping | closed — no eligible finding |
+| woocommerce-auto-added-coupons | closed — no eligible finding |
+| woocommerce-exporter | closed — no eligible finding |
+| woocommerce-sendinblue-newsletter-subscription | closed — no eligible finding |
+| wp-accessibility | closed — finding(s) recorded (HOLD), details local-only |
+| wp-clone-by-wp-academy | closed — no eligible finding |
+| wp-customer-reviews | closed — no eligible finding |
+| wp-dbmanager | closed — no eligible finding |
+| wp-duplicate-page | closed — no eligible finding |
+| wp-event-manager | closed — no eligible finding |
+| wp-events-manager | closed — no eligible finding |
+| wp-file-manager | closed — no eligible finding |
+| wp-google-places-review-slider | status not recorded |
+| wp-htaccess-editor | closed — no eligible finding |
+| wp-import-export-lite | closed — no eligible finding |
+| wp-letsencrypt-ssl | closed — no eligible finding |
+| wp-menu-icons | closed — no eligible finding |
+| wp-migrate-db | closed — no eligible finding |
+| wp-rest-api-authentication | closed — no eligible finding |
+| wp-scss | closed — no eligible finding |
+| wp-simple-booking-calendar | closed — no eligible finding |
+| wp-store-locator | closed — no eligible finding |
+| wp-ultimate-exporter | closed — no eligible finding |
+| wp-ultimate-review | closed — no eligible finding |
+| wp-user-avatars | closed — no eligible finding |
+| wp-webhooks | closed — no eligible finding |
+| wp101 | closed — no eligible finding |
+| wpb-accordion-menu-or-category | closed — no eligible finding |
+| wpb-popup-for-contact-form-7 | closed — no eligible finding |
+| wpzoom-forms | closed — finding(s) recorded (VDP_ONLY), details local-only |
+| wpzoom-portfolio | closed — finding(s) recorded (HOLD/INELIGIBLE), details local-only |
+| xml-sitemap-generator-for-google | closed — no eligible finding |
+| xo-featured-image-tools | closed — no eligible finding |
+| yith-woocommerce-affiliates | closed — no eligible finding |
+| yop-poll | closed — no eligible finding |
+| youzify | closed — no eligible finding |
