@@ -6,13 +6,13 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-22T02:45Z: 281 closed target cycles; 2 reopened (review pending); 2 open (easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
+As of 2026-12-22T04:15Z: 282 closed target cycles; 2 reopened (review pending); 2 open (easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
 
 | Target | Status |
 |---|---|
 | easy-mcp-ai | OPEN — dynamic pass pending |
 | spectra-blocks | OPEN — independent review pending |
-| enable-abilities-for-mcp | OPEN — static census done (111 abilities mapped); OAuth consent-flow hypothesis open; no lab install yet |
+| enable-abilities-for-mcp | closed 2026-12-22 — no eligible finding; static closure (worker pass, no lab install: WP 6.9 core requirement unmet), 6 hypotheses rejected; strongest lead (OAuth consent CSRF / one-click victim approval) closed in code: consent POST carries a session-bound nonce re-checked before the one-time state transient is consumed, deliberate Allow click required, auth code binds PKCE challenge + server-side redirect_uri, token exchange atomic with exact redirect_uri match |
 | image-watermark | closed 2026-12-21 — no eligible finding; clean-copy backups behind an Apache-only rule recorded as vendor note (excluded class) |
 | logo-showcase-ultimate | closed 2026-12-21 — one defect reproduced (limited traversal image write, extension/content-restricted, hardening-note class), not bounty-eligible; 4 hypotheses rejected |
 | digital-signature-for-contact-form-7 | closed 2026-12-21 — no eligible finding; anonymous signature-file write sink closed statically (extension forced .png, no overwrite); submitters' signature images web-readable with guessable names recorded as vendor note (excluded PII class) |
