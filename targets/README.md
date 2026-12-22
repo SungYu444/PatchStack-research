@@ -6,7 +6,7 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-21T23:05Z: 280 closed target cycles; 2 reopened (review pending); 2 open (easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
+As of 2026-12-22T01:22Z: 281 closed target cycles; 2 reopened (review pending); 2 open (easy-mcp-ai, spectra-blocks). Five reproduced findings pending independent review.
 
 | Target | Status |
 |---|---|
@@ -161,6 +161,7 @@ As of 2026-12-21T23:05Z: 280 closed target cycles; 2 reopened (review pending); 
 | missed-scheduled-posts-publisher | closed — no eligible finding |
 | modern-footnotes | closed — no eligible finding |
 | mp-timetable | closed — no eligible finding |
+| motopress-hotel-booking-lite | closed 2026-12-22 — no eligible finding; static quick-negative, 7 hypotheses rejected (client-amount payment class VDP-only without a program; admin-configured IPN precondition; notes lineage re-gated; REST caps admin+staff-roles only; 51 raw query sites prepared; XSS render sites escaped, unescaped echoes self-record only) |
 | music-player-for-elementor | closed — no eligible finding |
 | myagileprivacy | closed — no eligible finding |
 | mystickyelements | closed — no eligible finding |
