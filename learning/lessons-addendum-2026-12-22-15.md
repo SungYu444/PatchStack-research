@@ -8,7 +8,7 @@ registrations. Generalized rule: when a census count and the literal grep disagr
 before concluding anything; a hook-name string appearing in a constant list, config array or
 remove_action argument reads like a registration to a naive count. The resolution step is to
 locate each match's syntactic context (second argument of add_action vs an array element), not
-in—to trust either count alone.
+to trust either count alone.
 
 ## L-073 — capability proof standard on admin-ajax: lift the nonce, then diff the role
 A nonce-first refusal proves only the nonce layer. Where a handler checks the capability BEFORE
