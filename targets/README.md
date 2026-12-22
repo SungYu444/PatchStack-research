@@ -6,7 +6,7 @@ is intact in the main branch history and as staged local copies; restoring it he
 parent action. Rows below are regenerated from the local research registers and are truthful but
 abbreviated; per-cycle detail lives in the local research tree.
 
-As of 2026-12-22T13:35Z: 285 closed target cycles; 2 reopened (review pending); 3 open (easy-mcp-ai, spectra-blocks, cf7-redirect-thank-you-page). Six reproduced findings pending independent review. T284 woocommerce-exporter 2.8.3 closed clean this pass (full census + live role differential, no eligible finding); a selection made from a stale discovery remainder was withdrawn and disclosed (see learning addendum).
+As of 2026-12-22T15:20Z: 286 closed target cycles; 2 reopened (review pending); 3 open (easy-mcp-ai, spectra-blocks, cf7-redirect-thank-you-page). Six reproduced findings pending independent review. T289 username-changer 3.3.2 closed clean this pass (full census + live role matrix on the lab: subscriber/anonymous probes all denied with lifted nonces, administrator positive control succeeded; a hardcoded dev/test license key in a never-loaded Pro class recorded as vendor code-hygiene note); T288 form-vibes closed clean the prior pass.
 
 | Target | Status |
 |---|---|
@@ -247,6 +247,7 @@ As of 2026-12-22T13:35Z: 285 closed target cycles; 2 reopened (review pending); 
 | tuxedo-big-file-uploads | closed — no eligible finding |
 | ultimate-faqs | closed — no eligible finding |
 | update-urls | closed — no eligible finding |
+| username-changer | closed 2026-12-22 — no eligible finding; live lab quick-negative (15 PHP files, single AJAX surface): anonymous probes 0/400, subscriber with own valid nonce denied on rename-other and rename-self (allowed_roles defaults empty), administrator positive control succeeded; hardcoded dev/test Pro license key sits in a never-loaded class — vendor code-hygiene note (dead code, admin-gated downstream) |
 | updraftplus | closed — no eligible finding |
 | user-submitted-posts | closed — no eligible finding |
 | varnish-http-purge | closed — no eligible finding |
